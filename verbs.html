@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>動詞 Phrasal Verbs</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
+  --accent:#1f4e79; --accent-soft:#e6eef6;
+  --ok:#1e7a46; --ok-soft:#e3f3e9; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a6a00; --warn-soft:#fdf3d8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
+    --accent:#7fb0e0; --accent-soft:#1c2a38;
+    --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b; --warn:#e8c15a; --warn-soft:#352b12;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px}
+header h1{font-size:20px;margin:0}
+header .sub{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;background:var(--accent);color:#fff;width:100%}
+@media (prefers-color-scheme: dark){.btn{color:#0f1720}}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+.btn.stop{background:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn .s{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.link{background:none;border:0;color:var(--accent);font-size:15px;padding:6px 0;text-decoration:none;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.secgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;color:var(--ink)}
+.sec .t{font-weight:700;font-size:15px}
+.sec .d{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;min-height:2.8em}
+.sec .bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.sec .bar i{display:block;height:100%;background:var(--ok)}
+.sec.star{border-color:var(--warn);background:var(--warn-soft)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);margin:0 4px 10px 0}
+.zh{font-size:21px;font-weight:700;line-height:1.45}
+.fill{font-size:20px;line-height:2.2}
+.fill input{font:inherit;font-size:18px;width:6ch;text-align:center;border:0;border-bottom:2px solid var(--accent);
+  background:var(--accent-soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 4px;margin:0 2px;outline:none}
+.fill input:focus{background:var(--card);box-shadow:0 0 0 2px var(--accent)}
+.fill input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.fill input.bad{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.fill .ans{font-weight:700;color:var(--ok);font-size:16px;margin:0 2px}
+.hint{color:var(--muted);font-size:14px}
+.subzh{color:var(--muted);font-size:14px;margin-top:6px}
+.inp{width:100%;font:inherit;font-size:17px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none;resize:none}
+.inp:focus{border-color:var(--accent)}
+.inp.ok{border-color:var(--ok);background:var(--ok-soft)}
+.inp.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tip{font-size:13px;color:var(--muted);margin:8px 0 14px;text-align:center}
+.fb{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.6}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb .head{font-weight:700;margin-bottom:6px}
+.fb .en{font-size:17px;font-weight:600}
+.note{margin-top:8px;font-size:13px;color:var(--ink);background:var(--warn-soft);border-radius:8px;padding:6px 10px}
+.key{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.miss{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px}
+.play{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:999px;width:32px;height:32px;flex:none;font-size:12px}
+details.verb{border-bottom:1px solid var(--line)}
+details.verb:last-child{border-bottom:0}
+details.verb summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 4px;cursor:pointer}
+details.verb summary::-webkit-details-marker{display:none}
+details.verb summary .n{font-weight:700;flex:1}
+details.verb summary .m{font-size:13px;color:var(--muted)}
+details.verb summary .chev{color:var(--muted);transition:transform .2s}
+details.verb[open] summary .chev{transform:rotate(90deg)}
+.sent{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;transition:background .2s}
+.sent.now{background:var(--accent-soft)}
+.sent .e{font-size:15px}
+.sent .z{font-size:12px;color:var(--muted)}
+.sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.result-big{text-align:center;padding:26px 18px}.result-big b{font-size:44px;display:block}
+.mlist .it{padding:8px 0;border-bottom:1px solid var(--line)}.mlist .it:last-child{border:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<!-- 題庫：每個檔案一個 section（10 個動詞，每個 10 句）。要新增就加在 s13.js 或新增 s14.js 並在下面加一行 -->
+<script src="verbs/s01.js"></script>
+<script src="verbs/s02.js"></script>
+<script src="verbs/s03.js"></script>
+<script src="verbs/s04.js"></script>
+<script src="verbs/s05.js"></script>
+<script src="verbs/s06.js"></script>
+<script src="verbs/s07.js"></script>
+<script src="verbs/s08.js"></script>
+<script src="verbs/s09.js"></script>
+<script src="verbs/s10.js"></script>
+<script src="verbs/s11.js"></script>
+<script src="verbs/s12.js"></script>
+<script src="verbs/s13.js"></script>
+<script>
+/* ============ 解析題庫 ============
+   @ 動詞 | 中文 | 小提醒
+   英文句子（[要填的字]，[x]=不加介系詞，[答案|提示]，[a/b]=都對） | 中文 */
+const ALWAYS_FORGET=["catch up with","keep up with","miss out on","follow up on","check in with","step in (to)"];
+const VERBS=[], SECTIONS=[];
+(window.VSEC||[]).forEach((txt,si)=>{
+  const sec={idx:si,verbs:[]};
+  let cur=null;
+  txt.trim().split("\n").map(l=>l.trim()).filter(Boolean).forEach(line=>{
+    if(line.startsWith("@")){
+      const [name,zh,note]=line.slice(1).split("|").map(s=>s&&s.trim());
+      cur={name,zh,note:note||"",sec:si,sents:[]}; VERBS.push(cur); sec.verbs.push(cur); return;
+    }
+    const [raw,zh]=line.split(" | ").map(s=>s.trim());
+    const parts=[]; let last=0;
+    raw.replace(/\[(.+?)\]/g,(m,inner,i)=>{
+      parts.push({t:raw.slice(last,i)});
+      const [ans,hint]=inner.split("|");
+      parts.push({answers:ans.split("/"),hint:hint||""});
+      last=i+m.length;
+    });
+    parts.push({t:raw.slice(last)});
+    const en=parts.map(p=>p.t!=null?p.t:(p.answers[0]==="x"?"":p.answers[0])).join("").replace(/\s+/g," ").replace(/ ([,.?!;])/g,"$1").trim();
+    cur.sents.push({id:en,en,zh,parts,verb:cur});
+  });
+  SECTIONS.push(sec);
+});
+const SENTS=VERBS.flatMap(v=>v.sents);
+const secTitle=s=>s.idx===12?"Section 13 · 新增":`Section ${s.idx+1}`;
+
+/* ============ 進度 ============ */
+const KEY="verb_v1";
+let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
+const isMissed=s=>DB[s.id]&&DB[s.id].missed;
+function pick(pool,n){
+  const scored=pool.map(s=>{const d=DB[s.id];
+    return {s,v:!d?1+Math.random()*2:d.missed?Math.random()*1.5:2+d.box*1.2+Math.random()*2};}).sort((a,b)=>a.v-b.v);
+  const out=[],per={};
+  for(const {s} of scored){ if(out.length>=n)break; const k=s.verb.name; if((per[k]||0)>=2)continue; per[k]=(per[k]||0)+1; out.push(s); }
+  for(const {s} of scored){ if(out.length>=n)break; if(!out.includes(s)) out.push(s); }
+  return out.sort(()=>Math.random()-.5);
+}
+function secStats(verbs){
+  const ss=verbs.flatMap(v=>v.sents);
+  const seen=ss.filter(s=>DB[s.id]).length, good=ss.filter(s=>DB[s.id]&&DB[s.id].box>=2).length;
+  return {total:ss.length,seen,good,missed:ss.filter(isMissed).length};
+}
+
+/* ============ 比對 ============ */
+const NONE=["x","-","0","∅","none","無"];
+const normWord=s=>{s=s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ");return NONE.includes(s)?"x":s;};
+function expand(s){
+  return s.toLowerCase().replace(/[’‘]/g,"'")
+    .replace(/won't/g,"will not").replace(/can't/g,"can not").replace(/cannot/g,"can not").replace(/n't/g," not")
+    .replace(/'m/g," am").replace(/'re/g," are").replace(/'ll/g," will").replace(/'ve/g," have").replace(/'d/g," would").replace(/'s\b/g,"")
+    .replace(/[^a-z0-9$ ]+/g," ").replace(/\s+/g," ").trim().split(" ").filter(Boolean);
+}
+function lcs(a,b){const dp=Array(b.length+1).fill(0);for(const x of a){let prev=0;for(let j=1;j<=b.length;j++){const tmp=dp[j];dp[j]=x===b[j-1]?prev+1:Math.max(dp[j],dp[j-1]);prev=tmp;}}return dp[b.length];}
+function fullCheck(s,v){
+  const a=expand(v), b=expand(s.en);
+  const score=lcs(a,b)/b.length;
+  const need=s.parts.filter(p=>p.answers&&p.answers[0]!=="x"&&!p.hint).flatMap(p=>p.answers[0].split(" "));
+  const hasAll=need.every(w=>a.includes(w.toLowerCase()));
+  const have=new Set(a);
+  const html=s.en.split(" ").map(w=>{const ws=expand(w);return ws.every(x=>have.has(x))?esc(w):`<span class="miss">${esc(w)}</span>`;}).join(" ");
+  return {ok:(score>=.85&&hasAll)||a.join(" ")===b.join(" "),html};
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const keyed=s=>s.parts.map(p=>p.t!=null?esc(p.t):p.answers[0]==="x"?"":`<span class="key">${esc(p.answers[0])}</span>`).join("").replace(/\s+/g," ").replace(/ ([,.?!;])/g,"$1");
+
+/* ============ 發音 ============ */
+function utter(t,onend){
+  const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang==="en-US"&&x.name.includes("Samantha"))||vs.find(x=>x.lang==="en-US");if(v)u.voice=v;
+  if(onend)u.onend=onend;return u;
+}
+function speak(t){try{stopAll();speechSynthesis.cancel();speechSynthesis.speak(utter(t));}catch(e){}}
+let PLAY=null;
+const RESUME={}; // 暫停的位置：key → 第幾句
+function playAll(list,onStep,onDone,key){
+  stopAll(); PLAY={i:RESUME[key]||0,list,timer:null,key};
+  const step=()=>{
+    if(!PLAY)return;
+    if(PLAY.i>=PLAY.list.length){RESUME[key]=0;PLAY=null;stopAll();onDone&&onDone();return;}
+    const s=PLAY.list[PLAY.i]; onStep(s,PLAY.i);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter(s.en,()=>{if(!PLAY)return;PLAY.timer=setTimeout(()=>{if(!PLAY)return;PLAY.i++;step();},1300);}));
+  };
+  step();
+}
+function stopAll(){ // 停止 = 暫停，記住目前播到第幾句
+  let key=null;
+  if(PLAY){clearTimeout(PLAY.timer); key=PLAY.key; if(key)RESUME[key]=PLAY.i; PLAY=null;}
+  try{speechSynthesis.cancel();}catch(e){}
+  document.querySelectorAll(".sent.now").forEach(e=>e.classList.remove("now"));
+  const b=document.getElementById("playAll"); if(b) playLabel(b);
+}
+function playLabel(b){
+  const key=b.dataset.key, n=+b.dataset.n, at=RESUME[key]||0;
+  b.className="btn"; b.textContent=at>0?`▶ 繼續播放（從第 ${at+1}/${n} 句）`:"▶ 一次念全部";
+  const r=document.getElementById("restart"); if(r) r.style.display=at>0?"inline-block":"none";
+}
+
+/* ============ 首頁 ============ */
+const $app=document.getElementById("app");
+const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f;};
+function home(){
+  S=null; stopAll(); window.scrollTo(0,0);
+  const forget=VERBS.filter(v=>ALWAYS_FORGET.includes(v.name));
+  const allMiss=SENTS.filter(isMissed).length;
+  const card=(id,title,verbs,cls)=>{const st=secStats(verbs);
+    return `<button class="sec ${cls||""}" data-id="${id}"><div class="t">${title}</div>
+      <div class="d">${verbs.slice(0,3).map(v=>esc(v.name.replace(/ \(.*\)| \+.*/,""))).join(" · ")}${verbs.length>3?" …":""}</div>
+      <div class="d" style="min-height:0">${st.seen?`做過 ${st.seen}/${st.total}`:"還沒練"}${st.missed?` · <span style="color:var(--bad)">錯 ${st.missed}</span>`:""}</div>
+      <div class="bar"><i style="width:${st.good/st.total*100}%"></i></div></button>`;};
+  $app.innerHTML=`
+  <a class="link" href="index.html">← 主選單</a>
+  <header><div><h1>動詞 · Phrasal Verbs</h1><div class="sub">${VERBS.length} 個動詞 · 每個 10 句 · 每 10 個一個 section</div></div></header>
+  ${allMiss?`<div class="card"><button class="btn" id="allMiss">全部錯題複習 (${allMiss})</button></div>`:""}
+  <div class="secgrid">
+    ${card("forget","⭐ 一直忘",forget,"star")}
+    ${SECTIONS.map(s=>card(s.idx,secTitle(s),s.verbs)).join("")}
+  </div>`;
+  $app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.id;
+    section(id==="forget"?{title:"⭐ 一直忘",verbs:forget}:{title:secTitle(SECTIONS[+id]),verbs:SECTIONS[+id].verbs});
+  });
+  on("allMiss",()=>start(pick(SENTS.filter(isMissed),20),"fill","全部錯題",null));
+}
+
+/* ============ Section 頁 ============ */
+let CURSEC=null;
+function section(sec){
+  S=null; stopAll(); CURSEC=sec; window.scrollTo(0,0);
+  const st=secStats(sec.verbs), sents=sec.verbs.flatMap(v=>v.sents);
+  $app.innerHTML=`
+  <button class="link" id="back">← 動詞</button>
+  <header><div><h1>${esc(sec.title)}</h1><div class="sub">${sec.verbs.length} 個動詞 · ${sents.length} 句 · 熟練 ${st.good}</div></div></header>
+  <div class="card">
+    <h2>練習</h2>
+    <button class="btn" id="fill">填空 · 動詞後面接什麼<span class="s">介系詞 / to / V-ing；不加介系詞填 x</span></button>
+    <div style="height:10px"></div>
+    <div class="row">
+      <button class="btn ghost" id="full">中翻英 · 打整句</button>
+      <button class="btn ghost" id="miss" ${st.missed?"":"disabled"}>錯題 (${st.missed})</button>
+    </div>
+  </div>
+  <div class="sticky"><button class="btn" id="playAll" data-key="${esc(sec.title)}" data-n="${sents.length}">▶ 一次念全部</button>
+    <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button></div></div>
+  <div class="card" id="vlist">
+    ${sec.verbs.map((v,vi)=>`<details class="verb" id="v${vi}">
+      <summary><span class="chev">›</span><span class="n">${esc(v.name)}</span><span class="m">${esc(v.zh)}</span></summary>
+      ${v.note?`<div class="note">💡 ${esc(v.note)}</div>`:""}
+      ${v.sents.map((s,k)=>`<div class="sent" id="s${vi}_${k}"><button class="play" data-v="${vi}" data-k="${k}">▶</button>
+        <div><div class="e">${keyed(s)}</div><div class="z">${esc(s.zh)}</div></div></div>`).join("")}
+    </details>`).join("")}
+  </div>`;
+  on("back",home);
+  on("fill",()=>start(pick(sents,15),"fill",sec.title,sec));
+  on("full",()=>start(pick(sents,10),"full",sec.title,sec));
+  on("miss",()=>start(pick(sents.filter(isMissed),20),"fill",sec.title+" 錯題",sec));
+  $app.querySelectorAll(".play").forEach(b=>b.onclick=e=>{e.preventDefault();speak(sec.verbs[+b.dataset.v].sents[+b.dataset.k].en);});
+  const pa=document.getElementById("playAll");
+  const key=sec.title;
+  playLabel(pa);
+  const go=()=>{
+    const list=sec.verbs.flatMap((v,vi)=>v.sents.map((s,k)=>({...s,vi,k})));
+    playAll(list,(s,i)=>{
+      document.querySelectorAll(".sent.now").forEach(e=>e.classList.remove("now"));
+      document.querySelectorAll("details.verb").forEach((d,di)=>{d.open=di===s.vi;});
+      const el=document.getElementById(`s${s.vi}_${s.k}`); if(el){el.classList.add("now");el.scrollIntoView({behavior:"smooth",block:"center"});}
+      pa.className="btn stop"; pa.textContent=`⏸ 暫停（${i+1}/${list.length}）${sec.verbs[s.vi].name}`;
+      document.getElementById("restart").style.display="none";
+    },null,key);
+  };
+  pa.onclick=()=>PLAY?stopAll():go();
+  on("restart",()=>{RESUME[key]=0;go();});
+}
+
+/* ============ 練習 ============ */
+let S=null;
+function start(q,mode,label,sec){ if(!q.length)return; stopAll(); S={queue:q.slice(),total:q.length,done:0,mode,label,sec,missed:[],requeued:new Set()}; next(); }
+
+function next(){
+  if(!S.queue.length) return finish();
+  S.cur=S.queue.shift(); S.checked=false; window.scrollTo(0,0);
+  const s=S.cur, fill=S.mode==="fill";
+  const ia='autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+  $app.innerHTML=`
+  <div class="top"><button class="link" id="quit">✕</button>
+    <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div><div class="count">${S.done+1}/${S.total}</div></div>
+  <div class="card">
+    <span class="tag">${fill?"填空":"中翻英"}</span><span class="tag" style="background:var(--warn-soft)">${esc(s.verb.zh)}</span>
+    ${fill?`<div class="fill">${s.parts.map(p=>p.t!=null?esc(p.t):`<input data-a="${esc(p.answers.join("/"))}" ${ia}>${p.hint?`<span class="hint">(${esc(p.hint)})</span>`:""}`).join("")}</div>
+      <div class="subzh">${esc(s.zh)}</div>`
+    :`<div class="zh">${esc(s.zh)}</div>
+      <div style="margin-top:8px"><button class="link" id="showHint" style="font-size:13px">💡 看提示動詞</button></div>`}
+  </div>
+  ${fill?"":`<textarea class="inp" id="inp" rows="2" placeholder="打出英文句子…" ${ia}></textarea>`}
+  <p class="tip" id="tip">${fill?"不加介系詞填 x · ":""}按兩下 Enter 檢查</p>
+  <div id="fb"></div>
+  <button class="btn" id="go">檢查</button>`;
+  on("showHint",e=>{e.target.outerHTML=`<span class="hint">提示：${esc(s.verb.name)}</span>`;});
+  const inputs=[...$app.querySelectorAll(fill?".fill input":"#inp")], tip=document.getElementById("tip"), tipHTML=tip.innerHTML;
+  inputs[0].focus();
+  let armed=false;
+  inputs.forEach((inp,k)=>{
+    inp.addEventListener("input",()=>{
+      if(fill) inp.style.width=Math.max(6,inp.value.length+2)+"ch";
+      if(armed){armed=false;tip.innerHTML=tipHTML;tip.style.color="";}
+    });
+    inp.addEventListener("keydown",e=>{
+      if(e.key!=="Enter"||e.shiftKey)return; e.preventDefault();
+      if(S.checked) return next();
+      const nextEmpty=inputs.slice(k+1).find(x=>!x.value.trim());
+      if(nextEmpty) return nextEmpty.focus();
+      if(armed) return check();
+      armed=true; tip.innerHTML="再按一次 <b>Enter</b> 檢查"; tip.style.color="var(--accent)";
+    });
+  });
+  on("go",()=>S.checked?next():check());
+  on("quit",()=>{if(S.done===0||confirm("結束這回合？"))S.sec?section(S.sec):home();});
+}
+
+function grade(s,ok){
+  const d=rec(s.id); d.seen++; d.last=Date.now();
+  if(ok){d.right++;d.box=Math.min(d.box+1,5);d.missed=false;}
+  else{d.box=0;d.missed=true;
+    if(!S.missed.includes(s))S.missed.push(s);
+    if(!S.requeued.has(s.id)){S.requeued.add(s.id);S.queue.splice(Math.min(3,S.queue.length),0,s);S.total++;}}
+  save();
+}
+
+function check(){
+  const s=S.cur, fill=S.mode==="fill";
+  const inputs=[...$app.querySelectorAll(fill?".fill input":"#inp")];
+  const empty=inputs.find(i=>!i.value.trim());
+  if(empty){empty.focus();empty.classList.remove("shake");void empty.offsetWidth;empty.classList.add("shake");return;}
+  S.checked=true; S.done++;
+  let ok=true, html=keyed(s);
+  if(fill){
+    inputs.forEach(inp=>{
+      inp.readOnly=true;
+      const answers=inp.dataset.a.split("/").map(normWord);
+      const right=answers.includes(normWord(inp.value));
+      inp.classList.add(right?"ok":"bad");
+      if(!right){ok=false;const sp=document.createElement("span");sp.className="ans";sp.textContent=answers[0]==="x"?"∅":inp.dataset.a.split("/")[0];inp.after(sp);}
+    });
+  }else{
+    const r=fullCheck(s,inputs[0].value); ok=r.ok; inputs[0].readOnly=true; inputs[0].classList.add(ok?"ok":"bad");
+    if(!ok) html=r.html;
+  }
+  grade(s,ok);
+  const tip=document.getElementById("tip"); tip.textContent="Enter 到下一題"; tip.style.color="";
+  document.getElementById("fb").innerHTML=`
+    <div class="fb ${ok?"ok":"bad"}">
+      <div class="head">${ok?"✅ 答對了":"❌ 正確說法"}　<span style="font-weight:600;color:var(--muted)">${esc(s.verb.name)} · ${esc(s.verb.zh)}</span></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl">▶</button><div class="en">${html}</div></div>
+      ${!ok&&!fill?`<div style="margin-top:4px;font-size:14px">${keyed(s)}</div>`:""}
+      ${s.verb.note?`<div class="note">💡 ${esc(s.verb.note)}</div>`:""}
+      ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。${fill?"":` <button class="link" id="override" style="font-size:13px">其實我答對了</button>`}</div>`:""}
+    </div>`;
+  on("pl",()=>speak(s.en));
+  on("override",e=>{
+    const d=rec(s.id); d.right++; d.box=Math.max(d.box,1); d.missed=false; save();
+    S.missed=S.missed.filter(x=>x!==s); S.queue=S.queue.filter(x=>x!==s); if(S.requeued.delete(s.id)) S.total--;
+    inputs[0].classList.replace("bad","ok"); e.target.parentElement.textContent="已改判為答對 👍";
+  });
+  speak(s.en);
+  const go=document.getElementById("go"); go.textContent=S.queue.length?"下一題 →":"看結果"; go.focus();
+}
+
+function finish(){
+  const first=S.total-S.requeued.size, pct=Math.round((first-S.missed.length)/Math.max(first,1)*100), {label,mode,sec}=S;
+  $app.innerHTML=`
+  <div class="card result-big"><b>${pct}%</b><div style="color:var(--muted)">${esc(label)} · ${mode==="fill"?"填空":"中翻英"} · 第一次就答對 ${first-S.missed.length} / ${first}</div></div>
+  ${S.missed.length?`<div class="card"><h2>這回合錯的</h2><div class="mlist">${S.missed.map(s=>`<div class="it"><div>${keyed(s)}</div><div class="hint">${esc(s.zh)}</div></div>`).join("")}</div></div>`:""}
+  <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
+  <button class="btn ghost" id="back">${sec?"回 "+esc(sec.title):"回動詞首頁"}</button>`;
+  on("again",()=>{
+    const pool=sec?sec.verbs.flatMap(v=>v.sents):SENTS.filter(isMissed);
+    const p=/錯題/.test(label)?pool.filter(isMissed):pool;
+    p.length?start(pick(p,mode==="fill"?15:10),mode,label,sec):(sec?section(sec):home());
+  });
+  on("back",()=>sec?section(sec):home());
+}
+
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S&&S.checked&&e.target.id==="go"){e.preventDefault();next();} });
+speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+home();
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>給我記住</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
+  --accent:#1f4e79; --accent-soft:#e6eef6;
+  --ok:#1e7a46; --ok-soft:#e3f3e9; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a6a00; --warn-soft:#fdf3d8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
+    --accent:#7fb0e0; --accent-soft:#1c2a38;
+    --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b; --warn:#e8c15a; --warn-soft:#352b12;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px}
+header h1{font-size:20px;margin:0}
+header .sub{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;background:var(--accent);color:#fff;width:100%}
+@media (prefers-color-scheme: dark){.btn{color:#0f1720}}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+.btn.stop{background:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn .s{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.link{background:none;border:0;color:var(--accent);font-size:15px;padding:6px 0;text-decoration:none;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);margin:0 4px 10px 0}
+.tag.fix{background:var(--warn-soft)}
+.zh{font-size:22px;font-weight:700;line-height:1.4}
+.orig{margin-top:10px;font-size:15px;color:var(--muted)}
+.orig s{color:var(--bad)}
+.inp{width:100%;font:inherit;font-size:18px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+.inp:focus{border-color:var(--accent)}
+.inp.ok{border-color:var(--ok);background:var(--ok-soft)}
+.inp.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fill{font-size:21px;line-height:2.2;margin-top:6px}
+.fill input{font:inherit;font-size:19px;width:7ch;text-align:center;border:0;border-bottom:2px solid var(--accent);
+  background:var(--accent-soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 4px;margin:0 2px;outline:none}
+.fill input:focus{background:var(--card);box-shadow:0 0 0 2px var(--accent)}
+.fill input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.fill input.bad{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.fill .ans{font-weight:700;color:var(--ok);font-size:17px;margin:0 2px}
+.tip{font-size:13px;color:var(--muted);margin:8px 0 14px;text-align:center}
+.fb{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.6}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb .head{font-weight:700;margin-bottom:6px}
+.fb .en{font-size:18px;font-weight:600}
+.key{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.miss{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px}
+.play{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:999px;width:34px;height:34px;flex:none}
+.list .it{display:flex;gap:12px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
+.list .it:last-child{border-bottom:0}
+.list .it.now{background:var(--accent-soft)}
+.list .en{font-weight:600}
+.list .z{font-size:13px;color:var(--muted)}
+.list .o{font-size:12px;color:var(--muted)}
+.box{font-size:11px;color:var(--muted);flex:none}
+.sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.result-big{text-align:center;padding:26px 18px}.result-big b{font-size:44px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ============ 題庫：之後要加新的，照格式加一行就好 ============
+   實用語句：  英文 | 中文
+   改正搭配：  建議說法 | 中文 | 你原本的說法
+   [方括號] = 填空題要挖掉的字（容易錯的動詞、介系詞、冠詞、單複數）
+   [x] = 這裡「不加冠詞」，填空時要填 x
+   one's 可以填 my / your…；something、A、B 可以填任何字 */
+const RAW = `
+[improve] one's [spoken] English | 提升英文口說能力
+[get] better [at] doing something | 更擅長做某件事
+[take up] [a] new hobby | 培養新的興趣
+[try out] new [sports] | 嘗試新的運動
+[spend] time [alone] | 享受 / 度過獨處時間
+love [the] atmosphere | 喜歡某處的氛圍
+[get into] [the] habit [of] doing something | 養成做某事的習慣
+plan [things] [in] advance | 提前規劃事情
+go [with] [the] flow | 順其自然
+have [the] courage [to] do something | 有勇氣做某事
+[step out of] one's comfort [zone] | 走出舒適圈
+[discover] one's potential | 發掘自己的潛力
+[miss] [opportunities] [to] grow | 錯過成長的機會
+[keep in touch] [with] each other | 與彼此保持聯繫
+face-to-face [interaction] | 面對面交流
+find [a] balance [between] A [and] B | 在 A 與 B 之間取得平衡
+[stay] [at] [a] hotel | 住飯店
+I [had] [an] amazing time. | 我玩得很開心 / 度過很棒的時光
+eat [out] | 外出吃飯
+[try] [x] Taiwanese food | 嚐嚐台灣菜
+Do you need [some] help [with] that? | 你需要幫忙嗎？
+[build] [x] confidence | 建立自信 | develop confidence
+[express] myself [fluently] | 流利地表達自己 | express myself naturally
+[spend] more time [practising] writing | 花更多時間練習寫作 | increase my writing practice
+[clear] my [mind] | 讓腦袋放空 / 清空思緒 | clear my thoughts
+[develop] [a] new hobby | 培養新的興趣 | build a new hobby
+[gain] [x] business knowledge | 獲得商業知識 | learn about business-related knowledge
+work [in] [a] corporate environment | 在企業環境工作 | work in organisations
+[discover] [x] potential | 發掘潛力 | find out potentials
+[broaden] my [horizons] | 開闊我的視野
+[make] [x] progress | 有進步 / 取得進展
+Things don't [go] [according to] [x] plan. | 事情沒有照計畫進行
+`;
+const ITEMS = RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+  const [raw,zh,orig]=l.split("|").map(s=>s&&s.trim());
+  const en=raw.replace(/\[x\]\s*/g,"").replace(/\[|\]/g,"");
+  // 拆成 文字 / 空格 片段
+  const parts=[]; let last=0;
+  raw.replace(/\[(.+?)\]/g,(m,a,i)=>{parts.push({t:raw.slice(last,i)});parts.push({b:a});last=i+m.length;});
+  parts.push({t:raw.slice(last)});
+  return {id:en,en,zh,orig:orig||"",parts,blanks:parts.filter(p=>p.b).map(p=>p.b)};
+});
+
+/* 中翻英：也接受的說法（one's = my/your…；something = 任何內容；A and B = 任何兩件事）
+   hint = 一定要用某個特定說法時，題目下方會提示動詞 */
+const HOBBY=["take up a new hobby","develop a new hobby","pick up a new hobby","start a new hobby","find a new hobby","take up new hobbies","develop new hobbies","pick up new hobbies","start new hobbies","find new hobbies","take up a hobby","develop a hobby"];
+const ALT={
+ "improve one's spoken English":["improve one's speaking skills","improve one's english speaking","improve one's english speaking skills","improve one's spoken english skills","improve one's speaking","improve one's english speaking ability","improve one's oral english","improve one's english speaking skill"],
+ "get better at doing something":["become better at doing something","get better at something","become better at something","get good at doing something"],
+ "take up a new hobby":HOBBY,
+ "try out new sports":["try new sports","try out a new sport","try a new sport","try out some new sports","try some new sports","try out different sports","try different sports"],
+ "spend time alone":["enjoy spending time alone","enjoy time alone","enjoy being alone","spend time by myself","enjoy my alone time","enjoy alone time","enjoy some time alone","spend some time alone","enjoy spending time by myself","enjoy my own company","have some time alone","have some alone time","spend time on my own","enjoy time on my own"],
+ "love the atmosphere":["love the vibe","love the vibes","like the atmosphere","enjoy the atmosphere","love the atmosphere there","love the atmosphere of something","like the vibe"],
+ "get into the habit of doing something":["make a habit of doing something","make it a habit to do something","form a habit of doing something","form the habit of doing something","develop a habit of doing something","develop the habit of doing something","build a habit of doing something","build the habit of doing something","get in the habit of doing something"],
+ "plan things in advance":["plan ahead","plan things ahead","plan ahead of time","plan things ahead of time","plan in advance","plan everything in advance","plan everything ahead"],
+ "go with the flow":{hint:"go",alt:["just go with the flow"]},
+ "have the courage to do something":["be brave enough to do something","have courage to do something","find the courage to do something","dare to do something","have the guts to do something","have enough courage to do something","be courageous enough to do something"],
+ "step out of one's comfort zone":["get out of one's comfort zone","leave one's comfort zone","step outside one's comfort zone","step outside of one's comfort zone","go out of one's comfort zone","step out of the comfort zone","get out of the comfort zone","break out of one's comfort zone","move out of one's comfort zone"],
+ "discover one's potential":["find one's potential","discover one's own potential","unlock one's potential","explore one's potential","realise one's potential","realize one's potential","discover one's full potential","unlock one's full potential","reach one's potential","reach one's full potential"],
+ "miss opportunities to grow":["miss the opportunity to grow","miss an opportunity to grow","miss chances to grow","miss the chance to grow","miss a chance to grow","miss opportunities for growth","miss out on opportunities to grow","miss the chance for growth","miss the opportunity for growth"],
+ "keep in touch with each other":["stay in touch with each other","keep in contact with each other","stay in contact with each other","keep in touch","stay in touch","keep in touch with one another","stay in touch with one another"],
+ "face-to-face interaction":["face to face interaction","in-person interaction","in person interaction","face-to-face communication","face to face communication","face-to-face interactions","face to face interactions","in-person communication","in person communication"],
+ "find a balance between A and B":["strike a balance between A and B","find the balance between A and B","find a good balance between A and B","balance A and B","keep a balance between A and B","maintain a balance between A and B"],
+ "stay at a hotel":["stay in a hotel","stay at the hotel","stay in the hotel"],
+ "I had an amazing time.":["i had a great time","i had a wonderful time","i had a fantastic time","i had so much fun","i had a lot of fun","i had a blast","i had a really good time","i had such a good time","i had a good time","i had an awesome time","i had a really great time","i had a really amazing time","i had such a great time","i had such an amazing time","i really enjoyed myself","i enjoyed myself","i had a lovely time"],
+ "eat out":["dine out","go out to eat","go out for dinner","go out for a meal","eat at a restaurant","go out for lunch"],
+ "try Taiwanese food":["try some taiwanese food","try taiwanese cuisine","try some taiwanese cuisine","taste taiwanese food","taste some taiwanese food","try taiwanese dishes","try some taiwanese dishes"],
+ "Do you need some help with that?":["do you need any help with that","do you need help with that","do you want some help with that","do you want any help with that","do you want help with that","do you need a hand with that","do you want a hand with that","can i help you with that","can i help with that","would you like some help with that","would you like any help with that","would you like help with that","need some help with that","need any help with that","need a hand with that","do you need some help","do you need any help","do you need help"],
+ "build confidence":["build up confidence","build one's confidence","build up one's confidence","boost one's confidence","boost confidence","gain confidence","gain more confidence","build self-confidence","build self confidence","build more confidence","build some confidence"],
+ "express myself fluently":["express myself more fluently","express myself fluently in english","express oneself fluently"],
+ "spend more time practising writing":["spend more time on writing practice","spend more time practising my writing","spend more time practising english writing","spend more time practising my english writing","practise writing more","practise writing more often","spend more time writing","spend more time on writing"],
+ "clear my mind":["clear one's mind","clear my head","clear one's head","empty my mind"],
+ "develop a new hobby":HOBBY,
+ "gain business knowledge":["gain some business knowledge","gain knowledge of business","gain knowledge about business","acquire business knowledge","learn about business","gain business-related knowledge","gain more business knowledge","build business knowledge","build up business knowledge"],
+ "work in a corporate environment":["work in a corporate setting","work in the corporate world","work for a corporation","work at a corporation","work in a company","work at a company","work for a company","work for a big company","work at a big company","work in a big company","work in corporate"],
+ "discover potential":["discover one's potential","unlock one's potential","explore one's potential","find one's potential","realise one's potential","realize one's potential","discover one's full potential","unlock potential","discover hidden potential"],
+ "broaden my horizons":["broaden one's horizons","expand one's horizons","widen one's horizons"],
+ "make progress":["make some progress","make more progress","make great progress","make good progress","make a lot of progress","make real progress","make steady progress"],
+ "Things don't go according to plan.":["things do not go according to plan","things don't go as planned","things do not go as planned","things don't go the way i planned","things didn't go according to plan","things did not go according to plan","things didn't go as planned","things don't work out as planned","things don't always go according to plan","things don't go to plan","things aren't going according to plan","things are not going according to plan","things don't turn out as planned"],
+};
+ITEMS.forEach(it=>{const a=ALT[it.en]; it.alt=Array.isArray(a)?a:(a&&a.alt)||[]; it.hint=a&&!Array.isArray(a)?a.hint:"";});
+
+/* ============ 進度 ============ */
+const KEY="mem_v1";
+let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
+const missed=()=>ITEMS.filter(i=>DB[i.id]&&DB[i.id].missed);
+function pick(pool,n){
+  return pool.map(it=>{const d=DB[it.id];
+    const s=!d?1+Math.random()*2:d.missed?Math.random()*1.5:2+d.box*1.2+Math.random()*2;
+    return {it,s};}).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>x.it).sort(()=>Math.random()-.5);
+}
+
+/* ============ 比對 ============ */
+const NONE=["x","-","0","∅","none","無"];
+const norm=s=>{s=s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim()
+  .replace(/practicing/g,"practising").replace(/\bpractice\b/g,"practise").replace(/organization/g,"organisation");
+  return NONE.includes(s)?"x":s;};
+const PRON="(?:one's|my|your|his|her|their|our|ones)";
+function pattern(en){
+  let p=norm(en).replace(/[-/\\^$*+?()[\]{}|]/g,"\\$&");
+  p=p.replace(/one's/g,PRON).replace(/\bsomething\b/g,".+").replace(/\ba and b\b/g,".+ and .+");
+  return new RegExp("^"+p+"$");
+}
+const clean=v=>norm(v).replace(/^to /,"");
+const isMain=(it,v)=>pattern(it.en).test(clean(v));
+const isRight=(it,v)=>isMain(it,v)||it.alt.some(a=>pattern(a).test(clean(v)));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 正確句子，把容易錯的字畫底線
+const keyed=it=>it.parts.map(p=>p.t!=null?esc(p.t):p.b==="x"?"":`<span class="key">${esc(p.b)}</span>`).join("").replace(/\s+/g," ");
+
+/* ============ 發音 ============ */
+const say=t=>t.replace(/one's/g,"my").replace(/\bA and B\b/,"work and life").replace(/something/g,"something");
+function utter(t,onend){
+  const u=new SpeechSynthesisUtterance(say(t));u.lang="en-US";u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang==="en-US"&&x.name.includes("Samantha"))||vs.find(x=>x.lang==="en-US");if(v)u.voice=v;
+  if(onend)u.onend=onend; return u;
+}
+function speak(t){try{stopAll();speechSynthesis.cancel();speechSynthesis.speak(utter(t));}catch(e){}}
+let PLAY=null, RESUME=0; // RESUME = 暫停時播到第幾句
+function playAll(list,onStep){
+  stopAll(); PLAY={i:RESUME,list,timer:null};
+  const step=()=>{
+    if(!PLAY) return;
+    if(PLAY.i>=PLAY.list.length){PLAY=null;RESUME=0;stopAll();return;}
+    const it=PLAY.list[PLAY.i]; onStep(it);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter(it.en,()=>{ if(!PLAY)return; PLAY.timer=setTimeout(()=>{if(!PLAY)return;PLAY.i++;step();},1500); }));
+  };
+  step();
+}
+function stopAll(){ // 停止 = 暫停，記住位置
+  if(PLAY){clearTimeout(PLAY.timer);RESUME=PLAY.i;PLAY=null;}
+  try{speechSynthesis.cancel();}catch(e){}
+  const b=document.getElementById("playAll"); if(b){b.className="btn";b.textContent=RESUME>0?`▶ 繼續播放（從第 ${RESUME+1}/${ITEMS.length} 句）`:"▶ 一次念全部";}
+  const r=document.getElementById("restart"); if(r) r.style.display=RESUME>0?"inline-block":"none";
+  document.querySelectorAll(".it.now").forEach(e=>e.classList.remove("now")); }
+
+/* ============ 首頁 ============ */
+const $app=document.getElementById("app");
+const MODES={fill:"填空（容易錯的字）",full:"中翻英（整句）"};
+function home(){
+  S=null; stopAll();
+  const seen=ITEMS.filter(i=>DB[i.id]).length, mastered=ITEMS.filter(i=>DB[i.id]&&DB[i.id].box>=3).length, m=missed().length;
+  $app.innerHTML=`
+  <a class="link" href="index.html">← 主選單</a>
+  <header><div><h1>給我記住 🔥</h1><div class="sub">常用但常搭錯的說法</div></div></header>
+  <div class="stats">
+    <div class="stat"><b>${seen}/${ITEMS.length}</b><span>做過</span></div>
+    <div class="stat"><b>${mastered}</b><span>已熟練</span></div>
+    <div class="stat"><b style="color:var(--bad)">${m}</b><span>錯題</span></div>
+  </div>
+  <div class="card">
+    <h2>先聽一遍</h2>
+    <button class="btn ghost" id="listen">▶ 一次念全部<span class="s">逐句播放 ${ITEMS.length} 句，可邊看清單</span></button>
+  </div>
+  <div class="card">
+    <h2>練習</h2>
+    <button class="btn" id="fill">填空 · 容易錯的字<span class="s">動詞、介系詞、冠詞、單複數</span></button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="full">中翻英 · 打整句</button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="fix">只練改正搭配</button>
+      <button class="btn ghost" id="miss" ${m?"":"disabled"}>錯題複習 (${m})</button>
+    </div>
+  </div>
+  <p class="tip">冠詞不加填 <b>x</b> · 按兩下 Enter 檢查 · 一下到下一題</p>`;
+  const on=(id,f)=>document.getElementById(id).onclick=f;
+  on("listen",()=>list(true));
+  on("fill",()=>start(pick(ITEMS,15),"fill","填空"));
+  on("full",()=>start(pick(ITEMS,15),"full","中翻英"));
+  on("fix",()=>start(pick(ITEMS.filter(i=>i.orig),99),"fill","改正搭配"));
+  on("miss",()=>start(pick(missed(),20),Math.random()<.5?"fill":"full","錯題複習"));
+}
+
+/* ============ 練習 ============ */
+let S=null;
+function start(q,mode,label){ if(!q.length) return; S={queue:q.slice(),total:q.length,done:0,mode,label,missed:[],requeued:new Set()}; next(); }
+
+function next(){
+  if(!S.queue.length) return finish();
+  S.cur=S.queue.shift(); S.checked=false;
+  const it=S.cur, fill=S.mode==="fill";
+  const ia='autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
+  const q = fill
+    ? `<div class="fill">${it.parts.map((p,k)=>p.t!=null?esc(p.t):`<input data-b="${esc(p.b)}" ${ia}>`).join("")}</div>`
+    : "";
+  $app.innerHTML=`
+  <div class="top"><button class="link" id="quit">✕</button>
+    <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div><div class="count">${S.done+1}/${S.total}</div></div>
+  <div class="card">
+    <span class="tag">${fill?"填空":"中翻英"}</span>${it.orig?`<span class="tag fix">改正搭配</span>`:""}
+    <div class="zh">${esc(it.zh)}</div>
+    ${it.orig?`<div class="orig">不要說：<s>${esc(it.orig)}</s></div>`:""}
+    ${!fill&&it.hint?`<div class="orig" style="color:var(--accent)">提示：請用 <b>${esc(it.hint)}</b></div>`:""}
+    ${!fill&&!it.hint&&it.alt.length?`<div class="orig">有多種說法，意思對就算對</div>`:""}
+    ${q}
+  </div>
+  ${fill?"":`<input class="inp" id="inp" placeholder="打出英文…" ${ia}>`}
+  <p class="tip" id="tip">${fill?"冠詞不加填 x · ":""}按兩下 Enter 檢查</p>
+  <div id="fb"></div>
+  <button class="btn" id="go">檢查</button>`;
+  const inputs=[...$app.querySelectorAll(fill?".fill input":"#inp")], tip=document.getElementById("tip"), tipHTML=tip.innerHTML;
+  inputs[0].focus();
+  let armed=false;
+  inputs.forEach((inp,k)=>{
+    inp.addEventListener("input",()=>{
+      if(fill) inp.style.width=Math.max(7,inp.value.length+2)+"ch";
+      if(armed){armed=false;tip.innerHTML=tipHTML;tip.style.color="";}
+    });
+    inp.addEventListener("keydown",e=>{
+      if(e.key!=="Enter")return; e.preventDefault();
+      if(S.checked) return next();
+      const nextEmpty=inputs.slice(k+1).find(x=>!x.value.trim());
+      if(nextEmpty){ return nextEmpty.focus(); }
+      if(armed) return check();
+      armed=true; tip.innerHTML="再按一次 <b>Enter</b> 檢查"; tip.style.color="var(--accent)";
+    });
+  });
+  document.getElementById("go").onclick=()=>S.checked?next():check();
+  document.getElementById("quit").onclick=()=>{if(S.done===0||confirm("結束這回合？"))home();};
+}
+
+function grade(it,ok){
+  const d=rec(it.id); d.seen++; d.last=Date.now();
+  if(ok){d.right++;d.box=Math.min(d.box+1,5);d.missed=false;}
+  else{d.box=0;d.missed=true;
+    if(!S.missed.includes(it))S.missed.push(it);
+    if(!S.requeued.has(it.id)){S.requeued.add(it.id);S.queue.splice(Math.min(3,S.queue.length),0,it);S.total++;}}
+  save();
+}
+
+function check(){
+  const it=S.cur, fill=S.mode==="fill";
+  const inputs=[...$app.querySelectorAll(fill?".fill input":"#inp")];
+  const empty=inputs.find(i=>!i.value.trim());
+  if(empty){empty.focus();empty.classList.remove("shake");void empty.offsetWidth;empty.classList.add("shake");return;}
+  S.checked=true; S.done++;
+  let ok;
+  if(fill){
+    ok=true;
+    inputs.forEach(inp=>{
+      inp.readOnly=true;
+      const right=norm(inp.value)===norm(inp.dataset.b);
+      inp.classList.add(right?"ok":"bad");
+      if(!right){ok=false;const s=document.createElement("span");s.className="ans";s.textContent=inp.dataset.b==="x"?"∅":inp.dataset.b;inp.after(s);}
+    });
+  }else{
+    const inp=inputs[0]; inp.readOnly=true; ok=isRight(it,inp.value); inp.classList.add(ok?"ok":"bad");
+  }
+  grade(it,ok);
+  const tip=document.getElementById("tip"); tip.textContent="Enter 到下一題"; tip.style.color="";
+  document.getElementById("fb").innerHTML=`
+    <div class="fb ${ok?"ok":"bad"}">
+      <div class="head">${!ok?"❌ 正確說法":fill||isMain(it,inputs[0].value)?"✅ 記住了":"✅ 這樣說也對！這題要記住的說法是："}</div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl" title="播放">▶</button><div class="en">${keyed(it)}</div></div>
+      ${it.orig?`<div style="margin-top:6px;color:var(--muted);font-size:13px">不要說：<s>${esc(it.orig)}</s></div>`:""}
+      ${!fill&&!ok&&it.alt.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${it.alt.slice(0,3).map(a=>esc(a.replace(/one's/g,"my"))).join(" · ")}</div>`:""}
+      ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。${fill?"":` <button class="link" id="override" style="font-size:13px">其實我答對了</button>`}</div>`:""}
+    </div>`;
+  document.getElementById("pl").onclick=()=>speak(it.en);
+  const ov=document.getElementById("override");
+  if(ov) ov.onclick=()=>{ // 意思對、只是說法不同時，自己改判
+    const d=rec(it.id); d.right++; d.box=Math.max(d.box,1); d.missed=false; save();
+    S.missed=S.missed.filter(x=>x!==it); S.queue=S.queue.filter(x=>x!==it); if(S.requeued.delete(it.id)) S.total--;
+    inputs[0].classList.replace("bad","ok"); ov.parentElement.textContent="已改判為答對 👍";
+  };
+  speak(it.en);
+  const go=document.getElementById("go"); go.textContent=S.queue.length?"下一題 →":"看結果"; go.focus();
+}
+
+function finish(){
+  const first=S.total-S.requeued.size, pct=Math.round((first-S.missed.length)/Math.max(first,1)*100), {label,mode}=S;
+  $app.innerHTML=`
+  <div class="card result-big"><b>${pct}%</b><div style="color:var(--muted)">${esc(label)} · 第一次就答對 ${first-S.missed.length} / ${first}</div></div>
+  ${S.missed.length?`<div class="card"><h2>這回合錯的</h2><div class="list">${S.missed.map(it=>`<div class="it"><div><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div></div></div>`).join("")}</div></div>`:""}
+  <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
+  <button class="btn ghost" id="back">回首頁</button>`;
+  document.getElementById("again").onclick=()=>label==="錯題複習"?(missed().length?start(pick(missed(),20),mode,label):home())
+    :label==="改正搭配"?start(pick(ITEMS.filter(i=>i.orig),99),mode,label):start(pick(ITEMS,15),mode,label);
+  document.getElementById("back").onclick=home;
+}
+
+/* ============ 清單 + 一次念全部 ============ */
+function list(autoplay){
+  S=null;
+  const order=[...ITEMS.filter(i=>!i.orig),...ITEMS.filter(i=>i.orig)];
+  const row=it=>`<div class="it" id="r${ITEMS.indexOf(it)}"><button class="play" data-k="${ITEMS.indexOf(it)}">▶</button>
+      <div style="flex:1"><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div>
+      ${it.orig?`<div class="o">不要說：<s>${esc(it.orig)}</s></div>`:""}</div>
+      <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div></div>`;
+  $app.innerHTML=`<header><div><h1>全部句子</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
+    <div class="sticky"><button class="btn" id="playAll">▶ 一次念全部</button>
+      <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button></div></div>
+    <div class="card"><h2>實用語句</h2><div class="list">${order.filter(i=>!i.orig).map(row).join("")}</div></div>
+    <div class="card"><h2>改正搭配</h2><div class="list">${order.filter(i=>i.orig).map(row).join("")}</div></div>`;
+  $app.querySelectorAll(".play").forEach(b=>b.onclick=()=>speak(ITEMS[+b.dataset.k].en));
+  const pa=document.getElementById("playAll");
+  const begin=()=>{ playAll(order,it=>{
+      document.querySelectorAll(".it.now").forEach(e=>e.classList.remove("now"));
+      const el=document.getElementById("r"+ITEMS.indexOf(it)); if(el){el.classList.add("now");el.scrollIntoView({behavior:"smooth",block:"center"});}
+      pa.className="btn stop"; pa.textContent=`⏸ 暫停（${PLAY.i+1}/${order.length}）`;
+      document.getElementById("restart").style.display="none"; }); };
+  stopAll(); // 顯示「繼續播放」或「一次念全部」
+  pa.onclick=()=>PLAY?stopAll():begin();
+  document.getElementById("restart").onclick=()=>{RESUME=0;begin();};
+  document.getElementById("back").onclick=()=>{stopAll();home();};
+  if(autoplay) begin();
+}
+
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S&&S.checked&&e.target.id==="go"){e.preventDefault();next();} });
+speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+home();
+</script>
+</body>
+</html>

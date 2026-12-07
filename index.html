@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英文練習</title>
+<meta name="theme-color" content="#1f4e79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="英文練習">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
+  --accent:#1f4e79; --accent-soft:#e6eef6; --ok:#1e7a46; --bad:#b3261e;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
+    --accent:#7fb0e0; --accent-soft:#1c2a38; --ok:#5cc98a; --bad:#ff8a80; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:26px;margin:8px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+h2{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:24px 0 10px}
+a.item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin-bottom:10px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.ic{width:48px;height:48px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.body{flex:1;min-width:0}
+.t{font-weight:700;font-size:17px}
+.d{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.meta{font-size:12px;margin-top:6px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.meta .bad{color:var(--bad)}
+.arrow{color:var(--muted);font-size:20px}
+.soon{display:flex;align-items:center;gap:14px;border:1.5px dashed var(--line);border-radius:16px;padding:16px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>英文練習</h1>
+  <div class="sub">選一個今天要練的</div>
+
+  <h2>日常對話</h2>
+  <a class="item" href="daily.html">
+    <div class="ic">💬</div>
+    <div class="body">
+      <div class="t">120 個日常短句</div>
+      <div class="d">早安法 / 晚安法、短句填空、跟讀、聽寫</div>
+      <div class="meta" id="dailyMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+  <a class="item" href="memorize.html">
+    <div class="ic">🔥</div>
+    <div class="body">
+      <div class="t">給我記住</div>
+      <div class="d">實用語句 + 改正搭配 · 看中文打英文</div>
+      <div class="meta" id="memMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="item" href="units.html" id="convCard">
+    <div class="ic">🗣️</div>
+    <div class="body">
+      <div class="t">情境對話 · 16 Units</div>
+      <div class="d">小綠書：先背用詞表 → 再聽情境對話</div>
+      <div class="meta" id="convMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <h2>動詞</h2>
+  <a class="item" href="verbs.html">
+    <div class="ic">🔗</div>
+    <div class="body">
+      <div class="t">Phrasal Verbs</div>
+      <div class="d">121 個動詞 · 每個 10 句 · 一次念全部 / 填空 / 中翻英</div>
+      <div class="meta" id="verbMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <a class="item" href="sports.html">
+    <div class="ic">🏸</div>
+    <div class="body">
+      <div class="t">運動搭配 play / do / go</div>
+      <div class="d">33 個運動 · 每個 2 句 · 看運動打出搭配</div>
+      <div class="meta" id="sportMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+
+  <h2>Grammar</h2>
+  <a class="item" href="articles.html">
+    <div class="ic">📝</div>
+    <div class="body">
+      <div class="t">冠詞 Articles</div>
+      <div class="d">a / an / the / ∅ / 複數 · 打字填空</div>
+      <div class="meta" id="artMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
+  <div class="soon"><div class="ic" style="background:none">＋</div>更多文法練習之後加入</div>
+</div>
+<script>
+function get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+const tp=+get("tp",0), mist=get("mistakes",[]).length;
+document.getElementById("dailyMeta").innerHTML=
+  `已練習 <b>${tp}</b> 題`+(mist?` · <span class="bad">${mist} 題待加強</span>`:"");
+const db=get("gg_articles_v1",{});
+const vals=Object.values(db), seen=vals.length, mastered=vals.filter(v=>v.box>=3).length, missed=vals.filter(v=>v.missed).length;
+document.getElementById("artMeta").innerHTML=
+  seen?`做過 <b>${seen}</b>/152 · 熟練 <b>${mastered}</b>`+(missed?` · <span class="bad">錯題 ${missed}</span>`:""):"還沒開始練";
+const mem=Object.values(get("mem_v1",{}));
+document.getElementById("memMeta").innerHTML=mem.length
+  ?`做過 <b>${mem.length}</b> · 熟練 <b>${mem.filter(v=>v.box>=3).length}</b>`+(mem.some(v=>v.missed)?` · <span class="bad">錯題 ${mem.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+const vb=Object.values(get("verb_v1",{}));
+document.getElementById("verbMeta").innerHTML=vb.length
+  ?`做過 <b>${vb.length}</b>/1210 句`+(vb.some(v=>v.missed)?` · <span class="bad">錯題 ${vb.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+const cv=Object.values(get("conv_v1",{}));
+document.getElementById("convMeta").innerHTML=cv.length
+  ?`做過 <b>${cv.length}</b>/472 句用詞`+(cv.some(v=>v.missed)?` · <span class="bad">錯題 ${cv.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+const sp=Object.values(get("sport_v1",{}));
+document.getElementById("sportMeta").innerHTML=sp.length
+  ?`做過 <b>${sp.length}</b>/33`+(sp.some(v=>v.missed)?` · <span class="bad">錯題 ${sp.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+// 網路版沒有放小綠書內容：找不到 units.html 就把卡片藏起來
+if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";}).catch(()=>{});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+</script>
+</body>
+</html>

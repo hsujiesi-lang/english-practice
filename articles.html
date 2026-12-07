@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>冠詞練習</title>
+<meta name="theme-color" content="#1f4e79">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grammar Gym">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
+  --accent:#1f4e79; --accent-soft:#e6eef6;
+  --ok:#1e7a46; --ok-soft:#e3f3e9; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a6a00; --warn-soft:#fdf3d8;
+  --rA:#6b4fa3; --rL:#1f4e79; --rE:#b4531a; --rK:#2b7a78; --rP:#8a3b6e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
+    --accent:#7fb0e0; --accent-soft:#1c2a38;
+    --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b; --warn:#e8c15a; --warn-soft:#352b12;
+    --rA:#b39ddb; --rL:#7fb0e0; --rE:#f0a070; --rK:#6fcfcc; --rP:#e39acb;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px}
+header h1{font-size:20px;margin:0;letter-spacing:-.01em}
+header .sub{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;background:var(--accent);color:#fff;width:100%}
+@media (prefers-color-scheme: dark){.btn{color:#0f1720}}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--accent);font-size:15px;padding:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rulebtn{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;color:var(--ink)}
+.rulebtn .t{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.rulebtn .d{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.rulebtn .bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.rulebtn .bar i{display:block;height:100%;background:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+
+/* practice */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{font-size:21px;line-height:2.1;padding:22px 18px}
+.q input{font:inherit;font-size:19px;width:4.6ch;text-align:center;border:0;border-bottom:2px solid var(--accent);
+  background:var(--accent-soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 4px;margin:0 2px;outline:none}
+.q input.wide{width:auto}
+.q input:focus{background:var(--card);box-shadow:0 0 0 2px var(--accent)}
+.q input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.q input.bad{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.q input.near{border-color:var(--warn);background:var(--warn-soft)}
+.hint{color:var(--muted);font-size:15px}
+.ans{display:inline-block;font-weight:700;color:var(--ok);font-size:17px;margin:0 2px}
+.ans.none{color:var(--muted);font-weight:600}
+.tip{font-size:13px;color:var(--muted);margin:-4px 0 14px;text-align:center}
+.fb{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.6}
+.fb.ok{background:var(--ok-soft)}
+.fb.bad{background:var(--bad-soft)}
+.fb .head{font-weight:700;margin-bottom:6px}
+.fb .rule{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.fb .note{margin-top:8px;color:var(--ink)}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* rules */
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.rh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-bottom:4px}
+.rd{font-size:13px;color:var(--muted);margin-bottom:10px}
+.hidden{display:none}
+.result-big{text-align:center;padding:26px 18px}
+.result-big b{font-size:44px;display:block}
+.missed li{margin-bottom:8px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ======================= 規則 ======================= */
+const RULES = {
+  A:{name:"純抽象概念 → 不加冠詞", short:"∅ 抽象", color:"var(--rA)",
+     desc:"泛指概念本身（life, success, stress…），還有人生階段的 school / university、泛指的 society、學科。"},
+  L:{name:"抽象概念被「限定」→ the", short:"the 限定", color:"var(--rL)",
+     desc:"後面有 of… / that…、前文提過、指特定那一個。"},
+  E:{name:"抽象名詞變成「一種經驗 / 事件」→ a / an", short:"a/an 經驗", color:"var(--rE)",
+     desc:"It was a valuable experience. / a success / a challenge / a shock。母音「音」用 an。"},
+  K:{name:"非抽象、被預設已知 → the", short:"the 已知", color:"var(--rK)",
+     desc:"the deadline, the workplace, the system；唯一的東西、序數、最高級、情境中大家都知道的那個。"},
+  P:{name:"泛指一類東西 → 複數 s", short:"複數 泛指", color:"var(--rP)",
+     desc:"具體：books, phones, cities；社會現象 / 關係：long-distance relationships。"}
+};
+
+/* ======================= 題庫 =======================
+   [[答案|規則|提示]]：答案 x = 不加冠詞；多個可接受答案用 / 分隔
+   ## 後面是補充說明 */
+const RAW = `
+Most people just want to enjoy [[x|A]] life after graduation.
+Some people play video games to escape [[x|A]] reality.
+[[x|A]] Happiness is not something you can buy.
+Everyone has a different way to define [[x|A]] success.
+My parents always taught me to value [[x|A]] education.
+Good managers try to reduce [[x|A]] bias when they hire people.
+Many international students feel [[x|A]] pressure to get high grades.
+Going to the gym helps me deal with [[x|A]] stress.
+Joining a club is a great way to build [[x|A]] confidence.
+After high school, she moved to Melbourne to go to [[x|A]] university. ## go to university 是人生階段，不是指那棟建築。
+He left [[x|A]] school at sixteen and started working. ## leave school = 結束學生階段。
+[[x|A]] Society places a lot of pressure on young people. ## 泛指「社會」這個概念。
+People have fought for [[x|A]] freedom for centuries.
+I just need [[x|A]] time to think about it.
+[[x|A]] Honesty is the most important quality in a friend.
+She is studying [[x|A]] psychology at Melbourne Uni. ## 學科名稱不加冠詞。
+They say money can't buy [[x|A]] love.
+I don't have [[x|A]] patience for long queues.
+[[x|A]] Technology has changed the way we communicate.
+Kids learn [[x|A]] respect from their parents.
+I try not to sacrifice [[x|A]] sleep for [[x|A]] work.
+[[x|A]] Communication is the key to every friendship.
+[[x|A]] Mental health should be taken as seriously as physical health.
+She moved out at eighteen to gain [[x|A]] independence.
+Learning a new language takes [[x|A]] patience.
+[[x|A]] Music helps me relax when I'm studying.
+I value [[x|A]] privacy more than anything.
+[[x|A]] Climate change affects everyone.
+Some people think [[x|A]] money brings [[x|A]] happiness.
+[[x|A]] Nature is the best way to recharge after a long week.
+Do you believe in [[x|A]] luck?
+Her parents never put [[x|A]] pressure on her.
+[[the|L]] pressure of exams kept me awake all week. ## the + of：被 of exams 限定。
+I can't handle [[the|L]] stress that comes with this job. ## the + that：被 that 子句限定。
+Our tutorial focused on [[the|L]] society of the 21st century. ## 被 of the 21st century 限定。
+Moving out made me face [[the|L]] reality of adulthood.
+My new job is demanding. [[the|L]] pressure is real. ## 前文限定：指這份工作的壓力。
+Make sure you read [[the|L]] rubric before you start [[the|K]] essay. ## the rubric 是這份作業的評分標準；the essay 是大家知道的那篇。
+[[the|L]] success of the project surprised everyone.
+I'll never forget [[the|L]] happiness I felt on graduation day. ## I felt… 限定是「那份」快樂。
+[[the|L]] education that I received in Taiwan was very exam-focused.
+She often talks about [[the|L]] freedom of living alone.
+[[the|L]] confidence she showed in the interview impressed everyone.
+We need to talk about [[the|L]] bias in this research.
+[[the|L]] life of an international student is not always easy.
+My doctor explained [[the|L]] importance of sleep.
+[[the|L]] quality of the food here has really dropped.
+I love [[the|L]] culture of Japan. ## 對比：I love Japanese culture.（不加冠詞）
+I love [[x|A]] Japanese culture. ## 形容詞 + 抽象名詞仍是泛指，不加冠詞。對比：the culture of Japan。
+I like [[x|A]] music, but I can't stand [[the|L]] music they play at this café. ## 後半被 they play at this café 限定。
+[[x|A]] Life is short, so enjoy it.
+[[the|L]] life she lived was full of adventure.
+She is studying [[x|A]] history.
+[[the|L]] history of Melbourne is fascinating.
+I had a long talk with my mum last night. [[the|L]] conversation really helped. ## 前文提過的那段談話。
+[[the|L]] advice my tutor gave me was really useful.
+I appreciate [[the|L]] time you spent helping me.
+[[the|L]] stress of moving abroad made me sick for a week.
+We discussed [[the|L]] role of social media in politics.
+[[the|L]] knowledge you gain at university is only part of the experience.
+Studying abroad was [[a|E]] valuable experience. ## experience 當「一次經歷」可數 → a。
+Living in Melbourne has been [[an|E]] amazing experience. ## amazing 母音開頭 → an。
+Passing the exam was [[a|E]] huge success.
+The group project was [[a|E]] complete failure.
+Moving abroad is [[a|E]] challenge for most students.
+The news came as [[a|E]] shock to all of us.
+We live in [[a|E]] society that values productivity over rest. ## a society = 一種社會形態。
+Getting the scholarship was [[a|E]] pleasant surprise.
+It was [[an|E]] honour to give a speech at graduation. ## honour 的 h 不發音 → an。
+Missing the last train was [[a|E]] nightmare.
+I had [[a|E]] great time at the party.
+That was [[an|E]] important lesson for me.
+She has [[a|E]] strong desire to help others.
+It's [[a|E]] pity you can't come tonight.
+The road trip was [[an|E]] adventure from start to finish.
+Her first presentation was [[a|E]] total disaster.
+Finding a part-time job was [[a|E]] huge relief.
+Starting university is [[a|E]] big change.
+It was [[an|E]] honest mistake. ## honest 的 h 不發音 → an。
+Getting into Melbourne Uni was [[a|E]] dream come true.
+[[x|A]] Life is [[a|E]] journey, not a race.
+The interview was [[a|E]] useful learning experience.
+Working in a café was [[an|E]] eye-opening experience.
+The trip to Japan was [[a|E]] once-in-a-lifetime opportunity. ## once 唸 /wʌns/，是子音 w 的音 → a。
+Losing my wallet was [[an|E]] unpleasant experience.
+Being a tutor is [[a|E]] big responsibility.
+Moving abroad was [[a|E]] challenge, but it taught me [[x|A]] independence.
+We live in [[a|E]] society that rewards [[x|A]] hard work.
+Missing [[the|K]] deadline was a failure I often made in high school.
+Issues in [[the|K]] workplace are often overlooked. ## the workplace = 職場（大家預設知道的那個場域）。
+Many Asian students feel constrained by [[the|K]] education system.
+Our tutorial room is on [[the|K]] 49th floor. ## 序數前加 the。
+Can you turn off [[the|K]] lights before you leave?
+[[the|K]] sun was shining all afternoon. ## 世界上唯一的東西。
+I spend way too much time on [[the|K]] internet.
+Could you pass me [[the|K]] salt, please?
+Who is [[the|K]] lecturer for this subject?
+She was [[the|K]] first person in her family to go to [[x|A]] university.
+[[the|K]] government announced new visa rules yesterday.
+I left my keys on [[the|K]] kitchen table.
+This is [[the|K]] best coffee in Melbourne. ## 最高級前加 the。
+We waited for [[the|K]] tram for twenty minutes.
+Let's ask [[the|K]] tutor after class.
+[[the|K]] economy is slowing down this year.
+Is [[the|K]] library open on Sundays?
+Please submit your essay before [[the|K]] due date.
+I'll meet you at [[the|K]] entrance of the station.
+I checked [[the|K]] weather forecast before leaving.
+Don't forget to feed [[the|K]] cat before you go out. ## 家裡那隻貓，大家都知道是哪隻。
+[[the|K]] exam starts at nine, so don't be late.
+Who won [[the|K]] election?
+I'm going to [[the|K]] supermarket. Do you need anything?
+It's [[the|K]] most stressful week of the semester.
+[[the|K]] traffic in the CBD is terrible in the morning.
+[[the|K]] landlord finally fixed the heater.
+I like reading [[books|P|book]] before bed.
+The market sells all kinds of [[fruits/fruit|P|fruit]]. ## 強調「各種水果」用 fruits；fruit 當不可數也可。
+[[animals|P|animal]] should not be kept in small cages.
+[[phones|P|phone]] have changed the way teenagers socialise.
+Big [[cities|P|city]] are often expensive to live in. ## city → cities（子音 + y → ies）。
+Long-distance [[relationships|P|relationship]] are hard to maintain.
+Social media can damage intimate [[relationships|P|relationship]].
+Good interpersonal [[relationships|P|relationship]] make work less stressful.
+Workplace [[relationships|P|relationship]] can get complicated.
+Family [[relationships|P|relationship]] often change when you move abroad.
+I've been afraid of [[dogs|P|dog]] since I was a kid.
+[[students|P|student]] often feel stressed before exams.
+[[teachers|P|teacher]] deserve more [[x|A]] respect.
+I don't trust [[strangers|P|stranger]] online.
+[[smartphones|P|smartphone]] make it hard to focus.
+[[universities|P|university]] in Australia attract many international students.
+[[children|P|child]] learn languages faster than adults. ## 不規則複數：child → children。
+I love watching [[movies|P|movie]] on weekends.
+[[cats|P|cat]] are more independent than [[dogs|P|dog]].
+Online [[friendships|P|friendship]] can be just as real as offline ones.
+Part-time [[jobs|P|job]] help students gain [[x|A]] experience. ## experience 指「經驗（能力累積）」時不可數 → 不加冠詞。對比：a valuable experience（一次經歷）。
+[[x|A]] Success means different things to different [[people|P|person]]. ## person → people。
+I'm not a fan of [[horror movies|P|horror movie]].
+[[parents|P|parent]] always worry about their kids.
+Most [[landlords|P|landlord]] in Melbourne ask for a bond.
+[[cafés/cafes|P|café]] in Melbourne are always crowded on weekends.
+[[housemates|P|housemate]] can become your closest friends.
+[[apps|P|app]] like this make learning easier.
+[[exams|P|exam]] don't measure real intelligence.
+I usually buy [[vegetables|P|vegetable]] at the Queen Vic Market.
+[[women|P|woman]] are still underrepresented in tech. ## 不規則複數：woman → women。
+[[x|A]] Stress is normal, but [[the|L]] stress I felt before finals was extreme.
+[[x|A]] Education is important, but [[the|K]] education system needs to change.
+Living alone was [[a|E]] challenge at first, but now I enjoy [[the|L]] freedom it gives me.
+Moving abroad gave me [[x|A]] confidence and taught me to value [[x|A]] family.
+[[the|L]] pressure that parents put on [[children|P|child]] can be harmful.
+Getting [[a|E]] good night's sleep before [[the|K]] exam is important.
+`;
+
+/* ======================= 資料處理 ======================= */
+const ITEMS = RAW.trim().split("\n").map(s=>s.trim()).filter(Boolean).map(line=>{
+  const [text, note] = line.split("##").map(s=>s&&s.trim());
+  const blanks = [];
+  const parts = [];
+  let last = 0;
+  text.replace(/\[\[(.+?)\]\]/g,(m,inner,idx)=>{
+    parts.push({t:"text",v:text.slice(last,idx)});
+    const [ans,rule,hint] = inner.split("|");
+    blanks.push({answers:ans.split("/"),rule,hint});
+    parts.push({t:"blank",i:blanks.length-1});
+    last = idx+m.length;
+  });
+  parts.push({t:"text",v:text.slice(last)});
+  return {id:text, parts, blanks, note:note||"", rules:[...new Set(blanks.map(b=>b.rule))]};
+});
+
+/* ======================= 進度儲存 ======================= */
+const KEY="gg_articles_v1";
+let DB={};
+try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){DB={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
+
+function ruleStats(r){
+  let seen=0,right=0;
+  ITEMS.forEach(it=>{ if(!it.rules.includes(r)) return; const d=DB[it.id]; if(d){seen+=d.seen;right+=d.right;} });
+  return {seen,right,pct: seen? Math.round(right/seen*100):0};
+}
+const missedItems=()=>ITEMS.filter(it=>DB[it.id]&&DB[it.id].missed);
+
+/* 選題：錯題 > 沒做過 > 低熟練度，加點隨機 */
+function pick(pool,n){
+  const now=Date.now();
+  return pool.map(it=>{
+    const d=DB[it.id];
+    let s;
+    if(!d) s=1+Math.random()*2;
+    else if(d.missed) s=Math.random()*1.5;
+    else s=2+d.box*1.2 - Math.min((now-d.last)/864e5,5)*0.3 + Math.random()*2;
+    return {it,s};
+  }).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>x.it)
+    .sort(()=>Math.random()-.5);
+}
+
+/* ======================= 比對答案 ======================= */
+const NONE=["x","-","0","∅","none","no","無","不加","/"];
+function norm(s){
+  s=s.trim().toLowerCase().replace(/[.,!?;:]+$/,"").replace(/\s+/g," ").replace(/é/g,"e");
+  return NONE.includes(s)?"x":s;
+}
+function grade(blank,input){
+  const v=norm(input);
+  const answers=blank.answers.map(a=>norm(a));
+  if(answers.includes(v)) return "ok";
+  // a / an 搞混：規則對，發音錯
+  if((v==="a"&&answers.includes("an"))||(v==="an"&&answers.includes("a"))) return "near";
+  return "bad";
+}
+
+/* ======================= 畫面 ======================= */
+const $app=document.getElementById("app");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dot=r=>`<span class="dot" style="background:${RULES[r].color}"></span>`;
+
+function home(){
+  const totalSeen=ITEMS.filter(it=>DB[it.id]).length;
+  const mastered=ITEMS.filter(it=>DB[it.id]&&DB[it.id].box>=3).length;
+  const miss=missedItems().length;
+  $app.innerHTML=`
+  <a class="link" href="index.html" style="text-decoration:none;display:inline-block">← 主選單</a>
+  <header><div><h1>冠詞練習</h1><div class="sub">Grammar · a / an / the / ∅ / 複數</div></div>
+    <button class="link" id="toRules">規則表</button></header>
+  <div class="stats">
+    <div class="stat"><b>${totalSeen}/${ITEMS.length}</b><span>做過的題</span></div>
+    <div class="stat"><b>${mastered}</b><span>已熟練</span></div>
+    <div class="stat"><b style="color:var(--bad)">${miss}</b><span>錯題本</span></div>
+  </div>
+  <div class="card">
+    <h2>開始練習</h2>
+    <button class="btn" id="mix">混合練習 · 15 題</button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="mix30">加量 30 題</button>
+      <button class="btn ghost" id="miss" ${miss?"":"disabled"}>錯題複習 (${miss})</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>針對單一規則</h2>
+    <div class="grid">
+      ${Object.keys(RULES).map(r=>{const st=ruleStats(r);const n=ITEMS.filter(i=>i.rules.includes(r)).length;
+        return `<button class="rulebtn" data-r="${r}">
+          <div class="t">${dot(r)}${RULES[r].short}</div>
+          <div class="d">${n} 題 · ${st.seen?`正確率 ${st.pct}%`:"還沒練"}</div>
+          <div class="bar"><i style="width:${st.pct}%"></i></div></button>`}).join("")}
+    </div>
+  </div>
+  <p class="tip">不加冠詞輸入 <b>x</b>　·　按兩下 Enter 檢查 / 一下到下一題</p>
+  <div style="text-align:center"><button class="link" id="reset" style="color:var(--muted);font-size:13px">重設進度</button></div>`;
+  document.getElementById("mix").onclick=()=>start(pick(ITEMS,15),"混合練習");
+  document.getElementById("mix30").onclick=()=>start(pick(ITEMS,30),"混合練習");
+  document.getElementById("miss").onclick=()=>start(pick(missedItems(),20),"錯題複習");
+  document.getElementById("toRules").onclick=rulesPage;
+  document.getElementById("reset").onclick=()=>{if(confirm("確定要清除所有練習紀錄？")){DB={};save();home();}};
+  $app.querySelectorAll(".rulebtn").forEach(b=>b.onclick=()=>{
+    const r=b.dataset.r; start(pick(ITEMS.filter(i=>i.rules.includes(r)),15),RULES[r].short);
+  });
+}
+
+let S=null; // session
+function start(list,label){
+  if(!list.length) return;
+  S={queue:list.slice(),total:list.length,done:0,correct:0,label,missed:[],requeued:new Set(),checked:false,cur:null};
+  next();
+}
+
+function next(){
+  if(!S.queue.length) return finish();
+  S.cur=S.queue.shift(); S.checked=false;
+  const it=S.cur;
+  const html=it.parts.map(p=>{
+    if(p.t==="text") return esc(p.v);
+    const b=it.blanks[p.i];
+    if(b.hint){
+      const w=Math.max(b.hint.length+3,6);
+      return `<input data-i="${p.i}" class="wide" style="width:${w}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><span class="hint"> (${esc(b.hint)})</span>`;
+    }
+    return `<input data-i="${p.i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`;
+  }).join("");
+  $app.innerHTML=`
+  <div class="top"><button class="link" id="quit">✕</button>
+    <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div>
+    <div class="count">${S.done+1}/${S.total}</div></div>
+  <div class="card q" id="q">${html}</div>
+  <p class="tip">冠詞填 a / an / the，不加填 <b>x</b>；括號提示 → 填正確形式</p>
+  <div id="fb"></div>
+  <button class="btn" id="go">檢查</button>`;
+  const inputs=[...$app.querySelectorAll("#q input")];
+  inputs[0].focus();
+  let armed=false; // 按兩下 Enter 才檢查
+  const tip=$app.querySelector(".tip");
+  const tipText=tip.innerHTML;
+  const disarm=()=>{ if(armed){armed=false; tip.innerHTML=tipText; tip.style.color="";} };
+  inputs.forEach((inp,k)=>{
+    inp.addEventListener("input",disarm);
+    inp.addEventListener("keydown",e=>{
+      if(e.key!=="Enter") return; e.preventDefault();
+      if(S.checked) return next();
+      if(k<inputs.length-1 && !inputs[k+1].value.trim()){ disarm(); return inputs[k+1].focus(); }
+      if(armed) return check();
+      armed=true; tip.innerHTML="再按一次 <b>Enter</b> 檢查"; tip.style.color="var(--accent)";
+    });
+  });
+  document.getElementById("go").onclick=()=>S.checked?next():check();
+  document.getElementById("quit").onclick=()=>{ if(S.done===0||confirm("結束這回合？")) home(); };
+}
+
+function check(){
+  const it=S.cur;
+  const inputs=[...$app.querySelectorAll("#q input")];
+  const empty=inputs.find(i=>!i.value.trim());
+  if(empty){ empty.focus(); empty.classList.remove("shake"); void empty.offsetWidth; empty.classList.add("shake"); return; }
+  S.checked=true;
+  const results=inputs.map(inp=>{
+    const b=it.blanks[+inp.dataset.i];
+    const g=grade(b,inp.value);
+    inp.classList.add(g); inp.readOnly=true;
+    if(g!=="ok"){
+      const a=b.answers[0];
+      const span=document.createElement("span");
+      span.className="ans"+(a==="x"?" none":"");
+      span.textContent=a==="x"?"∅":a;
+      inp.after(span);
+    }
+    return {b,g};
+  });
+  const allOk=results.every(r=>r.g==="ok");
+  const d=rec(it.id);
+  d.seen++; d.last=Date.now();
+  if(allOk){ d.right++; d.box=Math.min(d.box+1,5); d.missed=false; S.correct++; }
+  else{
+    d.box=0; d.missed=true;
+    if(!S.missed.includes(it)) S.missed.push(it);
+    // 答錯的題目在這回合後面再出一次（active recall）
+    if(!S.requeued.has(it.id)){ S.requeued.add(it.id); S.queue.splice(Math.min(3,S.queue.length),0,it); S.total++; }
+  }
+  save();
+  S.done++;
+  const near=results.some(r=>r.g==="near");
+  const shownRules=[...new Set(results.map(r=>r.b.rule))];
+  document.getElementById("fb").innerHTML=`
+    <div class="fb ${allOk?"ok":"bad"}">
+      <div class="head">${allOk?"✅ 正確":near&&results.every(r=>r.g!=="bad")?"🟡 規則對了，但 a / an 要看「發音」":"❌ 再想想"}</div>
+      ${shownRules.map(r=>`<div class="rule">${dot(r)}<div><b>${RULES[r].name}</b></div></div>`).join("")}
+      ${it.note?`<div class="note">💡 ${esc(it.note)}</div>`:""}
+      ${!allOk?`<div class="note" style="color:var(--muted);font-size:13px">這題等一下會再出現一次。</div>`:""}
+    </div>`;
+  document.getElementById("go").textContent=S.queue.length?"下一題 →":"看結果";
+  document.getElementById("go").focus();
+  // 讓 Enter 在按鈕上也能進下一題
+}
+
+function finish(){
+  const firstTry=S.total-S.requeued.size;
+  const pct=Math.round((firstTry - S.missed.length)/Math.max(firstTry,1)*100);
+  const render=it=>it.parts.map(p=>{
+    if(p.t==="text") return esc(p.v);
+    const a=it.blanks[p.i].answers[0];
+    return `<b style="color:var(--ok)">${a==="x"?"∅":esc(a)}</b>`;
+  }).join("");
+  $app.innerHTML=`
+  <div class="card result-big"><b>${pct}%</b><div class="sub" style="color:var(--muted)">${esc(S.label)} · 第一次就答對 ${firstTry-S.missed.length} / ${firstTry}</div></div>
+  ${S.missed.length?`<div class="card"><h2>這回合錯的（已加入錯題本）</h2><ul class="missed">
+    ${S.missed.map(it=>`<li>${render(it)}<br><span style="font-size:12px;color:var(--muted)">${it.rules.map(r=>RULES[r].short).join(" · ")}</span></li>`).join("")}
+  </ul></div>`:""}
+  <button class="btn" id="again">再來一回合</button>
+  <div style="height:10px"></div>
+  <button class="btn ghost" id="back">回首頁</button>`;
+  const label=S.label;
+  document.getElementById("again").onclick=()=>{
+    const r=Object.keys(RULES).find(k=>RULES[k].short===label);
+    if(label==="錯題複習") return missedItems().length?start(pick(missedItems(),20),label):home();
+    start(pick(r?ITEMS.filter(i=>i.rules.includes(r)):ITEMS,15),label);
+  };
+  document.getElementById("back").onclick=home;
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && S && S.checked && e.target.id==="go"){ e.preventDefault(); next(); }
+});
+
+function rulesPage(){
+  const T=(rows,h)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+  const sec=(r,body)=>`<div class="card"><div class="rh">${dot(r)}${RULES[r].name}</div><div class="rd">${RULES[r].desc}</div>${body}</div>`;
+  $app.innerHTML=`
+  <header><div><h1>冠詞規則表</h1><div class="sub">練習時先別偷看 😉</div></div><button class="link" id="back">← 回首頁</button></header>
+  ${sec("A",T([["life","enjoy <b>life</b>"],["reality","escape <b>reality</b>"],["freedom","fight for <b>freedom</b>"],["success","define <b>success</b>"],["happiness","pursue <b>happiness</b>"],["education","value <b>education</b>"],["bias","reduce <b>bias</b>"],["pressure","feel <b>pressure</b>"],["stress","deal with <b>stress</b>"],["confidence","build <b>confidence</b>"],["college / school / university","人生階段，不需 the"],["society","<b>society</b> places pressure…"]],["名詞","正確用法"]))}
+  ${sec("L",T([["the + of","<b>the pressure of exams</b><br>the society of the 21st century"],["the + that","<b>the stress that students face</b>"],["前文限定","This job is hard. <b>The pressure</b> is real."],["特定現實","face <b>the reality of adulthood</b>"],["the rubric","（這份作業的）評分標準"]],["用法","例句"]))}
+  ${sec("E",T([["an experience","It was <b>a valuable experience</b>."],["a success","Passing the exam was <b>a success</b>."],["a failure","Missing the deadline was <b>a failure</b>."],["a challenge","Moving abroad is <b>a challenge</b>."],["a shock","It came as <b>a shock</b>."],["a society","We live in <b>a society</b> that values productivity over rest."]],["名詞","例句"]))}
+  ${sec("K",T([["the deadline","Missing <b>the deadline</b> was a failure…"],["the workplace","Issues in <b>the workplace</b> are often overlooked."],["the system","…constrained by <b>the education system</b>"],["the 49th floor","序數前要加 the"]],["名詞","例句"]))}
+  ${sec("P",T([["水果","<b>fruits</b>"],["書","<b>books</b>"],["動物","<b>animals</b>"],["手機","<b>phones</b>"],["城市","<b>cities</b>"],["遠距離關係","<b>long-distance relationships</b>"],["親密關係","<b>intimate relationships</b>"],["人際關係","<b>interpersonal relationships</b>"],["工作關係","<b>workplace relationships</b>"],["家庭關係","<b>family relationships</b>"]],["類型","正確用法"]))}`;
+  document.getElementById("back").onclick=home;
+}
+
+home();
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>

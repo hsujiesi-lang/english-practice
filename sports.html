@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>運動搭配 play / do / go</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
+  --accent:#1f4e79; --accent-soft:#e6eef6;
+  --ok:#1e7a46; --ok-soft:#e3f3e9; --bad:#b3261e; --bad-soft:#fbe7e5;
+  --play:#1f4e79; --do:#8a4b0f; --go:#1e7a46;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
+    --accent:#7fb0e0; --accent-soft:#1c2a38;
+    --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b;
+    --play:#7fb0e0; --do:#e8a45a; --go:#5cc98a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+header{padding:8px 0 16px}
+header h1{font-size:20px;margin:0}
+header .sub{font-size:13px;color:var(--muted);margin-top:2px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;background:var(--accent);color:#fff;width:100%}
+@media (prefers-color-scheme: dark){.btn{color:#0f1720}}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+.btn.stop{background:var(--bad)}
+.btn.sm{padding:10px 12px;font-size:14px}
+.link{background:none;border:0;color:var(--accent);font-size:15px;padding:6px 0;text-decoration:none;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chips button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.grp{font-size:14px;font-weight:700;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.grp .k{padding:2px 10px;border-radius:999px;color:#fff;font-size:13px}
+@media (prefers-color-scheme: dark){.grp .k{color:#111}}
+.k.play{background:var(--play)}.k.do{background:var(--do)}.k.go{background:var(--go)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.it .ph{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+.it .ph small{font-weight:500;color:var(--muted);font-size:13px}
+.s{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.s .en{font-size:15px;line-height:1.45}
+.s .zh{font-size:13px;color:var(--muted);margin-top:2px}
+.pb{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:999px;width:28px;height:28px;flex:none;font-size:11px;padding:0}
+.now{background:var(--accent-soft);border-radius:8px;outline:2px solid var(--accent)}
+b.c-play{color:var(--play)}b.c-do{color:var(--do)}b.c-go{color:var(--go)}
+.sticky{position:sticky;top:0;background:var(--bg);padding:6px 0 8px;z-index:2}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.big{font-size:30px;font-weight:800;text-align:center;margin:8px 0 2px}
+.bigzh{text-align:center;color:var(--muted);font-size:15px}
+.inp{width:100%;font:inherit;font-size:18px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none;text-align:center}
+.inp:focus{border-color:var(--accent)}
+.inp.ok{border-color:var(--ok);background:var(--ok-soft)}.inp.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tip{font-size:13px;color:var(--muted);margin:8px 0 14px;text-align:center}
+.fb{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.6}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb .head{font-weight:700;margin-bottom:4px;font-size:17px}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.result-big{text-align:center;padding:26px 18px}.result-big b{font-size:44px;display:block}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px;color:var(--accent)}.stats span{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* g: play/do/go ; sp: 練習時顯示的「運動本身」 ; a: 正確搭配 ; alt: 也接受的說法 */
+const DATA=[
+ {g:"play",sp:"basketball",zh:"籃球",a:"play basketball",s:[
+  ["We play basketball at the park every Sunday morning.","我們每週日早上在公園打籃球。"],
+  ["He played basketball in high school, so he's pretty tall and fast.","他高中有打籃球，所以又高又快。"]]},
+ {g:"play",sp:"soccer",zh:"足球（美式說法）",a:"play soccer",s:[
+  ["My little brother plays soccer after school twice a week.","我弟弟每週放學後踢兩次足球。"],
+  ["Do you want to play soccer with us this weekend?","這週末要不要跟我們一起踢足球？"]]},
+ {g:"play",sp:"football",zh:"足球／美式足球",a:"play football",s:[
+  ["In the UK, kids play football in the street all the time.","在英國，小孩常常在街上踢足球。"],
+  ["My housemate used to play football for his uni team.","我室友以前是大學校隊的足球員。"]]},
+ {g:"play",sp:"tennis",zh:"網球",a:"play tennis",s:[
+  ["I'm going to play tennis with Amy after work.","我下班後要跟 Amy 打網球。"],
+  ["She learned to play tennis when she was six.","她六歲就開始學打網球。"]]},
+ {g:"play",sp:"badminton",zh:"羽毛球",a:"play badminton",s:[
+  ["We used to play badminton in the school gym during lunch.","我們以前午休時會在學校體育館打羽毛球。"],
+  ["Let's book a court and play badminton on Friday night.","我們訂個場地，週五晚上去打羽毛球吧。"]]},
+ {g:"play",sp:"volleyball",zh:"排球",a:"play volleyball",s:[
+  ["They play volleyball on the beach every summer.","他們每年夏天都在海邊打排球。"],
+  ["I joined a club so I could play volleyball and meet new people.","我加入社團，這樣可以打排球又能認識新朋友。"]]},
+ {g:"play",sp:"baseball",zh:"棒球",a:"play baseball",s:[
+  ["A lot of kids in Taiwan grow up playing baseball.","很多台灣小孩從小就打棒球。"],
+  ["My dad still plays baseball with his old friends on weekends.","我爸週末還會跟老朋友打棒球。"]]},
+ {g:"play",sp:"table tennis",zh:"桌球／乒乓球",a:"play table tennis",s:[
+  ["There's a table in the common room, so we play table tennis at night.","交誼廳有一張桌子，所以我們晚上會打桌球。"],
+  ["I'm not very good, but I love to play table tennis.","我打得不太好，但我很喜歡打桌球。"]]},
+ {g:"play",sp:"golf",zh:"高爾夫",a:"play golf",s:[
+  ["My boss plays golf with clients on Friday afternoons.","我老闆週五下午會跟客戶打高爾夫。"],
+  ["I've never played golf before. Is it hard?","我從來沒打過高爾夫，很難嗎？"]]},
+ {g:"play",sp:"cricket",zh:"板球",a:"play cricket",s:[
+  ["In Australia, lots of people play cricket in summer.","在澳洲，很多人夏天會打板球。"],
+  ["My classmate from India taught me how to play cricket.","我的印度同學教我怎麼打板球。"]]},
+ {g:"play",sp:"hockey",zh:"曲棍球／冰球",a:"play hockey",s:[
+  ["He moved to Canada and started to play hockey.","他搬到加拿大後開始打冰球。"],
+  ["My sister plays hockey for her school team.","我姊姊是學校曲棍球隊的。"]]},
+
+ {g:"do",sp:"yoga",zh:"瑜伽",a:"do yoga",s:[
+  ["I do yoga every morning to wake myself up.","我每天早上做瑜伽讓自己清醒。"],
+  ["She started doing yoga to help with her back pain.","她開始做瑜伽來改善背痛。"]]},
+ {g:"do",sp:"Pilates",zh:"皮拉提斯",a:"do pilates",s:[
+  ["I do Pilates twice a week at the studio near my place.","我每週去家附近的教室做兩次皮拉提斯。"],
+  ["Doing Pilates has really improved my posture.","做皮拉提斯真的讓我的體態變好了。"]]},
+ {g:"do",sp:"gymnastics",zh:"體操",a:"do gymnastics",s:[
+  ["My niece does gymnastics, and she can do a backflip.","我姪女練體操，她會後空翻。"],
+  ["I did gymnastics as a kid, but I stopped in high school.","我小時候練過體操，高中就沒練了。"]]},
+ {g:"do",sp:"karate",zh:"空手道",a:"do karate",s:[
+  ["He's done karate for ten years and has a black belt.","他練空手道十年了，是黑帶。"],
+  ["My parents made me do karate when I was little.","我小時候爸媽叫我去學空手道。"]]},
+ {g:"do",sp:"judo",zh:"柔道",a:"do judo",s:[
+  ["My cousin does judo and competes every year.","我表弟練柔道，每年都比賽。"],
+  ["I tried to do judo once, but I kept falling over.","我試過一次柔道，結果一直跌倒。"]]},
+ {g:"do",sp:"taekwondo",zh:"跆拳道",a:"do taekwondo",s:[
+  ["Lots of kids in Taiwan do taekwondo after school.","很多台灣小孩放學後去學跆拳道。"],
+  ["She does taekwondo to stay fit and feel safe.","她練跆拳道來保持身材也比較有安全感。"]]},
+ {g:"do",sp:"aerobics",zh:"有氧運動",a:"do aerobics",s:[
+  ["My mum does aerobics at the community center.","我媽在社區中心跳有氧。"],
+  ["We did aerobics to music in PE class.","我們體育課有跟著音樂做有氧。"]]},
+ {g:"do",sp:"weight training",zh:"重量訓練",a:"do weight training",s:[
+  ["I do weight training three times a week at the gym.","我每週去健身房做三次重訓。"],
+  ["You should do weight training if you want to get stronger.","想變強壯的話你應該做重訓。"]]},
+ {g:"do",sp:"strength training",zh:"肌力訓練",a:"do strength training",s:[
+  ["My physio told me to do strength training for my knees.","我的物理治療師叫我做肌力訓練來保護膝蓋。"],
+  ["I do strength training on Mondays and cardio on Thursdays.","我週一做肌力訓練，週四做有氧。"]]},
+ {g:"do",sp:"martial arts",zh:"武術",a:"do martial arts",s:[
+  ["He's done martial arts since he was a kid.","他從小就練武術。"],
+  ["I want to do martial arts to build confidence.","我想練武術來建立自信。"]]},
+ {g:"do",sp:"exercise",zh:"運動（泛指）",a:"do exercise",alt:["exercise","do some exercise"],s:[
+  ["I try to do some exercise every day, even if it's just a walk.","我每天都盡量做點運動，就算只是散步。"],
+  ["You need to do more exercise if you sit at a desk all day.","如果你整天坐辦公桌，就需要多運動。"]]},
+
+ {g:"go",sp:"running",zh:"跑步",a:"go running",alt:["run"],s:[
+  ["I go running along the river before class.","我上課前會沿著河邊跑步。"],
+  ["Do you want to go running with me tomorrow morning?","明天早上要不要跟我去跑步？"]]},
+ {g:"go",sp:"jogging",zh:"慢跑",a:"go jogging",alt:["jog"],s:[
+  ["My dad goes jogging in the park every evening.","我爸每天傍晚去公園慢跑。"],
+  ["I jog slowly, so I usually go jogging alone.","我跑很慢，所以通常自己去慢跑。"]]},
+ {g:"go",sp:"swimming",zh:"游泳",a:"go swimming",alt:["swim"],s:[
+  ["It's so hot today. Let's go swimming at the beach!","今天好熱，我們去海邊游泳吧！"],
+  ["I swim laps at the pool to relax after work.","我下班後去泳池游幾趟放鬆。"]]},
+ {g:"go",sp:"cycling",zh:"騎腳踏車",a:"go cycling",alt:["cycle"],s:[
+  ["We went cycling along the coast last weekend.","我們上週末沿著海岸騎腳踏車。"],
+  ["I cycle to uni every day, so I don't need a bus pass.","我每天騎車去學校，所以不需要公車卡。"]]},
+ {g:"go",sp:"hiking",zh:"健行／爬山",a:"go hiking",alt:["hike"],s:[
+  ["We're going hiking in the Dandenongs on Saturday.","我們週六要去 Dandenong 山區健行。"],
+  ["I love to hike when the weather is cool.","天氣涼的時候我很喜歡去健行。"]]},
+ {g:"go",sp:"skiing",zh:"滑雪",a:"go skiing",alt:["ski"],s:[
+  ["We're planning to go skiing in Japan this winter.","我們打算今年冬天去日本滑雪。"],
+  ["I can't ski very well yet, so I stay on the easy slopes.","我還滑得不太好，所以都待在簡單的雪道。"]]},
+ {g:"go",sp:"skating",zh:"溜冰",a:"go skating",alt:["skate"],s:[
+  ["There's an ice rink nearby. Let's go skating tonight.","附近有溜冰場，我們今晚去溜冰吧。"],
+  ["She learned to skate when she lived in Canada.","她住在加拿大時學會了溜冰。"]]},
+ {g:"go",sp:"surfing",zh:"衝浪",a:"go surfing",alt:["surf"],s:[
+  ["My friends go surfing at Torquay every summer.","我朋友每年夏天都去 Torquay 衝浪。"],
+  ["I tried to surf once, but I couldn't even stand up.","我試過衝浪一次，結果連站都站不起來。"]]},
+ {g:"go",sp:"climbing",zh:"攀岩／爬山",a:"go climbing",alt:["climb"],s:[
+  ["We go climbing at the indoor gym on Wednesdays.","我們每週三去室內攀岩館攀岩。"],
+  ["He climbs mountains all over the world.","他在世界各地爬山。"]]},
+ {g:"go",sp:"walking",zh:"走路／散步健走",a:"go walking",alt:["walk"],s:[
+  ["My grandparents go walking in the park after dinner.","我爺爺奶奶晚餐後去公園散步。"],
+  ["I usually walk to work when it's not raining.","沒下雨的時候我通常走路上班。"]]},
+ {g:"go",sp:"boxing",zh:"拳擊",a:"go boxing",alt:["box"],s:[
+  ["I go boxing after work to release stress.","我下班後去打拳擊紓壓。"],
+  ["He boxed in college, so he's really fit.","他大學時打過拳擊，所以身材很好。"]]},
+];
+DATA.forEach((d,i)=>d.id="sp"+i);
+const G={play:"Play + 球類運動",do:"Do + 運動／訓練",go:"Go + -ing（或直接當動詞）"};
+
+const KEY="sport_v1";
+let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
+const isMissed=d=>DB[d.id]&&DB[d.id].missed;
+function pick(pool,n){
+  return pool.map(v=>{const d=DB[v.id];return {v,s:!d?1+Math.random()*2:d.missed?Math.random()*1.5:2+d.box*1.2+Math.random()*2};})
+    .sort((a,b)=>a.s-b.s).slice(0,n).map(x=>x.v).sort(()=>Math.random()-.5);
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g," ").replace(/\b(a|an|the|to)\b/g," ").replace(/\s+/g," ").trim();
+const hl=(en,d)=>{ // 句子裡把搭配詞上色
+  const verbs={play:"play(?:s|ed|ing)?",do:"(?:do|does|did|done|doing)",go:"(?:go|goes|went|gone|going)"};
+  let out=esc(en).replace(new RegExp(`\\b${verbs[d.g]}\\b(?:\\s+(?:some|more))?\\s+${d.sp}`,"i"),m=>`<b class="c-${d.g}">${m}</b>`);
+  if(!out.includes("<b")&&d.alt) out=out.replace(new RegExp(`\\b${d.alt[0].replace(/e$/,"")}\\w*`,"i"),m=>`<b class="c-${d.g}">${m}</b>`);
+  return out;
+};
+
+/* 發音 */
+let RATE=.9, VOICE=null;
+const pickVoice=()=>{const vs=speechSynthesis.getVoices().filter(v=>v.lang==="en-US");VOICE=vs.find(v=>v.name.includes("Samantha"))||vs[0]||null;};
+pickVoice(); speechSynthesis.onvoiceschanged=pickVoice;
+function utter(t,onend){const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=RATE;if(VOICE)u.voice=VOICE;if(onend)u.onend=onend;return u;}
+function speak(t){try{stopAll();speechSynthesis.cancel();speechSynthesis.speak(utter(t));}catch(e){}}
+let PLAY=null; const RESUME={};
+function playAll(key,list,onStep){
+  stopAll(); PLAY={key,i:RESUME[key]||0,list,timer:null};
+  const step=()=>{
+    if(!PLAY)return;
+    if(PLAY.i>=PLAY.list.length){RESUME[key]=0;PLAY=null;stopAll();return;}
+    const it=PLAY.list[PLAY.i]; onStep(it,PLAY.i);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter(it.en,()=>{if(!PLAY)return;PLAY.timer=setTimeout(()=>{if(!PLAY)return;PLAY.i++;step();},800);}));
+  };
+  step();
+}
+function stopAll(){
+  if(PLAY){clearTimeout(PLAY.timer);RESUME[PLAY.key]=PLAY.i;PLAY=null;}
+  try{speechSynthesis.cancel();}catch(e){}
+  document.querySelectorAll(".now").forEach(e=>e.classList.remove("now"));
+  const b=document.getElementById("playAll"); if(b) label(b);
+}
+function label(b){
+  const at=RESUME[b.dataset.key]||0,n=+b.dataset.n;
+  b.className="btn"; b.textContent=at>0?`▶ 繼續播放（從第 ${at+1}/${n} 句）`:"▶ 一次念全部";
+  const r=document.getElementById("restart"); if(r) r.style.display=at>0?"inline-block":"none";
+}
+
+const $app=document.getElementById("app");
+const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f;};
+let S=null, FILTER="all";
+
+function home(){
+  S=null; stopAll(); window.scrollTo(0,0);
+  const pool=FILTER==="all"?DATA:DATA.filter(d=>d.g===FILTER);
+  const seen=DATA.filter(d=>DB[d.id]).length, good=DATA.filter(d=>DB[d.id]&&DB[d.id].box>=2).length, m=DATA.filter(isMissed).length;
+  // 一次念全部：搭配 + 兩個例句
+  const list=[]; pool.forEach(d=>{list.push({en:d.a.replace("pilates","Pilates"),el:`h${d.id}`});d.s.forEach((s,j)=>list.push({en:s[0],el:`s${d.id}-${j}`}));});
+  $app.innerHTML=`
+  <a class="link" href="index.html">← 主選單</a>
+  <header><h1>運動搭配 · play / do / go</h1><div class="sub">${DATA.length} 個運動 · 每個 2 句例句 · 練習時只給你運動，你打出搭配</div></header>
+  <div class="stats"><div><b>${seen}/${DATA.length}</b><span>做過</span></div><div><b>${good}</b><span>熟練</span></div><div><b style="color:var(--bad)">${m}</b><span>錯題</span></div></div>
+  <div class="card">
+    <h2>練習：看運動 → 打搭配</h2>
+    <div class="chips">${["all","play","do","go"].map(k=>`<button data-f="${k}" class="${FILTER===k?"on":""}">${k==="all"?"全部":k}</button>`).join("")}</div>
+    <button class="btn" id="practice">開始（${Math.min(15,pool.length)} 題）<span style="display:block;font-size:12px;font-weight:500;opacity:.8">例：看到 yoga → 打 do yoga；running → go running</span></button>
+    ${m?`<div style="height:8px"></div><button class="btn ghost sm" id="miss">錯題複習 (${m})</button>`:""}
+  </div>
+  <div class="sticky">
+    <button class="btn" id="playAll" data-key="list-${FILTER}" data-n="${list.length}"></button>
+    <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button>
+    <button class="link" id="rate" style="font-size:13px;margin-left:12px">語速 ${RATE}x</button></div>
+  </div>
+  ${["play","do","go"].filter(g=>FILTER==="all"||FILTER===g).map(g=>`
+    <div class="grp"><span class="k ${g}">${g}</span>${G[g]}</div>
+    ${DATA.filter(d=>d.g===g).map(d=>`<div class="it">
+      <div class="ph" id="h${d.id}"><button class="pb" data-t="${esc(d.a)}">▶</button><b class="c-${g}">${esc(d.a.replace("pilates","Pilates"))}</b>${d.alt&&d.g==="go"?`<small>/ ${esc(d.alt[0])}</small>`:""}<small>${esc(d.zh)}</small></div>
+      ${d.s.map((s,j)=>`<div class="s" id="s${d.id}-${j}"><button class="pb" data-t="${esc(s[0])}">▶</button><div><div class="en">${hl(s[0],d)}</div><div class="zh">${esc(s[1])}</div></div></div>`).join("")}
+    </div>`).join("")}`).join("")}`;
+  $app.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;home();});
+  $app.querySelectorAll(".pb").forEach(b=>b.onclick=()=>speak(b.dataset.t));
+  on("practice",()=>start(pick(pool,15)));
+  on("miss",()=>start(pick(DATA.filter(isMissed),20)));
+  on("rate",e=>{RATE=RATE===.9?.75:RATE===.75?1:.9;e.target.textContent=`語速 ${RATE}x`;});
+  const pa=document.getElementById("playAll"); label(pa);
+  const go=()=>playAll(pa.dataset.key,list,(it,i)=>{
+    document.querySelectorAll(".now").forEach(e=>e.classList.remove("now"));
+    const el=document.getElementById(it.el); if(el){el.classList.add("now");el.scrollIntoView({behavior:"smooth",block:"center"});}
+    pa.className="btn stop"; pa.textContent=`⏸ 暫停（${i+1}/${list.length}）`; document.getElementById("restart").style.display="none";
+  });
+  pa.onclick=()=>PLAY?stopAll():go();
+  on("restart",()=>{RESUME[pa.dataset.key]=0;go();});
+}
+
+function start(q){ if(!q.length)return; stopAll(); S={queue:q.slice(),total:q.length,done:0,missed:[],requeued:new Set()}; next(); }
+function next(){
+  if(!S.queue.length) return finish();
+  S.cur=S.queue.shift(); S.checked=false; window.scrollTo(0,0);
+  const d=S.cur;
+  $app.innerHTML=`
+  <div class="top"><button class="link" id="quit">✕</button>
+    <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div><div class="count">${S.done+1}/${S.total}</div></div>
+  <div class="card"><div class="big">${esc(d.sp)}</div><div class="bigzh">${esc(d.zh)}</div></div>
+  <input class="inp" id="inp" placeholder="play / do / go + ？" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="tip" id="tip">按兩下 Enter 檢查</p>
+  <div id="fb"></div>
+  <button class="btn" id="go">檢查</button>`;
+  const inp=document.getElementById("inp"), tip=document.getElementById("tip"); inp.focus();
+  let armed=false;
+  inp.addEventListener("input",()=>{if(armed){armed=false;tip.textContent="按兩下 Enter 檢查";tip.style.color="";}});
+  inp.addEventListener("keydown",e=>{
+    if(e.key!=="Enter")return; e.preventDefault();
+    if(S.checked) return next();
+    if(armed) return doCheck();
+    armed=true; tip.innerHTML="再按一次 <b>Enter</b> 檢查"; tip.style.color="var(--accent)";
+  });
+  on("go",()=>S.checked?next():doCheck());
+  on("quit",()=>{if(S.done===0||confirm("結束這回合？"))home();});
+}
+function doCheck(){
+  const d=S.cur, inp=document.getElementById("inp");
+  if(!inp.value.trim()){inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");return;}
+  S.checked=true; S.done++; inp.readOnly=true;
+  const ans=norm(inp.value), ok=[d.a,...(d.alt||[])].some(x=>norm(x)===ans);
+  inp.classList.add(ok?"ok":"bad");
+  const r=rec(d.id); r.seen++; r.last=Date.now();
+  if(ok){r.right++;r.box=Math.min(r.box+1,5);r.missed=false;}
+  else{r.box=0;r.missed=true;if(!S.missed.includes(d))S.missed.push(d);
+    if(!S.requeued.has(d.id)){S.requeued.add(d.id);S.queue.splice(Math.min(3,S.queue.length),0,d);S.total++;}}
+  save();
+  const tip=document.getElementById("tip"); tip.textContent="Enter 到下一題"; tip.style.color="";
+  const A=d.a.replace("pilates","Pilates");
+  document.getElementById("fb").innerHTML=`
+    <div class="fb ${ok?"ok":"bad"}"><div class="head">${ok?"✅ ":"❌ 要說 "}<b class="c-${d.g}">${esc(A)}</b>${d.g==="go"?` <span style="font-weight:500;font-size:14px;color:var(--muted)">（或直接 ${esc(d.alt[0])}）</span>`:""}</div>
+      ${d.s.map(s=>`<div class="s"><button class="pb" data-t="${esc(s[0])}">▶</button><div><div class="en">${hl(s[0],d)}</div><div class="zh">${esc(s[1])}</div></div></div>`).join("")}
+    </div>`;
+  document.querySelectorAll("#fb .pb").forEach(b=>b.onclick=()=>speak(b.dataset.t));
+  speak(A);
+  const go=document.getElementById("go"); go.textContent=S.queue.length?"下一題 →":"看結果"; go.focus();
+}
+function finish(){
+  const first=S.total-S.requeued.size, pct=Math.round((first-S.missed.length)/Math.max(first,1)*100);
+  $app.innerHTML=`
+  <div class="card result-big"><b>${pct}%</b><div style="color:var(--muted)">第一次就答對 ${first-S.missed.length} / ${first}</div></div>
+  ${S.missed.length?`<div class="card"><h2>這回合錯的</h2>${S.missed.map(d=>`<div style="padding:6px 0">${esc(d.sp)} → <b class="c-${d.g}">${esc(d.a.replace("pilates","Pilates"))}</b></div>`).join("")}</div>`:""}
+  <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
+  <button class="btn ghost" id="back">回列表</button>`;
+  on("again",()=>start(pick(FILTER==="all"?DATA:DATA.filter(d=>d.g===FILTER),15)));
+  on("back",home);
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S&&S.checked&&e.target.id==="go"){e.preventDefault();next();} });
+home();
+</script>
+</body>
+</html>
