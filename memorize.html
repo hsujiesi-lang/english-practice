@@ -99,7 +99,7 @@ const RAW = `
 [try out] new [sports] | 嘗試新的運動
 [spend] time [alone] | 享受 / 度過獨處時間
 love [the] atmosphere | 喜歡某處的氛圍
-[get into] [the] habit [of] doing something | 養成做某事的習慣
+[get into] [the] habit [of] doing something | 養成做某事的習慣 | get into a habit of reading
 plan [things] [in] advance | 提前規劃事情
 go [with] [the] flow | 順其自然
 have [the] courage [to] do something | 有勇氣做某事
@@ -119,12 +119,17 @@ Do you need [some] help [with] that? | 你需要幫忙嗎？
 [spend] more time [practising] writing | 花更多時間練習寫作 | increase my writing practice
 [clear] my [mind] | 讓腦袋放空 / 清空思緒 | clear my thoughts
 [develop] [a] new hobby | 培養新的興趣 | build a new hobby
-[gain] [x] business knowledge | 獲得商業知識 | learn about business-related knowledge
+[gain] [x] business knowledge | 獲得商業知識 | learn about business knowledge
 work [in] [a] corporate environment | 在企業環境工作 | work in organisations
 [discover] [x] potential | 發掘潛力 | find out potentials
 [broaden] my [horizons] | 開闊我的視野
-[make] [x] progress | 有進步 / 取得進展
+[make] [x] progress | 有進步 / 取得進展 | gain improvement
 Things don't [go] [according to] [x] plan. | 事情沒有照計畫進行
+seek help [from] [professionals] | 向專業人士求助 | seek help from professions
+read [every day] | 每天閱讀 | reading everyday
+[time] and [patience] | 時間和耐心 | time and patient
+[gain] [exposure] [to] something | 接觸到某事物 / 累積…的經驗 | to exposure to
+[improve] [ourselves] | 提升我們自己 | improve ourself
 `;
 const ITEMS = RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
   const [raw,zh,orig]=l.split("|").map(s=>s&&s.trim());
@@ -171,6 +176,11 @@ const ALT={
  "discover potential":["discover one's potential","unlock one's potential","explore one's potential","find one's potential","realise one's potential","realize one's potential","discover one's full potential","unlock potential","discover hidden potential"],
  "broaden my horizons":["broaden one's horizons","expand one's horizons","widen one's horizons"],
  "make progress":["make some progress","make more progress","make great progress","make good progress","make a lot of progress","make real progress","make steady progress"],
+ "seek help from professionals":["get help from professionals","seek professional help","get professional help","ask professionals for help","seek help from a professional","get help from a professional"],
+ "read every day":["read daily","read books every day","reading every day","read something every day"],
+ "time and patience":["patience and time"],
+ "gain exposure to something":["get exposure to something","gain more exposure to something","get more exposure to something","be exposed to something"],
+ "improve ourselves":["better ourselves","keep improving ourselves","develop ourselves"],
  "Things don't go according to plan.":["things do not go according to plan","things don't go as planned","things do not go as planned","things don't go the way i planned","things didn't go according to plan","things did not go according to plan","things didn't go as planned","things don't work out as planned","things don't always go according to plan","things don't go to plan","things aren't going according to plan","things are not going according to plan","things don't turn out as planned"],
 };
 ITEMS.forEach(it=>{const a=ALT[it.en]; it.alt=Array.isArray(a)?a:(a&&a.alt)||[]; it.hint=a&&!Array.isArray(a)?a.hint:"";});

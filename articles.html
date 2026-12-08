@@ -15,14 +15,14 @@
   --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
   --accent:#1f4e79; --accent-soft:#e6eef6;
   --ok:#1e7a46; --ok-soft:#e3f3e9; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a6a00; --warn-soft:#fdf3d8;
-  --rA:#6b4fa3; --rL:#1f4e79; --rE:#b4531a; --rK:#2b7a78; --rP:#8a3b6e;
+  --rA:#6b4fa3; --rL:#1f4e79; --rE:#b4531a; --rK:#2b7a78; --rP:#8a3b6e; --rN:#5c6b1f;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
     --accent:#7fb0e0; --accent-soft:#1c2a38;
     --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b; --warn:#e8c15a; --warn-soft:#352b12;
-    --rA:#b39ddb; --rL:#7fb0e0; --rE:#f0a070; --rK:#6fcfcc; --rP:#e39acb;
+    --rA:#b39ddb; --rL:#7fb0e0; --rE:#f0a070; --rK:#6fcfcc; --rP:#e39acb; --rN:#c5d56a;
   }
 }
 *{box-sizing:border-box}
@@ -109,7 +109,9 @@ const RULES = {
   K:{name:"非抽象、被預設已知 → the", short:"the 已知", color:"var(--rK)",
      desc:"the deadline, the workplace, the system；唯一的東西、序數、最高級、情境中大家都知道的那個。"},
   P:{name:"泛指一類東西 → 複數 s", short:"複數 泛指", color:"var(--rP)",
-     desc:"具體：books, phones, cities；社會現象 / 關係：long-distance relationships。"}
+     desc:"具體：books, phones, cities；社會現象 / 關係：long-distance relationships。"},
+  N:{name:"名詞形式：單數可數要有限定詞、單複數要對", short:"名詞形式", color:"var(--rN)",
+     desc:"單數可數名詞（habit, chance）前面一定要有 a / the / my；potential 不加 s；固定複數：horizons、points of view。"}
 };
 
 /* ======================= 題庫 =======================
@@ -267,6 +269,18 @@ I usually buy [[vegetables|P|vegetable]] at the Queen Vic Market.
 Living alone was [[a|E]] challenge at first, but now I enjoy [[the|L]] freedom it gives me.
 Moving abroad gave me [[x|A]] confidence and taught me to value [[x|A]] family.
 [[the|L]] pressure that parents put on [[children|P|child]] can be harmful.
+If you don't apply now, you'll give up [[the|L]] chance to study abroad. ## give up the chance to…：後面的 to V 限定了是哪個機會 → the
+I didn't want to give up [[the|L]] chance to work with such a great team.
+It takes time to develop [[a|N]] habit, so be patient. ## habit 是單數可數名詞，前面一定要有 a / the / my
+Reading before bed is [[a|N]] good habit to develop.
+I'm trying to get into [[the|L]] habit of reading every night. ## get into the habit of + V-ing（固定用 the，不是 a habit of）
+My roommate got into [[the|L]] habit of cooking at home to save money.
+Living with housemates teaches you to respect different [[points|N|point]] of [[view|N|view]]. ## points of view：複數加在 point，不是 point of views
+In a good discussion, everyone shares their [[points|N|point]] of [[view|N|view]].
+University is a great place to discover our [[potential|N|potential]]. ## potential 不可數，不加 s
+Trying new things helps you reach your full [[potential|N|potential]].
+Studying abroad really expanded my [[horizons|N|horizon]]. ## expand / broaden one's horizons：固定用複數
+Travelling is the best way to broaden your [[horizons|N|horizon]].
 Getting [[a|E]] good night's sleep before [[the|K]] exam is important.
 `;
 
@@ -509,7 +523,8 @@ function rulesPage(){
   ${sec("L",T([["the + of","<b>the pressure of exams</b><br>the society of the 21st century"],["the + that","<b>the stress that students face</b>"],["前文限定","This job is hard. <b>The pressure</b> is real."],["特定現實","face <b>the reality of adulthood</b>"],["the rubric","（這份作業的）評分標準"]],["用法","例句"]))}
   ${sec("E",T([["an experience","It was <b>a valuable experience</b>."],["a success","Passing the exam was <b>a success</b>."],["a failure","Missing the deadline was <b>a failure</b>."],["a challenge","Moving abroad is <b>a challenge</b>."],["a shock","It came as <b>a shock</b>."],["a society","We live in <b>a society</b> that values productivity over rest."]],["名詞","例句"]))}
   ${sec("K",T([["the deadline","Missing <b>the deadline</b> was a failure…"],["the workplace","Issues in <b>the workplace</b> are often overlooked."],["the system","…constrained by <b>the education system</b>"],["the 49th floor","序數前要加 the"]],["名詞","例句"]))}
-  ${sec("P",T([["水果","<b>fruits</b>"],["書","<b>books</b>"],["動物","<b>animals</b>"],["手機","<b>phones</b>"],["城市","<b>cities</b>"],["遠距離關係","<b>long-distance relationships</b>"],["親密關係","<b>intimate relationships</b>"],["人際關係","<b>interpersonal relationships</b>"],["工作關係","<b>workplace relationships</b>"],["家庭關係","<b>family relationships</b>"]],["類型","正確用法"]))}`;
+  ${sec("P",T([["水果","<b>fruits</b>"],["書","<b>books</b>"],["動物","<b>animals</b>"],["手機","<b>phones</b>"],["城市","<b>cities</b>"],["遠距離關係","<b>long-distance relationships</b>"],["親密關係","<b>intimate relationships</b>"],["人際關係","<b>interpersonal relationships</b>"],["工作關係","<b>workplace relationships</b>"],["家庭關係","<b>family relationships</b>"]],["類型","正確用法"]))}
+  ${sec("N",T([["a habit","develop <b>a habit</b>（不是 develop habit）"],["the habit of","get into <b>the habit of</b> reading"],["the chance","give up <b>the chance</b> to…"],["points of view","different <b>points of view</b>"],["potential","discover our <b>potential</b>（不加 s）"],["horizons","expand my <b>horizons</b>"]],["名詞","正確用法"]))}`;
   document.getElementById("back").onclick=home;
 }
 

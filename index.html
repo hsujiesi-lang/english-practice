@@ -80,7 +80,7 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
     <div class="ic">🔗</div>
     <div class="body">
       <div class="t">Phrasal Verbs</div>
-      <div class="d">121 個動詞 · 每個 10 句 · 一次念全部 / 填空 / 中翻英</div>
+      <div class="d">122 個動詞 · 每個 10 句 · 一次念全部 / 填空 / 中翻英</div>
       <div class="meta" id="verbMeta"></div>
     </div>
     <div class="arrow">›</div>
@@ -106,6 +106,15 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
     </div>
     <div class="arrow">›</div>
   </a>
+  <a class="item" href="prep.html">
+    <div class="ic">📍</div>
+    <div class="body">
+      <div class="t">Prepositions 介系詞</div>
+      <div class="d">常漏的介系詞 · 每個 10 句 · 填空 / 中翻英 / 一次念全部</div>
+      <div class="meta" id="prepMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
   <div class="soon"><div class="ic" style="background:none">＋</div>更多文法練習之後加入</div>
 </div>
 <script>
@@ -116,19 +125,22 @@ document.getElementById("dailyMeta").innerHTML=
 const db=get("gg_articles_v1",{});
 const vals=Object.values(db), seen=vals.length, mastered=vals.filter(v=>v.box>=3).length, missed=vals.filter(v=>v.missed).length;
 document.getElementById("artMeta").innerHTML=
-  seen?`做過 <b>${seen}</b>/152 · 熟練 <b>${mastered}</b>`+(missed?` · <span class="bad">錯題 ${missed}</span>`:""):"還沒開始練";
+  seen?`做過 <b>${seen}</b>/164 · 熟練 <b>${mastered}</b>`+(missed?` · <span class="bad">錯題 ${missed}</span>`:""):"還沒開始練";
 const mem=Object.values(get("mem_v1",{}));
 document.getElementById("memMeta").innerHTML=mem.length
   ?`做過 <b>${mem.length}</b> · 熟練 <b>${mem.filter(v=>v.box>=3).length}</b>`+(mem.some(v=>v.missed)?` · <span class="bad">錯題 ${mem.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 const vb=Object.values(get("verb_v1",{}));
 document.getElementById("verbMeta").innerHTML=vb.length
-  ?`做過 <b>${vb.length}</b>/1210 句`+(vb.some(v=>v.missed)?` · <span class="bad">錯題 ${vb.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+  ?`做過 <b>${vb.length}</b>/1221 句`+(vb.some(v=>v.missed)?` · <span class="bad">錯題 ${vb.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 const cv=Object.values(get("conv_v1",{}));
 document.getElementById("convMeta").innerHTML=cv.length
   ?`做過 <b>${cv.length}</b>/472 句用詞`+(cv.some(v=>v.missed)?` · <span class="bad">錯題 ${cv.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 const sp=Object.values(get("sport_v1",{}));
 document.getElementById("sportMeta").innerHTML=sp.length
   ?`做過 <b>${sp.length}</b>/33`+(sp.some(v=>v.missed)?` · <span class="bad">錯題 ${sp.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+const pp=Object.values(get("prep_v1",{}));
+document.getElementById("prepMeta").innerHTML=pp.length
+  ?`做過 <b>${pp.length}</b>/30 句`+(pp.some(v=>v.missed)?` · <span class="bad">錯題 ${pp.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 // 網路版沒有放小綠書內容：找不到 units.html 就把卡片藏起來
 if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";}).catch(()=>{});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
