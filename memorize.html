@@ -80,6 +80,11 @@ button{font:inherit;cursor:pointer}
 .box{font-size:11px;color:var(--muted);flex:none}
 .sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);border-radius:10px;padding:9px 4px;font-size:15px;font-weight:600}
+.seg button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}.seg button.on small{color:#fff;opacity:.85}
+@media (prefers-color-scheme: dark){.seg button.on,.seg button.on small{color:#0f1720}}
 .result-big{text-align:center;padding:26px 18px}.result-big b{font-size:44px;display:block}
 </style>
 </head>
@@ -93,6 +98,7 @@ button{font:inherit;cursor:pointer}
    [x] = 這裡「不加冠詞」，填空時要填 x
    one's 可以填 my / your…；something、A、B 可以填任何字 */
 const RAW = `
+# 第一集
 [improve] one's [spoken] English | 提升英文口說能力
 [get] better [at] doing something | 更擅長做某件事
 [take up] [a] new hobby | 培養新的興趣
@@ -109,7 +115,7 @@ have [the] courage [to] do something | 有勇氣做某事
 [keep in touch] [with] each other | 與彼此保持聯繫
 face-to-face [interaction] | 面對面交流
 find [a] balance [between] A [and] B | 在 A 與 B 之間取得平衡
-[stay] [at] [a] hotel | 住飯店
+[stay] [at] [a] hotel | 住飯店 | stay in a hotel
 I [had] [an] amazing time. | 我玩得很開心 / 度過很棒的時光
 eat [out] | 外出吃飯
 [try] [x] Taiwanese food | 嚐嚐台灣菜
@@ -130,15 +136,38 @@ read [every day] | 每天閱讀 | reading everyday
 [time] and [patience] | 時間和耐心 | time and patient
 [gain] [exposure] [to] something | 接觸到某事物 / 累積…的經驗 | to exposure to
 [improve] [ourselves] | 提升我們自己 | improve ourself
+# 第二集
+[take] responsibility [for] something | 為……負責
+[handle] [x] pressure | 應對壓力
+[reach] [a] compromise | 達成妥協
+[resolve] [conflicts] | 解決衝突
+[demanding] | 要求高的、費心力的
+[rewarding] | 有成就感的、值得的
+[reliable] | 可靠的
+[cost-effective] | 具有成本效益的
+[convenient] | 便利的
+[stick to] [a] budget | 遵守預算
+make [informed] [decisions] | 做出有充分資訊依據的決定
+[take] something [into] [consideration] | 將某事納入考量
+[maintain] [meaningful] [relationships] | 維持有意義的人際關係
+[respect] [x] personal [boundaries] | 尊重個人界線
+[take] something [for] [granted] | 將某事視為理所當然
+[adapt] [to] new [environments] | 適應新環境
 `;
-const ITEMS = RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+let SETNO=1;
+const LINES=[]; // [第幾集, 那一行]
+RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const m=l.match(/^#\s*第(.)集/); if(m) SETNO="一二三四五六七八九十".indexOf(m[1])+1; else LINES.push([SETNO,l]);
+});
+const SETS=[...new Set(LINES.map(x=>x[0]))];
+const ITEMS = LINES.map(([set,l])=>{
   const [raw,zh,orig]=l.split("|").map(s=>s&&s.trim());
   const en=raw.replace(/\[x\]\s*/g,"").replace(/\[|\]/g,"");
   // 拆成 文字 / 空格 片段
   const parts=[]; let last=0;
   raw.replace(/\[(.+?)\]/g,(m,a,i)=>{parts.push({t:raw.slice(last,i)});parts.push({b:a});last=i+m.length;});
   parts.push({t:raw.slice(last)});
-  return {id:en,en,zh,orig:orig||"",parts,blanks:parts.filter(p=>p.b).map(p=>p.b)};
+  return {id:en,en,zh,orig:orig||"",set,parts,blanks:parts.filter(p=>p.b).map(p=>p.b)};
 });
 
 /* 中翻英：也接受的說法（one's = my/your…；something = 任何內容；A and B = 任何兩件事）
@@ -161,7 +190,7 @@ const ALT={
  "keep in touch with each other":["stay in touch with each other","keep in contact with each other","stay in contact with each other","keep in touch","stay in touch","keep in touch with one another","stay in touch with one another"],
  "face-to-face interaction":["face to face interaction","in-person interaction","in person interaction","face-to-face communication","face to face communication","face-to-face interactions","face to face interactions","in-person communication","in person communication"],
  "find a balance between A and B":["strike a balance between A and B","find the balance between A and B","find a good balance between A and B","balance A and B","keep a balance between A and B","maintain a balance between A and B"],
- "stay at a hotel":["stay in a hotel","stay at the hotel","stay in the hotel"],
+ "stay at a hotel":[],
  "I had an amazing time.":["i had a great time","i had a wonderful time","i had a fantastic time","i had so much fun","i had a lot of fun","i had a blast","i had a really good time","i had such a good time","i had a good time","i had an awesome time","i had a really great time","i had a really amazing time","i had such a great time","i had such an amazing time","i really enjoyed myself","i enjoyed myself","i had a lovely time"],
  "eat out":["dine out","go out to eat","go out for dinner","go out for a meal","eat at a restaurant","go out for lunch"],
  "try Taiwanese food":["try some taiwanese food","try taiwanese cuisine","try some taiwanese cuisine","taste taiwanese food","taste some taiwanese food","try taiwanese dishes","try some taiwanese dishes"],
@@ -181,6 +210,21 @@ const ALT={
  "time and patience":["patience and time"],
  "gain exposure to something":["get exposure to something","gain more exposure to something","get more exposure to something","be exposed to something"],
  "improve ourselves":["better ourselves","keep improving ourselves","develop ourselves"],
+ /* ---- 第二集 ---- */
+ "take responsibility for something":["take responsibility for","take full responsibility for something","be responsible for something","take responsibility"],
+ "handle pressure":["handle the pressure","cope with pressure","deal with pressure","manage pressure","handle stress","cope with stress","deal with stress","work under pressure"],
+ "reach a compromise":["come to a compromise","find a compromise","make a compromise","reach a middle ground","find a middle ground"],
+ "resolve conflicts":["resolve conflict","resolve a conflict","resolve the conflict","solve conflicts","settle conflicts","handle conflicts","deal with conflicts","manage conflicts"],
+ "rewarding":["fulfilling","worthwhile"],
+ "reliable":["dependable","trustworthy"],
+ "cost-effective":["cost effective","costeffective"],
+ "stick to a budget":["stick to the budget","stick to one's budget","keep to a budget","stay within budget","stay within a budget","stay within the budget","stay on budget"],
+ "make informed decisions":["make an informed decision","make well-informed decisions","make well informed decisions","make a well-informed decision"],
+ "take something into consideration":["take something into account","take into consideration something","take into account something","consider something"],
+ "maintain meaningful relationships":["keep meaningful relationships","sustain meaningful relationships","keep up meaningful relationships","maintain meaningful connections","build and maintain meaningful relationships","maintain a meaningful relationship"],
+ "respect personal boundaries":["respect people's personal boundaries","respect other people's personal boundaries","respect others' personal boundaries","respect one's personal boundaries","respect other people's boundaries","respect people's boundaries","respect boundaries"],
+ "take something for granted":["take for granted"],
+ "adapt to new environments":["adapt to a new environment","adjust to new environments","adjust to a new environment","get used to new environments","get used to a new environment","adapt to new surroundings"],
  "Things don't go according to plan.":["things do not go according to plan","things don't go as planned","things do not go as planned","things don't go the way i planned","things didn't go according to plan","things did not go according to plan","things didn't go as planned","things don't work out as planned","things don't always go according to plan","things don't go to plan","things aren't going according to plan","things are not going according to plan","things don't turn out as planned"],
 };
 ITEMS.forEach(it=>{const a=ALT[it.en]; it.alt=Array.isArray(a)?a:(a&&a.alt)||[]; it.hint=a&&!Array.isArray(a)?a.hint:"";});
@@ -190,7 +234,9 @@ const KEY="mem_v1";
 let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
-const missed=()=>ITEMS.filter(i=>DB[i.id]&&DB[i.id].missed);
+let CUR=+(localStorage.getItem("mem_set")??1); if(CUR&&!SETS.includes(CUR)) CUR=1; // 0 = 全部
+const POOL=()=>CUR?ITEMS.filter(i=>i.set===CUR):ITEMS;
+const missed=()=>POOL().filter(i=>DB[i.id]&&DB[i.id].missed);
 function pick(pool,n){
   return pool.map(it=>{const d=DB[it.id];
     const s=!d?1+Math.random()*2:d.missed?Math.random()*1.5:2+d.box*1.2+Math.random()*2;
@@ -238,7 +284,7 @@ function playAll(list,onStep){
 function stopAll(){ // 停止 = 暫停，記住位置
   if(PLAY){clearTimeout(PLAY.timer);RESUME=PLAY.i;PLAY=null;}
   try{speechSynthesis.cancel();}catch(e){}
-  const b=document.getElementById("playAll"); if(b){b.className="btn";b.textContent=RESUME>0?`▶ 繼續播放（從第 ${RESUME+1}/${ITEMS.length} 句）`:"▶ 一次念全部";}
+  const b=document.getElementById("playAll"); if(b){b.className="btn";b.textContent=RESUME>0?`▶ 繼續播放（從第 ${RESUME+1}/${POOL().length} 句）`:"▶ 一次念全部";}
   const r=document.getElementById("restart"); if(r) r.style.display=RESUME>0?"inline-block":"none";
   document.querySelectorAll(".it.now").forEach(e=>e.classList.remove("now")); }
 
@@ -247,18 +293,21 @@ const $app=document.getElementById("app");
 const MODES={fill:"填空（容易錯的字）",full:"中翻英（整句）"};
 function home(){
   S=null; stopAll();
-  const seen=ITEMS.filter(i=>DB[i.id]).length, mastered=ITEMS.filter(i=>DB[i.id]&&DB[i.id].box>=3).length, m=missed().length;
+  const P=POOL(), seen=P.filter(i=>DB[i.id]).length, mastered=P.filter(i=>DB[i.id]&&DB[i.id].box>=3).length, m=missed().length, fx=P.filter(i=>i.orig).length;
+  const NUM="一二三四五六七八九十";
   $app.innerHTML=`
   <a class="link" href="index.html">← 主選單</a>
   <header><div><h1>給我記住 🔥</h1><div class="sub">常用但常搭錯的說法</div></div></header>
+  <div class="seg">${SETS.map(n=>`<button data-s="${n}" class="${CUR===n?"on":""}">第${NUM[n-1]}集<small>${ITEMS.filter(i=>i.set===n).length} 句</small></button>`).join("")}
+    <button data-s="0" class="${CUR===0?"on":""}">全部<small>${ITEMS.length} 句</small></button></div>
   <div class="stats">
-    <div class="stat"><b>${seen}/${ITEMS.length}</b><span>做過</span></div>
+    <div class="stat"><b>${seen}/${P.length}</b><span>做過</span></div>
     <div class="stat"><b>${mastered}</b><span>已熟練</span></div>
     <div class="stat"><b style="color:var(--bad)">${m}</b><span>錯題</span></div>
   </div>
   <div class="card">
     <h2>先聽一遍</h2>
-    <button class="btn ghost" id="listen">▶ 一次念全部<span class="s">逐句播放 ${ITEMS.length} 句，可邊看清單</span></button>
+    <button class="btn ghost" id="listen">▶ 一次念全部<span class="s">逐句播放 ${P.length} 句，可邊看清單</span></button>
   </div>
   <div class="card">
     <h2>練習</h2>
@@ -266,16 +315,17 @@ function home(){
     <div style="height:10px"></div>
     <button class="btn ghost" id="full">中翻英 · 打整句</button>
     <div class="row" style="margin-top:10px">
-      <button class="btn ghost" id="fix">只練改正搭配</button>
+      <button class="btn ghost" id="fix" ${fx?"":"disabled"}>只練改正搭配${fx?` (${fx})`:""}</button>
       <button class="btn ghost" id="miss" ${m?"":"disabled"}>錯題複習 (${m})</button>
     </div>
   </div>
   <p class="tip">冠詞不加填 <b>x</b> · 按兩下 Enter 檢查 · 一下到下一題</p>`;
   const on=(id,f)=>document.getElementById(id).onclick=f;
   on("listen",()=>list(true));
-  on("fill",()=>start(pick(ITEMS,15),"fill","填空"));
-  on("full",()=>start(pick(ITEMS,15),"full","中翻英"));
-  on("fix",()=>start(pick(ITEMS.filter(i=>i.orig),99),"fill","改正搭配"));
+  $app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{CUR=+b.dataset.s;RESUME=0;try{localStorage.setItem("mem_set",CUR)}catch(e){}home();});
+  on("fill",()=>start(pick(P,15),"fill","填空"));
+  on("full",()=>start(pick(P,15),"full","中翻英"));
+  on("fix",()=>start(pick(P.filter(i=>i.orig),99),"fill","改正搭配"));
   on("miss",()=>start(pick(missed(),20),Math.random()<.5?"fill":"full","錯題複習"));
 }
 
@@ -383,23 +433,23 @@ function finish(){
   <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
   <button class="btn ghost" id="back">回首頁</button>`;
   document.getElementById("again").onclick=()=>label==="錯題複習"?(missed().length?start(pick(missed(),20),mode,label):home())
-    :label==="改正搭配"?start(pick(ITEMS.filter(i=>i.orig),99),mode,label):start(pick(ITEMS,15),mode,label);
+    :label==="改正搭配"?start(pick(POOL().filter(i=>i.orig),99),mode,label):start(pick(POOL(),15),mode,label);
   document.getElementById("back").onclick=home;
 }
 
 /* ============ 清單 + 一次念全部 ============ */
 function list(autoplay){
   S=null;
-  const order=[...ITEMS.filter(i=>!i.orig),...ITEMS.filter(i=>i.orig)];
+  const P=POOL(), order=[...P.filter(i=>!i.orig),...P.filter(i=>i.orig)];
   const row=it=>`<div class="it" id="r${ITEMS.indexOf(it)}"><button class="play" data-k="${ITEMS.indexOf(it)}">▶</button>
       <div style="flex:1"><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div>
       ${it.orig?`<div class="o">不要說：<s>${esc(it.orig)}</s></div>`:""}</div>
       <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div></div>`;
-  $app.innerHTML=`<header><div><h1>全部句子</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
+  $app.innerHTML=`<header><div><h1>${CUR?`第${"一二三四五六七八九十"[CUR-1]}集`:"全部句子"}</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
     <div class="sticky"><button class="btn" id="playAll">▶ 一次念全部</button>
       <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button></div></div>
     <div class="card"><h2>實用語句</h2><div class="list">${order.filter(i=>!i.orig).map(row).join("")}</div></div>
-    <div class="card"><h2>改正搭配</h2><div class="list">${order.filter(i=>i.orig).map(row).join("")}</div></div>`;
+    ${order.some(i=>i.orig)?`<div class="card"><h2>改正搭配</h2><div class="list">${order.filter(i=>i.orig).map(row).join("")}</div></div>`:""}`;
   $app.querySelectorAll(".play").forEach(b=>b.onclick=()=>speak(ITEMS[+b.dataset.k].en));
   const pa=document.getElementById("playAll");
   const begin=()=>{ playAll(order,it=>{
