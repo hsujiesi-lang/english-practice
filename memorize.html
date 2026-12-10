@@ -77,6 +77,7 @@ button{font:inherit;cursor:pointer}
 .list .en{font-weight:600}
 .list .z{font-size:13px;color:var(--muted)}
 .list .o{font-size:12px;color:var(--muted)}
+.exs{font-size:14px;margin-top:6px;padding-left:10px;border-left:2px solid var(--line)}.exs span{display:block;font-size:12px;color:var(--muted)}
 .box{font-size:11px;color:var(--muted);flex:none}
 .sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -90,6 +91,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script src="mem_ex.js"></script>
 <script>
 /* ============ 題庫：之後要加新的，照格式加一行就好 ============
    實用語句：  英文 | 中文
@@ -154,6 +156,10 @@ make [informed] [decisions] | 做出有充分資訊依據的決定
 [take] something [for] [granted] | 將某事視為理所當然
 [adapt] [to] new [environments] | 適應新環境
 `;
+// 拆成 文字 / 空格 片段
+function split(raw){const parts=[]; let last=0;
+  raw.replace(/\[(.+?)\]/g,(m,a,i)=>{parts.push({t:raw.slice(last,i)});parts.push({b:a});last=i+m.length;});
+  parts.push({t:raw.slice(last)}); return parts;}
 let SETNO=1;
 const LINES=[]; // [第幾集, 那一行]
 RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
@@ -163,10 +169,7 @@ const SETS=[...new Set(LINES.map(x=>x[0]))];
 const ITEMS = LINES.map(([set,l])=>{
   const [raw,zh,orig]=l.split("|").map(s=>s&&s.trim());
   const en=raw.replace(/\[x\]\s*/g,"").replace(/\[|\]/g,"");
-  // 拆成 文字 / 空格 片段
-  const parts=[]; let last=0;
-  raw.replace(/\[(.+?)\]/g,(m,a,i)=>{parts.push({t:raw.slice(last,i)});parts.push({b:a});last=i+m.length;});
-  parts.push({t:raw.slice(last)});
+  const parts=split(raw);
   return {id:en,en,zh,orig:orig||"",set,parts,blanks:parts.filter(p=>p.b).map(p=>p.b)};
 });
 
@@ -227,6 +230,7 @@ const ALT={
  "adapt to new environments":["adapt to a new environment","adjust to new environments","adjust to a new environment","get used to new environments","get used to a new environment","adapt to new surroundings"],
  "Things don't go according to plan.":["things do not go according to plan","things don't go as planned","things do not go as planned","things don't go the way i planned","things didn't go according to plan","things did not go according to plan","things didn't go as planned","things don't work out as planned","things don't always go according to plan","things don't go to plan","things aren't going according to plan","things are not going according to plan","things don't turn out as planned"],
 };
+ITEMS.forEach(it=>{it.ex=((typeof EX!=="undefined"&&EX[it.en])||[]).map(([s,zh])=>({en:s.replace(/\[|\]/g,""),zh,parts:split(s)}));});
 ITEMS.forEach(it=>{const a=ALT[it.en]; it.alt=Array.isArray(a)?a:(a&&a.alt)||[]; it.hint=a&&!Array.isArray(a)?a.hint:"";});
 
 /* ============ 進度 ============ */
@@ -277,7 +281,10 @@ function playAll(list,onStep){
     if(PLAY.i>=PLAY.list.length){PLAY=null;RESUME=0;stopAll();return;}
     const it=PLAY.list[PLAY.i]; onStep(it);
     speechSynthesis.cancel();
-    speechSynthesis.speak(utter(it.en,()=>{ if(!PLAY)return; PLAY.timer=setTimeout(()=>{if(!PLAY)return;PLAY.i++;step();},1500); }));
+    const texts=[it.en,...(it.ex||[]).map(e=>e.en)];
+    const say1=k=>speechSynthesis.speak(utter(texts[k],()=>{ if(!PLAY)return;
+      PLAY.timer=setTimeout(()=>{if(!PLAY)return; if(k+1<texts.length) say1(k+1); else {PLAY.i++;step();}}, k+1<texts.length?700:1500); }));
+    say1(0);
   };
   step();
 }
@@ -311,7 +318,7 @@ function home(){
   </div>
   <div class="card">
     <h2>練習</h2>
-    <button class="btn" id="fill">填空 · 容易錯的字<span class="s">動詞、介系詞、冠詞、單複數</span></button>
+    <button class="btn" id="fill">填空 · 例句<span class="s">看例句，填出說法本身</span></button>
     <div style="height:10px"></div>
     <button class="btn ghost" id="full">中翻英 · 打整句</button>
     <div class="row" style="margin-top:10px">
@@ -337,23 +344,24 @@ function next(){
   if(!S.queue.length) return finish();
   S.cur=S.queue.shift(); S.checked=false;
   const it=S.cur, fill=S.mode==="fill";
+  S.ex=fill&&it.ex.length?it.ex[Math.floor(Math.random()*it.ex.length)]:null; const ex=S.ex;
   const ia='autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"';
   const q = fill
-    ? `<div class="fill">${it.parts.map((p,k)=>p.t!=null?esc(p.t):`<input data-b="${esc(p.b)}" ${ia}>`).join("")}</div>`
+    ? `<div class="fill">${(ex||it).parts.map((p,k)=>p.t!=null?esc(p.t):`<input data-b="${esc(p.b)}" ${ia}>`).join("")}</div>`
     : "";
   $app.innerHTML=`
   <div class="top"><button class="link" id="quit">✕</button>
     <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div><div class="count">${S.done+1}/${S.total}</div></div>
   <div class="card">
     <span class="tag">${fill?"填空":"中翻英"}</span>${it.orig?`<span class="tag fix">改正搭配</span>`:""}
-    <div class="zh">${esc(it.zh)}</div>
+    ${ex?`<div class="orig" style="color:var(--accent)">要填：${esc(it.zh)}</div><div class="zh" style="font-size:18px">${esc(ex.zh)}</div>`:`<div class="zh">${esc(it.zh)}</div>`}
     ${it.orig?`<div class="orig">不要說：<s>${esc(it.orig)}</s></div>`:""}
     ${!fill&&it.hint?`<div class="orig" style="color:var(--accent)">提示：請用 <b>${esc(it.hint)}</b></div>`:""}
     ${!fill&&!it.hint&&it.alt.length?`<div class="orig">有多種說法，意思對就算對</div>`:""}
     ${q}
   </div>
   ${fill?"":`<input class="inp" id="inp" placeholder="打出英文…" ${ia}>`}
-  <p class="tip" id="tip">${fill?"冠詞不加填 x · ":""}按兩下 Enter 檢查</p>
+  <p class="tip" id="tip">${fill&&!ex?"冠詞不加填 x · ":""}按兩下 Enter 檢查</p>
   <div id="fb"></div>
   <button class="btn" id="go">檢查</button>`;
   const inputs=[...$app.querySelectorAll(fill?".fill input":"#inp")], tip=document.getElementById("tip"), tipHTML=tip.innerHTML;
@@ -409,19 +417,21 @@ function check(){
   document.getElementById("fb").innerHTML=`
     <div class="fb ${ok?"ok":"bad"}">
       <div class="head">${!ok?"❌ 正確說法":fill||isMain(it,inputs[0].value)?"✅ 記住了":"✅ 這樣說也對！這題要記住的說法是："}</div>
-      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl" title="播放">▶</button><div class="en">${keyed(it)}</div></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl" title="播放">▶</button><div class="en">${keyed(S.ex||it)}</div></div>
+      ${S.ex?`<div style="margin-top:6px;font-size:14px">說法：<b>${esc(it.en)}</b>　${esc(it.zh)}</div>`:""}
       ${it.orig?`<div style="margin-top:6px;color:var(--muted);font-size:13px">不要說：<s>${esc(it.orig)}</s></div>`:""}
       ${!fill&&!ok&&it.alt.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${it.alt.slice(0,3).map(a=>esc(a.replace(/one's/g,"my"))).join(" · ")}</div>`:""}
       ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。${fill?"":` <button class="link" id="override" style="font-size:13px">其實我答對了</button>`}</div>`:""}
     </div>`;
-  document.getElementById("pl").onclick=()=>speak(it.en);
+  const sayIt=S.ex?S.ex.en:it.en;
+  document.getElementById("pl").onclick=()=>speak(sayIt);
   const ov=document.getElementById("override");
   if(ov) ov.onclick=()=>{ // 意思對、只是說法不同時，自己改判
     const d=rec(it.id); d.right++; d.box=Math.max(d.box,1); d.missed=false; save();
     S.missed=S.missed.filter(x=>x!==it); S.queue=S.queue.filter(x=>x!==it); if(S.requeued.delete(it.id)) S.total--;
     inputs[0].classList.replace("bad","ok"); ov.parentElement.textContent="已改判為答對 👍";
   };
-  speak(it.en);
+  speak(sayIt);
   const go=document.getElementById("go"); go.textContent=S.queue.length?"下一題 →":"看結果"; go.focus();
 }
 
@@ -443,7 +453,8 @@ function list(autoplay){
   const P=POOL(), order=[...P.filter(i=>!i.orig),...P.filter(i=>i.orig)];
   const row=it=>`<div class="it" id="r${ITEMS.indexOf(it)}"><button class="play" data-k="${ITEMS.indexOf(it)}">▶</button>
       <div style="flex:1"><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div>
-      ${it.orig?`<div class="o">不要說：<s>${esc(it.orig)}</s></div>`:""}</div>
+      ${it.orig?`<div class="o">不要說：<s>${esc(it.orig)}</s></div>`:""}
+      ${it.ex.map(e=>`<div class="exs">${keyed(e)}<span>${esc(e.zh)}</span></div>`).join("")}</div>
       <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div></div>`;
   $app.innerHTML=`<header><div><h1>${CUR?`第${"一二三四五六七八九十"[CUR-1]}集`:"全部句子"}</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
     <div class="sticky"><button class="btn" id="playAll">▶ 一次念全部</button>
