@@ -111,7 +111,7 @@ const RULES = {
   P:{name:"泛指一類東西 → 複數 s", short:"複數 泛指", color:"var(--rP)",
      desc:"具體：books, phones, cities；社會現象 / 關係：long-distance relationships。"},
   N:{name:"名詞形式：單數可數要有限定詞、單複數要對", short:"名詞形式", color:"var(--rN)",
-     desc:"單數可數名詞（habit, chance）前面一定要有 a / the / my；potential 不加 s；固定複數：horizons、points of view。"}
+     desc:"單數可數名詞（habit, chance）前面一定要有 a / the / my；potential 不加 s；固定複數：horizons、points of view；泛指時用複數：expectations、mistakes。"}
 };
 
 /* ======================= 題庫 =======================
@@ -281,6 +281,14 @@ University is a great place to discover our [[potential|N|potential]]. ## potent
 Trying new things helps you reach your full [[potential|N|potential]].
 Studying abroad really expanded my [[horizons|N|horizon]]. ## expand / broaden one's horizons：固定用複數
 Travelling is the best way to broaden your [[horizons|N|horizon]].
+I hope my work will meet my manager's [[expectations|N|expectation]]. ## meet / exceed / live up to / fall short of someone's expectations：泛指整體期望用複數
+The results exceeded everyone's [[expectations|N|expectation]].
+Unfortunately, the new phone fell short of my [[expectations|N|expectation]].
+I've always tried to live up to my parents' [[expectations|N|expectation]].
+I accepted the job because [[the|N]] offered salary was higher than I expected. ## salary 是單數可數名詞，要有限定詞；offered salary = 對方開出的薪資（current salary = 目前領的）
+Before you sign the contract, check [[the|N]] offered salary carefully.
+He needs to take responsibility for his own [[mistakes|N|mistake]]. ## 不是指某個特定的錯誤 → 用複數 mistakes
+A good leader learns from past [[mistakes|N|mistake]].
 Getting [[a|E]] good night's sleep before [[the|K]] exam is important.
 `;
 
@@ -524,7 +532,7 @@ function rulesPage(){
   ${sec("E",T([["an experience","It was <b>a valuable experience</b>."],["a success","Passing the exam was <b>a success</b>."],["a failure","Missing the deadline was <b>a failure</b>."],["a challenge","Moving abroad is <b>a challenge</b>."],["a shock","It came as <b>a shock</b>."],["a society","We live in <b>a society</b> that values productivity over rest."]],["名詞","例句"]))}
   ${sec("K",T([["the deadline","Missing <b>the deadline</b> was a failure…"],["the workplace","Issues in <b>the workplace</b> are often overlooked."],["the system","…constrained by <b>the education system</b>"],["the 49th floor","序數前要加 the"]],["名詞","例句"]))}
   ${sec("P",T([["水果","<b>fruits</b>"],["書","<b>books</b>"],["動物","<b>animals</b>"],["手機","<b>phones</b>"],["城市","<b>cities</b>"],["遠距離關係","<b>long-distance relationships</b>"],["親密關係","<b>intimate relationships</b>"],["人際關係","<b>interpersonal relationships</b>"],["工作關係","<b>workplace relationships</b>"],["家庭關係","<b>family relationships</b>"]],["類型","正確用法"]))}
-  ${sec("N",T([["a habit","develop <b>a habit</b>（不是 develop habit）"],["the habit of","get into <b>the habit of</b> reading"],["the chance","give up <b>the chance</b> to…"],["points of view","different <b>points of view</b>"],["potential","discover our <b>potential</b>（不加 s）"],["horizons","expand my <b>horizons</b>"]],["名詞","正確用法"]))}`;
+  ${sec("N",T([["a habit","develop <b>a habit</b>（不是 develop habit）"],["the habit of","get into <b>the habit of</b> reading"],["the chance","give up <b>the chance</b> to…"],["points of view","different <b>points of view</b>"],["potential","discover our <b>potential</b>（不加 s）"],["horizons","expand my <b>horizons</b>"],["expectations","meet / exceed / live up to / fall short of <b>someone's expectations</b>"],["the offered salary","<b>the</b> offered salary（salary 要有限定詞）"],["mistakes","learn from his own <b>mistakes</b>（泛指用複數）"]],["名詞","正確用法"]))}`;
   document.getElementById("back").onclick=home;
 }
 

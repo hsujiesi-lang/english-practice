@@ -125,7 +125,7 @@ document.getElementById("dailyMeta").innerHTML=
 const db=get("gg_articles_v1",{});
 const vals=Object.values(db), seen=vals.length, mastered=vals.filter(v=>v.box>=3).length, missed=vals.filter(v=>v.missed).length;
 document.getElementById("artMeta").innerHTML=
-  seen?`做過 <b>${seen}</b>/164 · 熟練 <b>${mastered}</b>`+(missed?` · <span class="bad">錯題 ${missed}</span>`:""):"還沒開始練";
+  seen?`做過 <b>${seen}</b>/172 · 熟練 <b>${mastered}</b>`+(missed?` · <span class="bad">錯題 ${missed}</span>`:""):"還沒開始練";
 const mem=Object.values(get("mem_v1",{}));
 document.getElementById("memMeta").innerHTML=mem.length
   ?`做過 <b>${mem.length}</b> · 熟練 <b>${mem.filter(v=>v.box>=3).length}</b>`+(mem.some(v=>v.missed)?` · <span class="bad">錯題 ${mem.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
