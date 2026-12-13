@@ -81,8 +81,9 @@ button{font:inherit;cursor:pointer}
 .box{font-size:11px;color:var(--muted);flex:none}
 .sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
-.seg button{flex:1;border:0;background:none;color:var(--ink);border-radius:10px;padding:9px 4px;font-size:15px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.seg button{border:0;background:none;color:var(--ink);border-radius:10px;padding:9px 8px;font-size:15px;font-weight:600;text-align:left}
+.seg button.prio{background:var(--warn-soft)}
 .seg button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
 .seg button.on{background:var(--accent);color:#fff}.seg button.on small{color:#fff;opacity:.85}
 @media (prefers-color-scheme: dark){.seg button.on,.seg button.on small{color:#0f1720}}
@@ -91,7 +92,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="mem_ex.js"></script>
+<script src="mem_ex.js?v=2"></script>
 <script>
 /* ============ 題庫：之後要加新的，照格式加一行就好 ============
    實用語句：  英文 | 中文
@@ -100,72 +101,155 @@ button{font:inherit;cursor:pointer}
    [x] = 這裡「不加冠詞」，填空時要填 x
    one's 可以填 my / your…；something、A、B 可以填任何字 */
 const RAW = `
-# 第一集
-[improve] one's [spoken] English | 提升英文口說能力
-[get] better [at] doing something | 更擅長做某件事
-[take up] [a] new hobby | 培養新的興趣
-[try out] new [sports] | 嘗試新的運動
-[spend] time [alone] | 享受 / 度過獨處時間
-love [the] atmosphere | 喜歡某處的氛圍
-[get into] [the] habit [of] doing something | 養成做某事的習慣 | get into a habit of reading
+# 1 思考與決策 | Thinking & Decision-making
 plan [things] [in] advance | 提前規劃事情
 go [with] [the] flow | 順其自然
+[make] [an] informed [decision] | 做出有充分資訊依據的決定
+[make] [a] rational decision | 做出理性的決定
+[make] [a] hasty decision | 倉促做決定
+[reconsider] one's [decisions] | 重新審視自己的決定
+[jump] [to] [conclusions] | 妄下結論
+[draw] [a] conclusion | 得出結論
+[take] something [into] [account] | 將某事納入考量（account）
+[take] something [into] [consideration] | 將某事納入考量（consideration）
+[overlook] potential [risks] | 忽略潛在風險
+[adopt] [a] different approach | 採取不同的方法 | adapt a different approach
+[re-evaluate] [a] proposal | 重新評估一項提案
+short-term [benefits] | 短期利益
+long-term [consequences] | 長期後果
+[keep] [an] open mind | 保持開放的心態 | 冠詞和詞序：keep + an + open mind
+[avoid] unnecessary [mistakes] | 避免不必要的錯誤
+Things don't [go] [according to] [x] plan. | 事情沒有照計畫進行
+# 2 個人成長 | Personal Growth
+[improve] one's [spoken] English | 提升英文口說能力
+[get] better [at] doing something | 更擅長做某件事
+[get into] [the] habit [of] doing something | 養成做某事的習慣 | get into a habit of reading
 have [the] courage [to] do something | 有勇氣做某事
 [step out of] one's comfort [zone] | 走出舒適圈
 [discover] one's potential | 發掘自己的潛力
+[discover] [x] potential | 發掘潛力 | find out potentials
 [miss] [opportunities] [to] grow | 錯過成長的機會
-[keep in touch] [with] each other | 與彼此保持聯繫
-face-to-face [interaction] | 面對面交流
-find [a] balance [between] A [and] B | 在 A 與 B 之間取得平衡
-[stay] [at] [a] hotel | 住飯店 | stay in a hotel
-I [had] [an] amazing time. | 我玩得很開心 / 度過很棒的時光
-eat [out] | 外出吃飯
-[try] [x] Taiwanese food | 嚐嚐台灣菜
-Do you need [some] help [with] that? | 你需要幫忙嗎？
 [build] [x] confidence | 建立自信 | develop confidence
 [express] myself [fluently] | 流利地表達自己 | express myself naturally
 [spend] more time [practising] writing | 花更多時間練習寫作 | increase my writing practice
 [clear] my [mind] | 讓腦袋放空 / 清空思緒 | clear my thoughts
-[develop] [a] new hobby | 培養新的興趣 | build a new hobby
-[gain] [x] business knowledge | 獲得商業知識 | learn about business knowledge
-work [in] [a] corporate environment | 在企業環境工作 | work in organisations
-[discover] [x] potential | 發掘潛力 | find out potentials
 [broaden] my [horizons] | 開闊我的視野
 [make] [x] progress | 有進步 / 取得進展 | gain improvement
-Things don't [go] [according to] [x] plan. | 事情沒有照計畫進行
-seek help [from] [professionals] | 向專業人士求助 | seek help from professions
+[make] substantial [progress] | 取得實質性的進展
 read [every day] | 每天閱讀 | reading everyday
 [time] and [patience] | 時間和耐心 | time and patient
-[gain] [exposure] [to] something | 接觸到某事物 / 累積…的經驗 | to exposure to
 [improve] [ourselves] | 提升我們自己 | improve ourself
-# 第二集
+[acknowledge] one's [shortcomings] | 承認自己的不足
+[acknowledge] one's [mistakes] | 承認自己的錯誤
+[overcome] [difficulties] | 克服困難
+seek help [from] [professionals] | 向專業人士求助 | seek help from professions
+[seek] professional [assistance] | 尋求專業協助 | seek professional assistances
+[hinder] personal [growth] | 阻礙個人成長
+[accept] constructive [criticism] | 接受建設性的批評
+[adapt] [to] new [environments] | 適應新環境 | adapt new environments
+[develop] [problem-solving] [skills] | 培養問題解決能力
+[lack] relevant [experience] | 缺乏相關經驗 | lack of relevant experience
+[handle] [x] pressure [effectively] | 有效地應對壓力
+[be] [faced] [with] challenges | 面臨挑戰
+[be] [faced] [with] difficulties | 面臨困難 | be faced difficulties
+[meet] someone's [expectations] | 符合某人的期望 | meet someone's expectation
+[exceed] someone's [expectations] | 超越某人的期望
+# 3 職場與管理 | Workplace & Management
+[pursue] [a] career [in] management | 從事管理相關的職涯
+[accept] [a] job offer | 接受工作邀約
+[develop] leadership [skills] | 培養領導能力
+[delegate] [tasks] [effectively] | 有效地分配任務
+[expand] one's professional [network] | 擴展職場人脈
+[apply] theory [to] practice | 將理論應用於實務
+[participate] [in] professional training | 參與專業培訓
+[participate] [in] activities | 參加活動 | participate activities
+[value] [employees'] well-being | 重視員工的福祉
+flexible [working] [arrangements] | 彈性工作安排
+[maintain] [a] healthy work-life [balance] | 維持健康的工作與生活平衡
+[reduce] [employees'] workload | 減輕員工的工作負擔
+[improve] overall [efficiency] | 提升整體效率
+[implement] [a] policy | 實施政策
 [take] responsibility [for] something | 為……負責
-[handle] [x] pressure | 應對壓力
-[reach] [a] compromise | 達成妥協
-[resolve] [conflicts] | 解決衝突
+[fulfil] one's [responsibilities] | 履行自己的職責
+[gain] [x] business knowledge | 獲得商業知識 | learn about business knowledge
+work [in] [a] corporate environment | 在企業環境工作 | work in organisations
+[gain] [exposure] [to] something | 接觸到某事物 / 累積…的經驗 | to exposure to
 [demanding] | 要求高的、費心力的
 [rewarding] | 有成就感的、值得的
 [reliable] | 可靠的
-[cost-effective] | 具有成本效益的
-[convenient] | 便利的
-[stick to] [a] budget | 遵守預算
-make [informed] [decisions] | 做出有充分資訊依據的決定
-[take] something [into] [consideration] | 將某事納入考量
+# 4 人際關係 | Interpersonal Relationships
 [maintain] [meaningful] [relationships] | 維持有意義的人際關係
-[respect] [x] personal [boundaries] | 尊重個人界線
-[take] something [for] [granted] | 將某事視為理所當然
-[adapt] [to] new [environments] | 適應新環境
+[respect] other [people's] [boundaries] | 尊重他人的界線
+[undermine] someone's trust [in] something | 削弱某人對……的信任
+[trust] [in] someone | 對某人的信任 | trust toward someone
+[take] something [for] [granted] | 將某事 / 某人視為理所當然
+[dismiss] other [people's] [opinions] | 不理會他人的意見
+[reach] [a] compromise | 達成妥協
+[reach] [an] agreement | 達成共識
+[resolve] [conflicts] | 解決衝突
+[disagree] [with] someone | 與某人意見不同
+[seek] advice [from] someone | 向某人尋求建議
+[put] oneself [in] someone else's [shoes] | 設身處地為他人著想
+[strike] [a] balance [between] A [and] B | 在 A 與 B 之間取得平衡（strike）
+find [a] balance [between] A [and] B | 在 A 與 B 之間取得平衡（find）
+[strike] [a] balance [between] [the] [two] | 在兩者之間取得平衡 | strike a balance between both
+[keep in touch] [with] each other | 與彼此保持聯繫
+face-to-face [interaction] | 面對面交流
+Do you need [some] help [with] that? | 你需要幫忙嗎？
+# 5 學術與研究 | Academic & Research
+[provide] reliable [evidence] | 提供可靠的證據
+[lack] [sufficient] [evidence] | 缺乏充分的證據
+[support] [an] argument | 支持論點
+[underlying] [causes] | 潛在的原因
+[alternative] [explanations] | 其他可能的解釋 | alternatives explanations
+[take] individual [differences] [into] [account] | 將個體差異納入考量
+[the] [representativeness] [of] [the] sample | 樣本的代表性
+[the] [reliability] [of] [the] measurement [instruments] | 測量工具的可靠性
+[the] accuracy [of] [the] information | 資訊的準確性
+[the] effectiveness [of] [the] strategy | 策略的有效性
+[conduct] [x] research | 進行研究
+[critical] [thinking] [skills] | 批判性思考能力
+[the] [reliability] [of] [the] [sources] | 資料來源的可靠性 | A of B 的順序：the reliability（A）of the sources（B）
+# 6 消費與資源 | Consumption & Resources
+[have] [a] limited budget | 預算有限 | have limited budget
+[be] [on] [a] tight budget | 預算緊迫
+[stick to] [a] budget | 遵守預算
+[exceed] [the] budget | 超出預算
+second-hand [equipment] | 二手設備
+maintenance [costs] | 維護成本
+[postpone] [a] purchase | 延後購買
+[compare] [prices] | 比較價格
+[read] customer [reviews] | 閱讀顧客評論
+[purchase] [equipment] | 購買設備 | purchase equipments
+[cost-effective] | 具有成本效益的
+[feasible] | 可行的
+[convenient] | 便利的
+[meet] one's long-term [needs] | 滿足某人的長期需求
+# 7 日常生活與休閒 | Daily Life & Leisure
+[take up] [a] new hobby | 培養新的興趣
+[develop] [a] new hobby | 培養新的興趣 | build a new hobby
+[try out] new [sports] | 嘗試新的運動
+[spend] time [alone] | 享受 / 度過獨處時間
+love [the] atmosphere | 喜歡某處的氛圍
+[stay] [at] [a] hotel | 住飯店 | stay in a hotel
+I [had] [an] amazing time. | 我玩得很開心 / 度過很棒的時光
+eat [out] | 外出吃飯
+[try] [x] Taiwanese food | 嚐嚐台灣菜
+[start] [travelling] | 開始旅行 | start travel
 `;
 // 拆成 文字 / 空格 片段
 function split(raw){const parts=[]; let last=0;
   raw.replace(/\[(.+?)\]/g,(m,a,i)=>{parts.push({t:raw.slice(last,i)});parts.push({b:a});last=i+m.length;});
   parts.push({t:raw.slice(last)}); return parts;}
-let SETNO=1;
-const LINES=[]; // [第幾集, 那一行]
+let SETNO=1; const CATS={}; // 分類：# 編號 中文名 | English
+const LINES=[]; // [分類編號, 那一行]
 RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
-  const m=l.match(/^#\s*第(.)集/); if(m) SETNO="一二三四五六七八九十".indexOf(m[1])+1; else LINES.push([SETNO,l]);
+  const m=l.match(/^#\s*(\d+)\s+([^|]+?)\s*(?:\|\s*(.+))?$/); if(m){SETNO=+m[1];CATS[SETNO]={zh:m[2],en:m[3]||""};} else LINES.push([SETNO,l]);
 });
-const SETS=[...new Set(LINES.map(x=>x[0]))];
+const SETS=Object.keys(CATS).map(Number);
+const PRIO=99; // 優先複習：曾經用錯的搭配（有「不要說」或「注意」的）
+const isNote=it=>/[\u4e00-\u9fff]/.test(it.orig);
+const origHTML=it=>!it.orig?"":isNote(it)?`注意：${esc(it.orig)}`:`不要說：<s>${esc(it.orig)}</s>`;
 const ITEMS = LINES.map(([set,l])=>{
   const [raw,zh,orig]=l.split("|").map(s=>s&&s.trim());
   const en=raw.replace(/\[x\]\s*/g,"").replace(/\[|\]/g,"");
@@ -215,19 +299,95 @@ const ALT={
  "improve ourselves":["better ourselves","keep improving ourselves","develop ourselves"],
  /* ---- 第二集 ---- */
  "take responsibility for something":["take responsibility for","take full responsibility for something","be responsible for something","take responsibility"],
- "handle pressure":["handle the pressure","cope with pressure","deal with pressure","manage pressure","handle stress","cope with stress","deal with stress","work under pressure"],
  "reach a compromise":["come to a compromise","find a compromise","make a compromise","reach a middle ground","find a middle ground"],
  "resolve conflicts":["resolve conflict","resolve a conflict","resolve the conflict","solve conflicts","settle conflicts","handle conflicts","deal with conflicts","manage conflicts"],
  "rewarding":["fulfilling","worthwhile"],
  "reliable":["dependable","trustworthy"],
  "cost-effective":["cost effective","costeffective"],
  "stick to a budget":["stick to the budget","stick to one's budget","keep to a budget","stay within budget","stay within a budget","stay within the budget","stay on budget"],
- "make informed decisions":["make an informed decision","make well-informed decisions","make well informed decisions","make a well-informed decision"],
  "take something into consideration":["take something into account","take into consideration something","take into account something","consider something"],
  "maintain meaningful relationships":["keep meaningful relationships","sustain meaningful relationships","keep up meaningful relationships","maintain meaningful connections","build and maintain meaningful relationships","maintain a meaningful relationship"],
- "respect personal boundaries":["respect people's personal boundaries","respect other people's personal boundaries","respect others' personal boundaries","respect one's personal boundaries","respect other people's boundaries","respect people's boundaries","respect boundaries"],
  "take something for granted":["take for granted"],
  "adapt to new environments":["adapt to a new environment","adjust to new environments","adjust to a new environment","get used to new environments","get used to a new environment","adapt to new surroundings"],
+ /* ---- 分類整理後新增 ---- */
+ "make an informed decision":["make informed decisions","make a well-informed decision","make well-informed decisions","make well informed decisions"],
+ "make a rational decision":["make rational decisions","make a logical decision"],
+ "make a hasty decision":["make hasty decisions","make a rash decision","make a quick decision"],
+ "reconsider one's decisions":["reconsider one's decision","rethink one's decisions","rethink one's decision","re-evaluate one's decisions"],
+ "jump to conclusions":["jump to a conclusion"],
+ "draw a conclusion":["draw conclusions","reach a conclusion","come to a conclusion"],
+ "take something into account":["take into account something","take something into consideration","consider something"],
+ "take something into consideration":["take something into account","take into account something","consider something"],
+ "overlook potential risks":["ignore potential risks","overlook the potential risks","overlook possible risks"],
+ "adopt a different approach":{hint:"adopt",alt:["adopt another approach","adopt a new approach"]},
+ "re-evaluate a proposal":["reevaluate a proposal","re-evaluate the proposal","reassess a proposal","reconsider a proposal"],
+ "short-term benefits":["short term benefits","short-term gains"],
+ "long-term consequences":["long term consequences","long-term effects"],
+ "keep an open mind":["have an open mind","be open-minded"],
+ "avoid unnecessary mistakes":["avoid making unnecessary mistakes"],
+ "make substantial progress":["make significant progress","make considerable progress","make real progress"],
+ "acknowledge one's shortcomings":["admit one's shortcomings","recognise one's shortcomings","recognize one's shortcomings","acknowledge one's weaknesses"],
+ "acknowledge one's mistakes":["admit one's mistakes","acknowledge one's mistake","admit one's mistake"],
+ "overcome difficulties":["overcome challenges","overcome obstacles","get through difficulties"],
+ "seek professional assistance":["seek professional help","get professional help","get professional assistance"],
+ "hinder personal growth":["hinder one's personal growth","hold back personal growth","limit personal growth"],
+ "accept constructive criticism":["take constructive criticism","accept constructive feedback"],
+ "develop problem-solving skills":["develop problem solving skills","improve problem-solving skills","build problem-solving skills"],
+ "lack relevant experience":["lack the relevant experience","don't have relevant experience","do not have relevant experience","have no relevant experience"],
+ "handle pressure effectively":["handle pressure well","cope with pressure effectively","deal with pressure effectively","manage pressure effectively","handle stress effectively","cope with pressure well","deal with pressure well"],
+ "be faced with challenges":["face challenges","be confronted with challenges"],
+ "be faced with difficulties":["face difficulties","be confronted with difficulties"],
+ "meet someone's expectations":["live up to someone's expectations","fulfil someone's expectations"],
+ "exceed someone's expectations":["go beyond someone's expectations","surpass someone's expectations"],
+ "pursue a career in management":["pursue a management career","build a career in management","have a career in management"],
+ "accept a job offer":["accept the job offer","take a job offer","take the job offer"],
+ "develop leadership skills":["build leadership skills","improve leadership skills","develop one's leadership skills"],
+ "delegate tasks effectively":["delegate tasks efficiently","delegate work effectively","assign tasks effectively"],
+ "expand one's professional network":["expand one's network","grow one's professional network","build one's professional network","broaden one's professional network"],
+ "apply theory to practice":["apply theory in practice","put theory into practice"],
+ "participate in professional training":["take part in professional training","attend professional training"],
+ "participate in activities":["take part in activities","join activities"],
+ "value employees' well-being":["value employee well-being","care about employees' well-being","value staff well-being"],
+ "flexible working arrangements":["flexible work arrangements","flexible working arrangement"],
+ "maintain a healthy work-life balance":["maintain a healthy work life balance","keep a healthy work-life balance","have a healthy work-life balance"],
+ "reduce employees' workload":["reduce employees' workloads","reduce employee workload","reduce the workload of employees","lighten employees' workload"],
+ "improve overall efficiency":["increase overall efficiency","improve the overall efficiency","boost overall efficiency"],
+ "implement a policy":["implement the policy","implement policies","carry out a policy"],
+ "fulfil one's responsibilities":["fulfil one's duties","carry out one's responsibilities"],
+ "respect other people's boundaries":["respect others' boundaries","respect people's boundaries","respect other people's personal boundaries","respect personal boundaries","respect boundaries"],
+ "undermine someone's trust in something":["undermine someone's trust","damage someone's trust in something","weaken someone's trust in something"],
+ "trust in someone":["have trust in someone"],
+ "dismiss other people's opinions":["dismiss others' opinions","ignore other people's opinions","dismiss other people's views"],
+ "reach an agreement":["come to an agreement","reach agreement"],
+ "seek advice from someone":["ask someone for advice","get advice from someone"],
+ "put oneself in someone else's shoes":["put oneself in someone's shoes","put oneself in others' shoes"],
+ "strike a balance between A and B":["find a balance between A and B","strike the right balance between A and B"],
+ "strike a balance between the two":{hint:"strike",alt:["strike the right balance between the two"]},
+ "provide reliable evidence":["provide solid evidence","offer reliable evidence","present reliable evidence"],
+ "lack sufficient evidence":["lack enough evidence","lack adequate evidence"],
+ "support an argument":["support the argument","support one's argument"],
+ "underlying causes":["the underlying causes","underlying reasons","root causes"],
+ "alternative explanations":["other explanations","possible alternative explanations"],
+ "take individual differences into account":["take into account individual differences","take individual differences into consideration","consider individual differences"],
+ "the representativeness of the sample":["the sample's representativeness","representativeness of the sample"],
+ "the reliability of the measurement instruments":["the reliability of the measuring instruments","the reliability of measurement instruments"],
+ "the accuracy of the information":["the accuracy of information","the information's accuracy"],
+ "the effectiveness of the strategy":["the strategy's effectiveness","the effectiveness of a strategy"],
+ "conduct research":["carry out research","do research","conduct a study"],
+ "critical thinking skills":["critical-thinking skills","critical thinking ability"],
+ "the reliability of the sources":["the reliability of sources"],
+ "have a limited budget":["have a small budget","be on a limited budget"],
+ "be on a tight budget":["have a tight budget","be on a strict budget"],
+ "exceed the budget":["go over the budget","go over budget","exceed one's budget"],
+ "second-hand equipment":["second hand equipment","secondhand equipment","used equipment"],
+ "maintenance costs":["maintenance cost","maintenance fees"],
+ "postpone a purchase":["delay a purchase","put off a purchase","postpone the purchase"],
+ "compare prices":["compare the prices","compare different prices"],
+ "read customer reviews":["read the customer reviews","read reviews","read online reviews"],
+ "purchase equipment":["buy equipment","purchase some equipment","buy some equipment","purchase new equipment"],
+ "feasible":["workable","viable"],
+ "meet one's long-term needs":["meet one's long term needs","satisfy one's long-term needs"],
+ "start travelling":["start to travel","begin travelling","begin to travel"],
  "Things don't go according to plan.":["things do not go according to plan","things don't go as planned","things do not go as planned","things don't go the way i planned","things didn't go according to plan","things did not go according to plan","things didn't go as planned","things don't work out as planned","things don't always go according to plan","things don't go to plan","things aren't going according to plan","things are not going according to plan","things don't turn out as planned"],
 };
 ITEMS.forEach(it=>{it.ex=((typeof EX!=="undefined"&&EX[it.en])||[]).map(([s,zh])=>({en:s.replace(/\[|\]/g,""),zh,parts:split(s)}));});
@@ -238,8 +398,9 @@ const KEY="mem_v1";
 let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
-let CUR=+(localStorage.getItem("mem_set")??1); if(CUR&&!SETS.includes(CUR)) CUR=1; // 0 = 全部
-const POOL=()=>CUR?ITEMS.filter(i=>i.set===CUR):ITEMS;
+let CUR=+(localStorage.getItem("mem_cat")??1); if(CUR&&CUR!==PRIO&&!SETS.includes(CUR)) CUR=1; // 0 = 全部
+const POOL=()=>CUR===PRIO?ITEMS.filter(i=>i.orig):CUR?ITEMS.filter(i=>i.set===CUR):ITEMS;
+const catName=n=>n===PRIO?"優先複習":n?CATS[n].zh:"全部";
 const missed=()=>POOL().filter(i=>DB[i.id]&&DB[i.id].missed);
 function pick(pool,n){
   return pool.map(it=>{const d=DB[it.id];
@@ -250,12 +411,14 @@ function pick(pool,n){
 /* ============ 比對 ============ */
 const NONE=["x","-","0","∅","none","無"];
 const norm=s=>{s=s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim()
-  .replace(/practicing/g,"practising").replace(/\bpractice\b/g,"practise").replace(/organization/g,"organisation");
+  .replace(/practicing/g,"practising").replace(/\bpractice\b/g,"practise").replace(/organization/g,"organisation")
+  .replace(/traveling/g,"travelling").replace(/fulfill\b/g,"fulfil").replace(/well being/g,"well-being").replace(/wellbeing/g,"well-being");
   return NONE.includes(s)?"x":s;};
 const PRON="(?:one's|my|your|his|her|their|our|ones)";
 function pattern(en){
   let p=norm(en).replace(/[-/\\^$*+?()[\]{}|]/g,"\\$&");
-  p=p.replace(/one's/g,PRON).replace(/\bsomething\b/g,".+").replace(/\ba and b\b/g,".+ and .+");
+  p=p.replace(/someone else's/g,".+").replace(/someone's/g,"(?:(?:my|your|his|her|their|our|the) )?(?:\\S+'s|\\S+s'|my|your|his|her|their|our)").replace(/\bsomeone\b/g,".+")
+    .replace(/\boneself\b/g,"(?:oneself|myself|yourself|himself|herself|themselves|ourselves)").replace(/one's/g,PRON).replace(/\bsomething\b/g,".+").replace(/\ba and b\b/g,".+ and .+");
   return new RegExp("^"+p+"$");
 }
 const clean=v=>norm(v).replace(/^to /,"");
@@ -266,7 +429,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const keyed=it=>it.parts.map(p=>p.t!=null?esc(p.t):p.b==="x"?"":`<span class="key">${esc(p.b)}</span>`).join("").replace(/\s+/g," ");
 
 /* ============ 發音 ============ */
-const say=t=>t.replace(/one's/g,"my").replace(/\bA and B\b/,"work and life").replace(/something/g,"something");
+const say=t=>t.replace(/someone else's/g,"other people's").replace(/someone's/g,"my manager's").replace(/\bsomeone\b/g,"my friend").replace(/\boneself\b/g,"yourself").replace(/one's/g,"my").replace(/\bA and B\b/,"work and life").replace(/something/g,"something");
 function utter(t,onend){
   const u=new SpeechSynthesisUtterance(say(t));u.lang="en-US";u.rate=.9;
   const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang==="en-US"&&x.name.includes("Samantha"))||vs.find(x=>x.lang==="en-US");if(v)u.voice=v;
@@ -301,11 +464,11 @@ const MODES={fill:"填空（容易錯的字）",full:"中翻英（整句）"};
 function home(){
   S=null; stopAll();
   const P=POOL(), seen=P.filter(i=>DB[i.id]).length, mastered=P.filter(i=>DB[i.id]&&DB[i.id].box>=3).length, m=missed().length, fx=P.filter(i=>i.orig).length;
-  const NUM="一二三四五六七八九十";
   $app.innerHTML=`
   <a class="link" href="index.html">← 主選單</a>
   <header><div><h1>給我記住 🔥</h1><div class="sub">常用但常搭錯的說法</div></div></header>
-  <div class="seg">${SETS.map(n=>`<button data-s="${n}" class="${CUR===n?"on":""}">第${NUM[n-1]}集<small>${ITEMS.filter(i=>i.set===n).length} 句</small></button>`).join("")}
+  <div class="seg">${SETS.map(n=>`<button data-s="${n}" class="${CUR===n?"on":""}">${n}. ${esc(CATS[n].zh)}<small>${esc(CATS[n].en)} · ${ITEMS.filter(i=>i.set===n).length} 句</small></button>`).join("")}
+    <button data-s="${PRIO}" class="prio ${CUR===PRIO?"on":""}">⚠️ 優先複習<small>你曾經用錯的搭配 · ${ITEMS.filter(i=>i.orig).length} 句</small></button>
     <button data-s="0" class="${CUR===0?"on":""}">全部<small>${ITEMS.length} 句</small></button></div>
   <div class="stats">
     <div class="stat"><b>${seen}/${P.length}</b><span>做過</span></div>
@@ -322,14 +485,14 @@ function home(){
     <div style="height:10px"></div>
     <button class="btn ghost" id="full">中翻英 · 打整句</button>
     <div class="row" style="margin-top:10px">
-      <button class="btn ghost" id="fix" ${fx?"":"disabled"}>只練改正搭配${fx?` (${fx})`:""}</button>
+      <button class="btn ghost" id="fix" ${fx?"":"disabled"}>只練用錯過的${fx?` (${fx})`:""}</button>
       <button class="btn ghost" id="miss" ${m?"":"disabled"}>錯題複習 (${m})</button>
     </div>
   </div>
   <p class="tip">冠詞不加填 <b>x</b> · 按兩下 Enter 檢查 · 一下到下一題</p>`;
   const on=(id,f)=>document.getElementById(id).onclick=f;
   on("listen",()=>list(true));
-  $app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{CUR=+b.dataset.s;RESUME=0;try{localStorage.setItem("mem_set",CUR)}catch(e){}home();});
+  $app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{CUR=+b.dataset.s;RESUME=0;try{localStorage.setItem("mem_cat",CUR)}catch(e){}home();});
   on("fill",()=>start(pick(P,15),"fill","填空"));
   on("full",()=>start(pick(P,15),"full","中翻英"));
   on("fix",()=>start(pick(P.filter(i=>i.orig),99),"fill","改正搭配"));
@@ -353,9 +516,9 @@ function next(){
   <div class="top"><button class="link" id="quit">✕</button>
     <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div><div class="count">${S.done+1}/${S.total}</div></div>
   <div class="card">
-    <span class="tag">${fill?"填空":"中翻英"}</span>${it.orig?`<span class="tag fix">改正搭配</span>`:""}
+    <span class="tag">${fill?"填空":"中翻英"}</span>${it.orig?`<span class="tag fix">優先複習</span>`:""}
     ${ex?`<div class="orig" style="color:var(--accent)">要填：${esc(it.zh)}</div><div class="zh" style="font-size:18px">${esc(ex.zh)}</div>`:`<div class="zh">${esc(it.zh)}</div>`}
-    ${it.orig?`<div class="orig">不要說：<s>${esc(it.orig)}</s></div>`:""}
+    ${it.orig?`<div class="orig">${origHTML(it)}</div>`:""}
     ${!fill&&it.hint?`<div class="orig" style="color:var(--accent)">提示：請用 <b>${esc(it.hint)}</b></div>`:""}
     ${!fill&&!it.hint&&it.alt.length?`<div class="orig">有多種說法，意思對就算對</div>`:""}
     ${q}
@@ -419,7 +582,7 @@ function check(){
       <div class="head">${!ok?"❌ 正確說法":fill||isMain(it,inputs[0].value)?"✅ 記住了":"✅ 這樣說也對！這題要記住的說法是："}</div>
       <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl" title="播放">▶</button><div class="en">${keyed(S.ex||it)}</div></div>
       ${S.ex?`<div style="margin-top:6px;font-size:14px">說法：<b>${esc(it.en)}</b>　${esc(it.zh)}</div>`:""}
-      ${it.orig?`<div style="margin-top:6px;color:var(--muted);font-size:13px">不要說：<s>${esc(it.orig)}</s></div>`:""}
+      ${it.orig?`<div style="margin-top:6px;color:var(--muted);font-size:13px">${origHTML(it)}</div>`:""}
       ${!fill&&!ok&&it.alt.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${it.alt.slice(0,3).map(a=>esc(a.replace(/one's/g,"my"))).join(" · ")}</div>`:""}
       ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。${fill?"":` <button class="link" id="override" style="font-size:13px">其實我答對了</button>`}</div>`:""}
     </div>`;
@@ -453,14 +616,14 @@ function list(autoplay){
   const P=POOL(), order=[...P.filter(i=>!i.orig),...P.filter(i=>i.orig)];
   const row=it=>`<div class="it" id="r${ITEMS.indexOf(it)}"><button class="play" data-k="${ITEMS.indexOf(it)}">▶</button>
       <div style="flex:1"><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div>
-      ${it.orig?`<div class="o">不要說：<s>${esc(it.orig)}</s></div>`:""}
+      ${it.orig?`<div class="o">${origHTML(it)}</div>`:""}
       ${it.ex.map(e=>`<div class="exs">${keyed(e)}<span>${esc(e.zh)}</span></div>`).join("")}</div>
       <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div></div>`;
-  $app.innerHTML=`<header><div><h1>${CUR?`第${"一二三四五六七八九十"[CUR-1]}集`:"全部句子"}</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
+  $app.innerHTML=`<header><div><h1>${esc(catName(CUR))}</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
     <div class="sticky"><button class="btn" id="playAll">▶ 一次念全部</button>
       <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button></div></div>
-    <div class="card"><h2>實用語句</h2><div class="list">${order.filter(i=>!i.orig).map(row).join("")}</div></div>
-    ${order.some(i=>i.orig)?`<div class="card"><h2>改正搭配</h2><div class="list">${order.filter(i=>i.orig).map(row).join("")}</div></div>`:""}`;
+    ${order.some(i=>!i.orig)?`<div class="card"><h2>實用語句</h2><div class="list">${order.filter(i=>!i.orig).map(row).join("")}</div></div>`:""}
+    ${order.some(i=>i.orig)?`<div class="card"><h2>曾經用錯的</h2><div class="list">${order.filter(i=>i.orig).map(row).join("")}</div></div>`:""}`;
   $app.querySelectorAll(".play").forEach(b=>b.onclick=()=>speak(ITEMS[+b.dataset.k].en));
   const pa=document.getElementById("playAll");
   const begin=()=>{ playAll(order,it=>{

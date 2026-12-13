@@ -156,10 +156,6 @@ const EX = {
  ["You need to [take responsibility for] your own decisions.","你要為自己的決定負責。"],
  ["The manager [took responsibility for] the mistake.","經理為這個錯誤負起了責任。"],
  ["Who's going to [take responsibility for] the budget?","誰要負責預算？"]],
-"handle pressure":[
- ["She [handles pressure] really well during exams.","她考試時很能應對壓力。"],
- ["This job requires someone who can [handle pressure].","這份工作需要能承受壓力的人。"],
- ["I'm learning how to [handle pressure] at work.","我正在學習如何應對工作壓力。"]],
 "reach a compromise":[
  ["After a long discussion, we [reached a compromise].","經過一番長談，我們達成了妥協。"],
  ["The two sides are trying to [reach a compromise].","雙方正努力達成妥協。"],
@@ -192,10 +188,6 @@ const EX = {
  ["I'm trying to [stick to a budget] this month.","我這個月努力遵守預算。"],
  ["It's hard to [stick to a budget] when you travel.","旅行時很難守住預算。"],
  ["We [stuck to a budget] and saved enough for the trip.","我們守住預算，存夠了旅費。"]],
-"make informed decisions":[
- ["Reading reviews helps me [make informed decisions].","看評論能幫我做出有根據的決定。"],
- ["Managers need data to [make informed decisions].","主管需要數據來做出明智的決定。"],
- ["I want to [make informed decisions] about my career.","我想在職涯上做出有充分依據的決定。"]],
 "take something into consideration":[
  ["Please [take] my schedule [into consideration].","請把我的時間安排納入考量。"],
  ["We [took] the cost [into consideration] before deciding.","決定之前我們有把成本納入考量。"],
@@ -204,10 +196,6 @@ const EX = {
  ["It's hard to [maintain meaningful relationships] when you move a lot.","經常搬家時，很難維持有意義的人際關係。"],
  ["I try to [maintain meaningful relationships] with old friends.","我努力和老朋友維持有意義的關係。"],
  ["[Maintaining meaningful relationships] takes effort.","維持有意義的人際關係需要用心。"]],
-"respect personal boundaries":[
- ["Good friends [respect personal boundaries].","好朋友會尊重個人界線。"],
- ["At work, it's important to [respect personal boundaries].","在職場上，尊重個人界線很重要。"],
- ["He doesn't [respect personal boundaries] — he always reads my messages.","他不尊重個人界線，總是看我的訊息。"]],
 "take something for granted":[
  ["Don't [take] your health [for granted].","不要把健康視為理所當然。"],
  ["I used to [take] my parents' support [for granted].","我以前把父母的支持當作理所當然。"],
@@ -217,3 +205,326 @@ const EX = {
  ["Studying abroad taught me how to [adapt to new environments].","出國讀書教會我如何適應新環境。"],
  ["She finds it hard to [adapt to new environments].","她覺得適應新環境很難。"]],
 };
+
+/* ===== 分類整理後新增 ===== */
+Object.assign(EX,{
+/* 1 思考與決策 */
+"make an informed decision":[
+ ["Reading reviews helps me [make an informed decision].","看評論能幫我做出有根據的決定。"],
+ ["You need all the facts to [make an informed decision].","你需要掌握所有事實才能做出明智的決定。"],
+ ["I want to [make an informed decision] about my career.","我想在職涯上做出有充分依據的決定。"]],
+"make a rational decision":[
+ ["It's hard to [make a rational decision] when you're angry.","生氣時很難做出理性的決定。"],
+ ["Let's look at the numbers and [make a rational decision].","我們看看數字，做出理性的決定吧。"],
+ ["She [made a rational decision] to stay in her current job.","她理性地決定留在現在的工作。"]],
+"make a hasty decision":[
+ ["Don't [make a hasty decision] — sleep on it.","別倉促做決定，睡一覺再說。"],
+ ["I [made a hasty decision] and regretted it later.","我倉促做了決定，後來很後悔。"],
+ ["Stress can cause people to [make a hasty decision].","壓力會讓人倉促做決定。"]],
+"reconsider one's decisions":[
+ ["The feedback made me [reconsider my decisions].","這些回饋讓我重新審視自己的決定。"],
+ ["It's never too late to [reconsider your decisions].","重新審視自己的決定永遠不嫌晚。"],
+ ["After the meeting, the manager [reconsidered his decisions].","開完會後，經理重新審視了他的決定。"]],
+"jump to conclusions":[
+ ["Don't [jump to conclusions] before you hear the whole story.","聽完整件事之前別妄下結論。"],
+ ["I [jumped to conclusions] and blamed the wrong person.","我妄下結論，怪錯了人。"],
+ ["People often [jump to conclusions] on social media.","大家在社群媒體上常常妄下結論。"]],
+"draw a conclusion":[
+ ["It's too early to [draw a conclusion].","現在下結論還太早。"],
+ ["From the data, we can [draw a conclusion] about customer needs.","從數據我們可以得出關於顧客需求的結論。"],
+ ["The researchers [drew a conclusion] after three years of study.","研究人員經過三年研究後得出結論。"]],
+"take something into account":[
+ ["Please [take] the weather [into account] when you plan the trip.","規劃旅行時請把天氣納入考量。"],
+ ["We need to [take] everyone's budget [into account].","我們要把每個人的預算都考慮進去。"],
+ ["The teacher [took] my illness [into account] when marking.","老師評分時有考慮到我生病的狀況。"]],
+"overlook potential risks":[
+ ["Investors sometimes [overlook potential risks].","投資人有時會忽略潛在風險。"],
+ ["Don't [overlook potential risks] just because you're excited.","別因為興奮就忽略潛在風險。"],
+ ["The plan [overlooked potential risks] and failed.","這個計畫忽略了潛在風險，結果失敗了。"]],
+"adopt a different approach":[
+ ["If this doesn't work, we'll [adopt a different approach].","如果這樣行不通，我們就採取不同的方法。"],
+ ["The company [adopted a different approach] to marketing.","公司在行銷上採取了不同的方法。"],
+ ["Sometimes you need to [adopt a different approach] to learning.","有時候你需要用不同的方法學習。"]],
+"re-evaluate a proposal":[
+ ["The board asked us to [re-evaluate a proposal] from last year.","董事會要我們重新評估去年的一項提案。"],
+ ["After the budget cut, we had to [re-evaluate a proposal].","預算刪減後，我們必須重新評估一項提案。"],
+ ["It's normal to [re-evaluate a proposal] when costs change.","成本改變時重新評估提案是很正常的。"]],
+"short-term benefits":[
+ ["Don't focus only on [short-term benefits].","別只看短期利益。"],
+ ["The policy brings [short-term benefits] but long-term problems.","這項政策帶來短期利益，卻有長期問題。"],
+ ["Many people choose [short-term benefits] over long-term goals.","很多人選擇短期利益而非長期目標。"]],
+"long-term consequences":[
+ ["We need to think about the [long-term consequences].","我們需要考慮長期後果。"],
+ ["Lack of sleep can have serious [long-term consequences].","睡眠不足可能帶來嚴重的長期後果。"],
+ ["Every decision has [long-term consequences].","每個決定都有長期的後果。"]],
+"keep an open mind":[
+ ["Try to [keep an open mind] when you travel.","旅行時試著保持開放的心態。"],
+ ["I [kept an open mind] and tried the local food.","我保持開放的心態，嘗試了當地食物。"],
+ ["A good researcher [keeps an open mind].","好的研究者會保持開放的心態。"]],
+"avoid unnecessary mistakes":[
+ ["Check your work twice to [avoid unnecessary mistakes].","把作業檢查兩次以避免不必要的錯誤。"],
+ ["Good planning helps us [avoid unnecessary mistakes].","好的規劃能幫我們避免不必要的錯誤。"],
+ ["Read the instructions carefully to [avoid unnecessary mistakes].","仔細閱讀說明以避免不必要的錯誤。"]],
+/* 2 個人成長 */
+"make substantial progress":[
+ ["She has [made substantial progress] in her English.","她的英文有了實質的進步。"],
+ ["We [made substantial progress] on the project this week.","這週我們的專案取得了實質進展。"],
+ ["It takes months to [make substantial progress].","要幾個月才能取得實質性的進展。"]],
+"acknowledge one's shortcomings":[
+ ["It takes courage to [acknowledge your shortcomings].","承認自己的不足需要勇氣。"],
+ ["He [acknowledged his shortcomings] and asked for help.","他承認了自己的不足並尋求協助。"],
+ ["Good leaders [acknowledge their shortcomings].","好的領導者會承認自己的不足。"]],
+"acknowledge one's mistakes":[
+ ["I [acknowledged my mistakes] and apologised.","我承認了自己的錯誤並道歉。"],
+ ["It's hard for some people to [acknowledge their mistakes].","對有些人來說承認錯誤很難。"],
+ ["You'll grow faster if you [acknowledge your mistakes].","承認自己的錯誤，你會成長得更快。"]],
+"overcome difficulties":[
+ ["She [overcame difficulties] to finish her degree.","她克服了困難，完成了學位。"],
+ ["Teamwork helps us [overcome difficulties].","團隊合作幫助我們克服困難。"],
+ ["Learning to [overcome difficulties] makes you stronger.","學會克服困難會讓你更堅強。"]],
+"seek professional assistance":[
+ ["If you feel overwhelmed, [seek professional assistance].","如果覺得負荷不了，就尋求專業協助。"],
+ ["We [sought professional assistance] with our tax return.","我們報稅時尋求了專業協助。"],
+ ["There's no shame in [seeking professional assistance].","尋求專業協助一點也不丟臉。"]],
+"hinder personal growth":[
+ ["Fear of failure can [hinder personal growth].","害怕失敗會阻礙個人成長。"],
+ ["Staying in your comfort zone [hinders personal growth].","待在舒適圈會阻礙個人成長。"],
+ ["Negative friends may [hinder personal growth].","負面的朋友可能會阻礙個人成長。"]],
+"accept constructive criticism":[
+ ["I'm learning to [accept constructive criticism].","我正在學習接受建設性的批評。"],
+ ["Good employees [accept constructive criticism] well.","好員工能好好接受建設性的批評。"],
+ ["She [accepted constructive criticism] from her tutor.","她接受了家教給的建設性批評。"]],
+"develop problem-solving skills":[
+ ["Group projects help students [develop problem-solving skills].","小組報告幫學生培養問題解決能力。"],
+ ["I [developed problem-solving skills] working in customer service.","我在客服工作中培養了解決問題的能力。"],
+ ["Puzzles are a fun way to [develop problem-solving skills].","解謎是培養問題解決能力的有趣方法。"]],
+"lack relevant experience":[
+ ["Many graduates [lack relevant experience].","很多畢業生缺乏相關經驗。"],
+ ["I didn't get the job because I [lacked relevant experience].","我沒得到那份工作，因為我缺乏相關經驗。"],
+ ["If you [lack relevant experience], try an internship first.","如果你缺乏相關經驗，先試試實習。"]],
+"handle pressure effectively":[
+ ["She [handles pressure effectively] during exams.","她考試時能有效應對壓力。"],
+ ["This job requires someone who can [handle pressure effectively].","這份工作需要能有效應對壓力的人。"],
+ ["Exercise helps me [handle pressure effectively].","運動幫我有效地應對壓力。"]],
+"be faced with challenges":[
+ ["New students [are faced with challenges] in their first year.","新生在第一年會面臨挑戰。"],
+ ["When I [was faced with challenges], I asked my mentor for help.","我面臨挑戰時會向導師求助。"],
+ ["Every business [is faced with challenges].","每間公司都會面臨挑戰。"]],
+"be faced with difficulties":[
+ ["International students often [are faced with difficulties] at first.","國際學生一開始常面臨困難。"],
+ ["We [were faced with difficulties] during the move.","搬家時我們遇到了困難。"],
+ ["If you [are faced with difficulties], don't give up.","如果你面臨困難，不要放棄。"]],
+"meet someone's expectations":[
+ ["I hope my work will [meet] my manager's [expectations].","希望我的工作能符合主管的期望。"],
+ ["The hotel didn't [meet] our [expectations].","這家飯店沒有達到我們的期望。"],
+ ["It's stressful trying to [meet] everyone's [expectations].","要符合每個人的期望壓力很大。"]],
+"exceed someone's expectations":[
+ ["The results [exceeded] everyone's [expectations].","結果超出了所有人的期望。"],
+ ["The trip [exceeded] my [expectations].","這趟旅行超出了我的期待。"],
+ ["She always tries to [exceed] her clients' [expectations].","她總是努力超越客戶的期望。"]],
+/* 3 職場與管理 */
+"pursue a career in management":[
+ ["I want to [pursue a career in management] after my degree.","畢業後我想從事管理相關的工作。"],
+ ["She decided to [pursue a career in management].","她決定往管理職涯發展。"],
+ ["This course is for people who [pursue a career in management].","這門課是給想走管理職涯的人。"]],
+"accept a job offer":[
+ ["I [accepted a job offer] from a bank in Melbourne.","我接受了墨爾本一家銀行的工作邀約。"],
+ ["Think carefully before you [accept a job offer].","接受工作邀約前要仔細考慮。"],
+ ["He's not sure whether to [accept a job offer] overseas.","他不確定要不要接受海外的工作邀約。"]],
+"develop leadership skills":[
+ ["Leading a club helped me [develop leadership skills].","帶領社團幫我培養了領導能力。"],
+ ["The program helps young staff [develop leadership skills].","這個計畫幫助年輕員工培養領導能力。"],
+ ["You can [develop leadership skills] through volunteering.","你可以透過當志工培養領導能力。"]],
+"delegate tasks effectively":[
+ ["A good manager knows how to [delegate tasks effectively].","好主管懂得有效地分配任務。"],
+ ["She [delegated tasks effectively], so the team finished early.","她有效地分配任務，所以團隊提早完成了。"],
+ ["If you can't [delegate tasks effectively], you'll burn out.","如果你不會有效分配任務，你會累垮。"]],
+"expand one's professional network":[
+ ["Networking events help you [expand your professional network].","交流活動能幫你擴展職場人脈。"],
+ ["I joined LinkedIn to [expand my professional network].","我加入 LinkedIn 來擴展職場人脈。"],
+ ["She [expanded her professional network] during her internship.","她在實習期間擴展了職場人脈。"]],
+"apply theory to practice":[
+ ["Internships let students [apply theory to practice].","實習讓學生將理論應用於實務。"],
+ ["It's not easy to [apply theory to practice].","將理論應用於實務並不容易。"],
+ ["In this course, we [apply theory to practice] through case studies.","這門課我們透過個案研究把理論應用到實務。"]],
+"participate in professional training":[
+ ["All new staff must [participate in professional training].","所有新進員工都必須參與專業培訓。"],
+ ["I [participated in professional training] last month.","我上個月參加了專業培訓。"],
+ ["Employees who [participate in professional training] get promoted faster.","參與專業培訓的員工升遷更快。"]],
+"participate in activities":[
+ ["Students are encouraged to [participate in activities] on campus.","學校鼓勵學生參加校園活動。"],
+ ["I [participated in activities] to make new friends.","我參加活動來交新朋友。"],
+ ["Kids who [participate in activities] tend to be more confident.","參加活動的小孩通常比較有自信。"]],
+"value employees' well-being":[
+ ["Good companies [value employees' well-being].","好公司重視員工的福祉。"],
+ ["Our manager really [values employees' well-being].","我們主管真的很重視員工的福祉。"],
+ ["Firms that [value employees' well-being] keep their staff longer.","重視員工福祉的公司留得住人。"]],
+"flexible working arrangements":[
+ ["Many companies now offer [flexible working arrangements].","現在很多公司提供彈性工作安排。"],
+ ["[Flexible working arrangements] help parents balance work and family.","彈性工作安排幫助父母平衡工作與家庭。"],
+ ["I asked my boss about [flexible working arrangements].","我問了老闆關於彈性工作安排的事。"]],
+"maintain a healthy work-life balance":[
+ ["It's important to [maintain a healthy work-life balance].","維持健康的工作與生活平衡很重要。"],
+ ["I try to [maintain a healthy work-life balance] by not working on weekends.","我週末不工作，來維持工作與生活的平衡。"],
+ ["Remote work makes it harder to [maintain a healthy work-life balance].","遠端工作讓人更難維持工作與生活的平衡。"]],
+"reduce employees' workload":[
+ ["The new software will [reduce employees' workload].","新軟體會減輕員工的工作負擔。"],
+ ["Hiring more staff can [reduce employees' workload].","多聘人可以減輕員工的工作負擔。"],
+ ["The manager promised to [reduce employees' workload].","主管承諾會減輕員工的工作負擔。"]],
+"improve overall efficiency":[
+ ["Automation can [improve overall efficiency].","自動化可以提升整體效率。"],
+ ["The new system [improved overall efficiency] by 20%.","新系統讓整體效率提升了 20%。"],
+ ["We need to [improve overall efficiency] to cut costs.","我們需要提升整體效率來降低成本。"]],
+"implement a policy":[
+ ["The government plans to [implement a policy] on housing.","政府計畫實施一項住房政策。"],
+ ["It takes time to [implement a policy] properly.","要好好實施一項政策需要時間。"],
+ ["The school [implemented a policy] banning phones in class.","學校實施了上課禁用手機的政策。"]],
+"fulfil one's responsibilities":[
+ ["Everyone needs to [fulfil their responsibilities] in the team.","團隊裡每個人都要履行自己的職責。"],
+ ["He [fulfilled his responsibilities] as a team leader.","他盡了身為組長的職責。"],
+ ["I always try to [fulfil my responsibilities] at work.","我在工作上總是努力履行自己的職責。"]],
+/* 4 人際關係 */
+"respect other people's boundaries":[
+ ["Good friends [respect other people's boundaries].","好朋友會尊重他人的界線。"],
+ ["At work, it's important to [respect other people's boundaries].","在職場上，尊重他人的界線很重要。"],
+ ["Children need to learn to [respect other people's boundaries].","小孩需要學習尊重別人的界線。"]],
+"undermine someone's trust in something":[
+ ["Fake news can [undermine] people's [trust in] the media.","假新聞會削弱大眾對媒體的信任。"],
+ ["The scandal [undermined] the public's [trust in] the government.","這起醜聞削弱了大眾對政府的信任。"],
+ ["Broken promises [undermine] customers' [trust in] a brand.","不守承諾會削弱顧客對品牌的信任。"]],
+"trust in someone":[
+ ["I have complete [trust in] my teammates.","我完全信任我的隊友。"],
+ ["Her [trust in] him grew over time.","她對他的信任隨著時間增加。"],
+ ["Children need to have [trust in] their parents.","孩子需要信任他們的父母。"]],
+"dismiss other people's opinions":[
+ ["Don't [dismiss other people's opinions] too quickly.","別太快否定別人的意見。"],
+ ["He tends to [dismiss other people's opinions] in meetings.","他開會時常常不理會別人的意見。"],
+ ["A good leader doesn't [dismiss other people's opinions].","好的領導者不會無視他人的意見。"]],
+"reach an agreement":[
+ ["After hours of talks, they [reached an agreement].","談了好幾個小時後，他們達成了共識。"],
+ ["We need to [reach an agreement] before Friday.","我們要在星期五前達成共識。"],
+ ["It's hard to [reach an agreement] when everyone is stubborn.","大家都很固執時很難達成共識。"]],
+"disagree with someone":[
+ ["It's okay to [disagree with] your boss politely.","有禮貌地和老闆意見不同是可以的。"],
+ ["I [disagreed with] my friend about the movie.","我和朋友對那部電影看法不同。"],
+ ["She often [disagrees with] her parents about her future.","她常常和父母對她的未來意見不合。"]],
+"seek advice from someone":[
+ ["I [sought advice from] my tutor about my essay.","我向家教請教了論文的事。"],
+ ["You should [seek advice from] a lawyer.","你應該向律師尋求建議。"],
+ ["It's smart to [seek advice from] people with more experience.","向更有經驗的人請教是聰明的做法。"]],
+"put oneself in someone else's shoes":[
+ ["Try to [put yourself in] her [shoes].","試著站在她的立場想想。"],
+ ["When I [put myself in] my mum's [shoes], I understood her worries.","當我站在媽媽的角度想，就理解她的擔心了。"],
+ ["Good customer service means [putting yourself in] the customer's [shoes].","好的客服就是要設身處地為顧客著想。"]],
+"strike a balance between A and B":[
+ ["It's hard to [strike a balance between] work [and] study.","要在工作和讀書之間取得平衡很難。"],
+ ["Parents need to [strike a balance between] freedom [and] rules.","父母需要在自由和規矩之間取得平衡。"],
+ ["The city tries to [strike a balance between] growth [and] the environment.","城市努力在發展和環境之間取得平衡。"]],
+"strike a balance between the two":[
+ ["Work and rest are both important, so try to [strike a balance between the two].","工作和休息都很重要，試著在兩者之間取得平衡。"],
+ ["Price and quality matter, and we need to [strike a balance between the two].","價格和品質都重要，我們要在兩者之間取得平衡。"],
+ ["I love both cities, so I [strike a balance between the two] by living in each for half a year.","兩個城市我都愛，所以各住半年來平衡。"]],
+/* 5 學術與研究 */
+"provide reliable evidence":[
+ ["Your essay must [provide reliable evidence] for each claim.","你的論文每個論點都要提供可靠的證據。"],
+ ["The study [provided reliable evidence] that exercise reduces stress.","這項研究提供了運動能減壓的可靠證據。"],
+ ["Journalists should [provide reliable evidence] for their stories.","記者應該為報導提供可靠的證據。"]],
+"lack sufficient evidence":[
+ ["The theory [lacks sufficient evidence].","這個理論缺乏充分的證據。"],
+ ["The police dropped the case because they [lacked sufficient evidence].","警方因為缺乏充分證據而撤案。"],
+ ["Arguments that [lack sufficient evidence] are not convincing.","缺乏充分證據的論點沒有說服力。"]],
+"support an argument":[
+ ["Use statistics to [support an argument].","用統計數據來支持論點。"],
+ ["This example doesn't [support the argument] well enough.","這個例子不太足以支持論點。"],
+ ["She found three studies to [support her argument].","她找到三篇研究來支持她的論點。"]],
+"underlying causes":[
+ ["We need to find the [underlying causes] of the problem.","我們要找出問題的潛在原因。"],
+ ["The report explores the [underlying causes] of poverty.","這份報告探討了貧窮的潛在原因。"],
+ ["Treating symptoms doesn't fix the [underlying causes].","治標不能解決根本原因。"]],
+"alternative explanations":[
+ ["The researchers considered [alternative explanations] for the results.","研究人員考慮了結果的其他可能解釋。"],
+ ["Are there any [alternative explanations]?","還有其他可能的解釋嗎？"],
+ ["A good essay discusses [alternative explanations].","好的論文會討論其他可能的解釋。"]],
+"take individual differences into account":[
+ ["Teachers should [take individual differences into account].","老師應該將個體差異納入考量。"],
+ ["The study didn't [take individual differences into account].","這項研究沒有考慮到個體差異。"],
+ ["Good training programs [take individual differences into account].","好的培訓計畫會考慮個體差異。"]],
+"the representativeness of the sample":[
+ ["Critics questioned [the representativeness of the sample].","批評者質疑樣本的代表性。"],
+ ["A small sample size can affect [the representativeness of the sample].","樣本數太小會影響樣本的代表性。"],
+ ["Discuss [the representativeness of the sample] in your limitations section.","在研究限制的段落裡討論樣本的代表性。"]],
+"the reliability of the measurement instruments":[
+ ["We tested [the reliability of the measurement instruments] first.","我們先檢驗了測量工具的可靠性。"],
+ ["Results depend on [the reliability of the measurement instruments].","結果取決於測量工具的可靠性。"],
+ ["The reviewers asked about [the reliability of the measurement instruments].","審稿人詢問了測量工具的可靠性。"]],
+"the accuracy of the information":[
+ ["Always check [the accuracy of the information] online.","網路上的資訊一定要查證準確性。"],
+ ["I'm not sure about [the accuracy of the information] in this article.","我不確定這篇文章資訊的準確性。"],
+ ["Decisions depend on [the accuracy of the information] we have.","決策取決於我們所掌握資訊的準確性。"]],
+"the effectiveness of the strategy":[
+ ["We measured [the effectiveness of the strategy] after six months.","六個月後我們評估了策略的有效性。"],
+ ["Managers doubted [the effectiveness of the strategy].","主管們懷疑這個策略的有效性。"],
+ ["The data shows [the effectiveness of the strategy].","數據顯示了這個策略的有效性。"]],
+"conduct research":[
+ ["We [conducted research] on students' sleep habits.","我們針對學生的睡眠習慣做了研究。"],
+ ["Universities [conduct research] in many fields.","大學在許多領域進行研究。"],
+ ["You need ethics approval to [conduct research] with people.","以人為對象做研究需要倫理審查通過。"]],
+"critical thinking skills":[
+ ["University helps you develop [critical thinking skills].","大學幫你培養批判性思考能力。"],
+ ["Employers value [critical thinking skills].","雇主很重視批判性思考能力。"],
+ ["Debating improves your [critical thinking skills].","辯論能提升你的批判性思考能力。"]],
+"the reliability of the sources":[
+ ["Check [the reliability of the sources] before you cite them.","引用之前先檢查資料來源的可靠性。"],
+ ["My tutor questioned [the reliability of the sources] in my essay.","家教質疑我論文中資料來源的可靠性。"],
+ ["[The reliability of the sources] affects the quality of your work.","資料來源的可靠性會影響你作品的品質。"]],
+/* 6 消費與資源 */
+"have a limited budget":[
+ ["We [have a limited budget], so we can't hire more staff.","我們預算有限，所以無法多聘人。"],
+ ["As a student, I [have a limited budget].","身為學生，我的預算有限。"],
+ ["If you [have a limited budget], cook at home.","如果預算有限，就在家煮飯。"]],
+"be on a tight budget":[
+ ["I'm [on a tight budget] this month.","我這個月手頭很緊。"],
+ ["We [were on a tight budget], so we stayed in a hostel.","我們預算很緊，所以住青年旅館。"],
+ ["Many students [are on a tight budget].","很多學生預算都很緊。"]],
+"exceed the budget":[
+ ["The project [exceeded the budget] by 10%.","專案超出預算 10%。"],
+ ["Be careful not to [exceed the budget].","小心不要超出預算。"],
+ ["If we [exceed the budget], we'll need approval.","如果超出預算，我們需要經過核准。"]],
+"second-hand equipment":[
+ ["We bought [second-hand equipment] to save money.","我們買了二手設備來省錢。"],
+ ["[Second-hand equipment] can be cheaper but less reliable.","二手設備可能比較便宜，但比較不可靠。"],
+ ["The gym is full of [second-hand equipment].","這間健身房都是二手設備。"]],
+"maintenance costs":[
+ ["Old cars have high [maintenance costs].","舊車的維護成本很高。"],
+ ["We need to consider the [maintenance costs] too.","我們也要考慮維護成本。"],
+ ["Solar panels have low [maintenance costs].","太陽能板的維護成本很低。"]],
+"postpone a purchase":[
+ ["I decided to [postpone a purchase] until the sale.","我決定等到特價時再買。"],
+ ["Higher prices made many people [postpone a purchase].","價格上漲讓很多人延後購買。"],
+ ["It's sometimes wise to [postpone a purchase].","有時候延後購買是明智的。"]],
+"compare prices":[
+ ["I always [compare prices] before I buy anything.","我買任何東西前都會比價。"],
+ ["Apps make it easy to [compare prices].","有了 app 比價變得很容易。"],
+ ["We [compared prices] at three different shops.","我們在三間店比了價格。"]],
+"read customer reviews":[
+ ["I [read customer reviews] before booking a hotel.","我訂飯店前會看顧客評論。"],
+ ["It's a good idea to [read customer reviews] first.","先看看顧客評論是個好主意。"],
+ ["She [read customer reviews] and decided not to buy it.","她看了顧客評論後決定不買了。"]],
+"purchase equipment":[
+ ["The school plans to [purchase equipment] for the lab.","學校打算為實驗室購買設備。"],
+ ["We need approval to [purchase equipment].","我們購買設備需要核准。"],
+ ["They [purchased equipment] worth $5,000.","他們購買了價值五千元的設備。"]],
+"feasible":[
+ ["Is this plan [feasible]?","這個計畫可行嗎？"],
+ ["It's not [feasible] to finish it in one day.","一天內完成不太可行。"],
+ ["We need a [feasible] solution.","我們需要一個可行的解決方案。"]],
+"meet one's long-term needs":[
+ ["This laptop will [meet my long-term needs].","這台筆電能滿足我的長期需求。"],
+ ["Choose a plan that [meets your long-term needs].","選一個能滿足你長期需求的方案。"],
+ ["The new house doesn't [meet our long-term needs].","新房子無法滿足我們的長期需求。"]],
+/* 7 日常生活與休閒 */
+"start travelling":[
+ ["I [started travelling] alone when I was twenty.","我二十歲開始一個人旅行。"],
+ ["When did you [start travelling]?","你什麼時候開始旅行的？"],
+ ["After retiring, my parents [started travelling].","退休後，我爸媽開始到處旅行。"]],
+});

@@ -59,7 +59,7 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
     <div class="ic">🔥</div>
     <div class="body">
       <div class="t">給我記住</div>
-      <div class="d">實用語句 + 改正搭配 · 看中文打英文</div>
+      <div class="d">7 大類 128 個搭配 + 優先複習 · 例句填空 / 中翻英</div>
       <div class="meta" id="memMeta"></div>
     </div>
     <div class="arrow">›</div>
@@ -137,7 +137,7 @@ document.getElementById("artMeta").innerHTML=
   seen?`做過 <b>${seen}</b>/172 · 熟練 <b>${mastered}</b>`+(missed?` · <span class="bad">錯題 ${missed}</span>`:""):"還沒開始練";
 const mem=Object.values(get("mem_v1",{}));
 document.getElementById("memMeta").innerHTML=mem.length
-  ?`做過 <b>${mem.length}</b> · 熟練 <b>${mem.filter(v=>v.box>=3).length}</b>`+(mem.some(v=>v.missed)?` · <span class="bad">錯題 ${mem.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+  ?`做過 <b>${mem.length}</b>/128 · 熟練 <b>${mem.filter(v=>v.box>=3).length}</b>`+(mem.some(v=>v.missed)?` · <span class="bad">錯題 ${mem.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 const vb=Object.values(get("verb_v1",{}));
 document.getElementById("verbMeta").innerHTML=vb.length
   ?`做過 <b>${vb.length}</b>/1221 句`+(vb.some(v=>v.missed)?` · <span class="bad">錯題 ${vb.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
