@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>可數 / 不可數</title>
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e1da;
+  --accent:#1f4e79; --accent-soft:#e6eef6;
+  --ok:#1e7a46; --ok-soft:#e3f3e9; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a6a00; --warn-soft:#fdf3d8;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --muted:#a1a1a8; --line:#2f2f34;
+    --accent:#7fb0e0; --accent-soft:#1c2a38;
+    --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b; --warn:#e8c15a; --warn-soft:#352b12;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 16px}
+header h1{font-size:20px;margin:0}
+header .sub{font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;background:var(--accent);color:#fff;width:100%}
+@media (prefers-color-scheme: dark){.btn{color:#0f1720}}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line)}
+.btn.stop{background:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn .s{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.link{background:none;border:0;color:var(--accent);font-size:15px;padding:6px 0;text-decoration:none;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);margin:0 4px 10px 0}
+.tag.fix{background:var(--warn-soft)}
+.zh{font-size:22px;font-weight:700;line-height:1.4}
+.orig{margin-top:10px;font-size:15px;color:var(--muted)}
+.orig s{color:var(--bad)}
+.inp{width:100%;font:inherit;font-size:18px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:none}
+.inp:focus{border-color:var(--accent)}
+.inp.ok{border-color:var(--ok);background:var(--ok-soft)}
+.inp.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fill{font-size:21px;line-height:2.2;margin-top:6px}
+.fill input{font:inherit;font-size:19px;width:7ch;text-align:center;border:0;border-bottom:2px solid var(--accent);
+  background:var(--accent-soft);color:var(--ink);border-radius:6px 6px 0 0;padding:0 4px;margin:0 2px;outline:none}
+.fill input:focus{background:var(--card);box-shadow:0 0 0 2px var(--accent)}
+.fill input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.fill input.bad{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+.fill .ans{font-weight:700;color:var(--ok);font-size:17px;margin:0 2px}
+.tip{font-size:13px;color:var(--muted);margin:8px 0 14px;text-align:center}
+.fb{border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;line-height:1.6}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.fb .head{font-weight:700;margin-bottom:6px}
+.fb .en{font-size:18px;font-weight:600}
+.key{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.miss{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px}
+.play{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:999px;width:34px;height:34px;flex:none}
+.list .it{display:flex;gap:12px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:10px;transition:background .2s}
+.list .it:last-child{border-bottom:0}
+.list .it.now{background:var(--accent-soft)}
+.list .en{font-weight:600}
+.list .z{font-size:13px;color:var(--muted)}
+.list .o{font-size:12px;color:var(--muted)}
+.exs{font-size:14px;margin-top:6px;padding-left:10px;border-left:2px solid var(--line)}.exs span{display:block;font-size:12px;color:var(--muted)}
+.box{font-size:11px;color:var(--muted);flex:none}
+.sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);border-radius:10px;padding:9px 4px;font-size:15px;font-weight:600}
+.seg button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}.seg button.on small{color:#fff;opacity:.85}
+@media (prefers-color-scheme: dark){.seg button.on,.seg button.on small{color:#0f1720}}
+.result-big{text-align:center;padding:26px 18px}.result-big b{font-size:44px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ============ 資料庫：可數 / 不可數 ============
+   名詞 | 中文 | U(不可數) 或 C(可數) | 題目（中文數量） | 正確說法（多個用 / 分隔，第一個是標準答案） */
+const RAW = `
+equipment | 設備 | U | 一件設備 | a piece of equipment / an item of equipment
+equipment | 設備 | U | 很多設備 | a lot of equipment / lots of equipment / much equipment / plenty of equipment / a great deal of equipment
+assistance | 協助 | U | 一些協助 | some assistance
+assistance | 協助 | U | 很多協助 | a lot of assistance / lots of assistance / much assistance / a great deal of assistance
+advice | 建議 | U | 一個建議 | a piece of advice / a bit of advice / a word of advice
+advice | 建議 | U | 一些建議 | some advice
+information | 資訊 | U | 一則資訊 | a piece of information / a bit of information
+information | 資訊 | U | 很多資訊 | a lot of information / lots of information / much information / plenty of information / a great deal of information
+evidence | 證據 | U | 一項證據 | a piece of evidence
+evidence | 證據 | U | 一些證據 | some evidence
+knowledge | 知識 | U | 大量的知識 | a great deal of knowledge / a lot of knowledge / lots of knowledge / plenty of knowledge / a wealth of knowledge
+knowledge | 知識 | U | 一些知識 | some knowledge / a bit of knowledge
+feedback | 回饋 | U | 一些回饋 | some feedback
+feedback | 回饋 | U | 一則回饋 | a piece of feedback / a bit of feedback
+progress | 進展 | U | 相當大的進展 | considerable progress / significant progress / substantial progress / great progress / a lot of progress
+progress | 進展 | U | 一些進展 | some progress
+research | 研究 | U | 一項研究 | a study / a piece of research
+research | 研究 | U | 很多研究 | a lot of research / lots of research / much research / plenty of research / a great deal of research
+furniture | 家具 | U | 一件家具 | a piece of furniture / an item of furniture
+furniture | 家具 | U | 很多家具 | a lot of furniture / lots of furniture / much furniture
+device | 裝置 | C | 一個裝置 | a device
+device | 裝置 | C | 兩個裝置 | two devices
+suggestion | 建議 | C | 一個建議 | a suggestion
+suggestion | 建議 | C | 一些建議 | some suggestions / a few suggestions / several suggestions
+tip | 小訣竅 | C | 幾個小訣竅 | a few tips / some tips / several tips
+fact | 事實 | C | 一個事實 | a fact
+fact | 事實 | C | 幾個事實 | a few facts / some facts / several facts
+clue | 線索 | C | 一條線索 | a clue
+clue | 線索 | C | 幾條線索 | a few clues / some clues / several clues
+skill | 技能 | C | 一項技能 | a skill
+skill | 技能 | C | 很多技能 | many skills / a lot of skills / lots of skills / plenty of skills
+comment | 評論、意見 | C | 一則評論 | a comment
+comment | 評論、意見 | C | 一些評論 | some comments / a few comments / several comments
+improvement | 改善 | C | 一項改善 | an improvement
+improvement | 改善 | C | 很多改善 | many improvements / a lot of improvements / lots of improvements
+study | 研究 | C | 兩項研究 | two studies
+study | 研究 | C | 很多研究 | many studies / a lot of studies / lots of studies / plenty of studies
+chair | 椅子 | C | 一張椅子 | a chair
+chair | 椅子 | C | 很多椅子 | many chairs / a lot of chairs / lots of chairs / plenty of chairs
+`;
+const ITEMS=RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+  const [noun,zh,k,q,a]=l.split("|").map(s=>s.trim()); const ans=a.split("/").map(s=>s.trim());
+  return {id:noun+"|"+q,noun,zh,k,q,ans,en:ans[0]};});
+const NOUNS=[...new Map(ITEMS.map(i=>[i.noun,i])).values()];
+const PL={study:"studies"}; const pl=n=>PL[n]||n+"s";
+const why=it=>it.k==="U"
+  ?`<b>${it.noun}</b> 不可數：不能說 <s>${/^[aeiou]/.test(it.noun)?"an":"a"} ${it.noun}</s>、<s>${pl(it.noun)}</s>；要用 a piece of / some / a lot of / much`
+  :`<b>${it.noun}</b> 可數：一個要加 ${/^[aeiou]/.test(it.noun)?"an":"a"}，多個要加 s（${pl(it.noun)}）；「很多」用 many`;
+
+/* ============ 進度 ============ */
+const KEY="count_v1";
+let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
+const missed=()=>ITEMS.filter(i=>DB[i.id]&&DB[i.id].missed);
+function pick(pool,n){
+  return pool.map(it=>{const d=DB[it.id];
+    const s=!d?1+Math.random()*2:d.missed?Math.random()*1.5:2+d.box*1.2+Math.random()*2;
+    return {it,s};}).sort((a,b)=>a.s-b.s).slice(0,n).map(x=>x.it).sort(()=>Math.random()-.5);
+}
+const NUM={"2":"two","3":"three","1":"one"};
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim().replace(/\b[123]\b/g,d=>NUM[d]).replace(/favor\b/g,"favour");
+const isRight=(it,v)=>it.ans.some(a=>norm(a)===norm(v));
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ 發音 ============ */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang==="en-US"&&x.name.includes("Samantha"))||vs.find(x=>x.lang==="en-US");if(v)u.voice=v;
+  speechSynthesis.speak(u);}catch(e){}}
+
+/* ============ 首頁 ============ */
+const $app=document.getElementById("app");
+function home(){
+  S=null;
+  const seen=ITEMS.filter(i=>DB[i.id]).length, mastered=ITEMS.filter(i=>DB[i.id]&&DB[i.id].box>=3).length, m=missed().length;
+  $app.innerHTML=`
+  <a class="link" href="index.html">← 主選單</a>
+  <header><div><h1>可數 / 不可數</h1><div class="sub">看中文，打出正確的數量說法</div></div></header>
+  <div class="stats">
+    <div class="stat"><b>${seen}/${ITEMS.length}</b><span>做過</span></div>
+    <div class="stat"><b>${mastered}</b><span>已熟練</span></div>
+    <div class="stat"><b style="color:var(--bad)">${m}</b><span>錯題</span></div>
+  </div>
+  <div class="card">
+    <h2>練習（可數、不可數混在一起）</h2>
+    <button class="btn" id="go15">開始 · 15 題<span class="s">例：一件設備 → a piece of equipment</span></button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="all">全部 ${ITEMS.length} 題</button>
+      <button class="btn ghost" id="miss" ${m?"":"disabled"}>錯題複習 (${m})</button>
+    </div>
+  </div>
+  <div class="card"><h2>資料庫</h2>
+    <button class="btn ghost" id="list">看可數 / 不可數對照表</button></div>
+  <p class="tip">按兩下 Enter 檢查 · 一下到下一題</p>`;
+  const on=(id,f)=>document.getElementById(id).onclick=f;
+  on("go15",()=>start(pick(ITEMS,15),"練習"));
+  on("all",()=>start(pick(ITEMS,99),"全部"));
+  on("miss",()=>start(pick(missed(),20),"錯題複習"));
+  on("list",list);
+}
+
+/* ============ 練習 ============ */
+let S=null;
+function start(q,label){ if(!q.length) return; S={queue:q.slice(),total:q.length,done:0,label,missed:[],requeued:new Set()}; next(); }
+function next(){
+  if(!S.queue.length) return finish();
+  S.cur=S.queue.shift(); S.checked=false; const it=S.cur;
+  $app.innerHTML=`
+  <div class="top"><button class="link" id="quit">✕</button>
+    <div class="prog"><i style="width:${S.done/S.total*100}%"></i></div><div class="count">${S.done+1}/${S.total}</div></div>
+  <div class="card">
+    <div class="zh">${esc(it.q)}</div>
+    <div class="orig">名詞：<b style="color:var(--ink)">${esc(it.noun)}</b>　可數還是不可數？</div>
+  </div>
+  <input class="inp" id="inp" placeholder="打出英文…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="tip" id="tip">按兩下 Enter 檢查</p>
+  <div id="fb"></div>
+  <button class="btn" id="go">檢查</button>`;
+  const inp=document.getElementById("inp"), tip=document.getElementById("tip"); inp.focus();
+  let armed=false;
+  inp.addEventListener("input",()=>{if(armed){armed=false;tip.textContent="按兩下 Enter 檢查";tip.style.color="";}});
+  inp.addEventListener("keydown",e=>{ if(e.key!=="Enter")return; e.preventDefault();
+    if(S.checked) return next(); if(armed) return check();
+    armed=true; tip.innerHTML="再按一次 <b>Enter</b> 檢查"; tip.style.color="var(--accent)"; });
+  document.getElementById("go").onclick=()=>S.checked?next():check();
+  document.getElementById("quit").onclick=()=>{if(S.done===0||confirm("結束這回合？"))home();};
+}
+function grade(it,ok){
+  const d=rec(it.id); d.seen++; d.last=Date.now();
+  if(ok){d.right++;d.box=Math.min(d.box+1,5);d.missed=false;}
+  else{d.box=0;d.missed=true; if(!S.missed.includes(it))S.missed.push(it);
+    if(!S.requeued.has(it.id)){S.requeued.add(it.id);S.queue.splice(Math.min(3,S.queue.length),0,it);S.total++;}}
+  save();
+}
+function check(){
+  const it=S.cur, inp=document.getElementById("inp");
+  if(!inp.value.trim()){inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");return;}
+  S.checked=true; S.done++; inp.readOnly=true;
+  const ok=isRight(it,inp.value); inp.classList.add(ok?"ok":"bad"); grade(it,ok);
+  const tip=document.getElementById("tip"); tip.textContent="Enter 到下一題"; tip.style.color="";
+  const other=it.ans.slice(1);
+  document.getElementById("fb").innerHTML=`
+    <div class="fb ${ok?"ok":"bad"}">
+      <div class="head">${ok?"✅ 對了":"❌ 正確說法"} <span class="tag ${it.k==="U"?"fix":""}" style="margin:0 0 0 6px">${it.k==="U"?"不可數":"可數"}</span></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl">▶</button><div class="en">${esc(it.en)}</div></div>
+      ${other.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${other.map(esc).join(" · ")}</div>`:""}
+      <div style="margin-top:8px;font-size:14px">${why(it)}</div>
+      ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。</div>`:""}
+    </div>`;
+  document.getElementById("pl").onclick=()=>speak(it.en); speak(it.en);
+  const go=document.getElementById("go"); go.textContent=S.queue.length?"下一題 →":"看結果"; go.focus();
+}
+function finish(){
+  const first=S.total-S.requeued.size, pct=Math.round((first-S.missed.length)/Math.max(first,1)*100), {label}=S;
+  $app.innerHTML=`
+  <div class="card result-big"><b>${pct}%</b><div style="color:var(--muted)">${esc(label)} · 第一次就答對 ${first-S.missed.length} / ${first}</div></div>
+  ${S.missed.length?`<div class="card"><h2>這回合錯的</h2><div class="list">${S.missed.map(it=>`<div class="it"><div><div class="en">${esc(it.en)}</div><div class="z">${esc(it.q)}</div></div></div>`).join("")}</div></div>`:""}
+  <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
+  <button class="btn ghost" id="back">回首頁</button>`;
+  document.getElementById("again").onclick=()=>label==="錯題複習"?(missed().length?start(pick(missed(),20),label):home()):start(pick(ITEMS,label==="全部"?99:15),label);
+  document.getElementById("back").onclick=home;
+}
+
+/* ============ 對照表 ============ */
+function list(){
+  S=null;
+  const row=n=>{const its=ITEMS.filter(i=>i.noun===n.noun);
+    return `<div class="it"><button class="play" data-t="${esc(its.map(i=>i.en).join(". "))}">▶</button>
+      <div style="flex:1"><div class="en">${esc(n.noun)} <span class="z" style="display:inline">${esc(n.zh)}</span></div>
+      ${its.map(i=>`<div class="z">${esc(i.q)}：<b style="color:var(--ink)">${esc(i.en)}</b></div>`).join("")}</div></div>`;};
+  $app.innerHTML=`<header><div><h1>對照表</h1><div class="sub">意思相近的字，一個不可數、一個可數</div></div><button class="link" id="back">← 回去</button></header>
+    <div class="card"><h2>不可數（不能加 a / s）</h2><div class="list">${NOUNS.filter(n=>n.k==="U").map(row).join("")}</div></div>
+    <div class="card"><h2>可數（一個加 a，多個加 s）</h2><div class="list">${NOUNS.filter(n=>n.k==="C").map(row).join("")}</div></div>`;
+  $app.querySelectorAll(".play").forEach(b=>b.onclick=()=>speak(b.dataset.t));
+  document.getElementById("back").onclick=home;
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S&&S.checked&&e.target.id==="go"){e.preventDefault();next();} });
+speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+home();
+</script>
+</body>
+</html>

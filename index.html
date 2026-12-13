@@ -115,6 +115,15 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
     </div>
     <div class="arrow">›</div>
   </a>
+  <a class="item" href="count.html">
+    <div class="ic">🔢</div>
+    <div class="body">
+      <div class="t">可數 / 不可數</div>
+      <div class="d">a piece of equipment vs a device · 打出數量說法</div>
+      <div class="meta" id="countMeta"></div>
+    </div>
+    <div class="arrow">›</div>
+  </a>
   <div class="soon"><div class="ic" style="background:none">＋</div>更多文法練習之後加入</div>
 </div>
 <script>
@@ -141,6 +150,9 @@ document.getElementById("sportMeta").innerHTML=sp.length
 const pp=Object.values(get("prep_v1",{}));
 document.getElementById("prepMeta").innerHTML=pp.length
   ?`做過 <b>${pp.length}</b>/30 句`+(pp.some(v=>v.missed)?` · <span class="bad">錯題 ${pp.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+const cn=Object.values(get("count_v1",{}));
+document.getElementById("countMeta").innerHTML=cn.length
+  ?`做過 <b>${cn.length}</b>/39 題`+(cn.some(v=>v.missed)?` · <span class="bad">錯題 ${cn.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 // 網路版沒有放小綠書內容：找不到 units.html 就把卡片藏起來
 if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";}).catch(()=>{});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
