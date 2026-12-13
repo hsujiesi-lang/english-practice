@@ -77,7 +77,8 @@ button{font:inherit;cursor:pointer}
 .list .en{font-weight:600}
 .list .z{font-size:13px;color:var(--muted)}
 .list .o{font-size:12px;color:var(--muted)}
-.exs{font-size:14px;margin-top:6px;padding-left:10px;border-left:2px solid var(--line)}.exs span{display:block;font-size:12px;color:var(--muted)}
+.exs{font-size:14px;margin-top:6px;padding-left:10px;border-left:2px solid var(--line)}.exs .ez{display:block;font-size:12px;color:var(--muted)}
+.hl{color:var(--bad);font-weight:600}
 .box{font-size:11px;color:var(--muted);flex:none}
 .sticky{position:sticky;top:0;background:var(--bg);padding:8px 0 10px;z-index:2}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -426,7 +427,7 @@ const isMain=(it,v)=>pattern(it.en).test(clean(v));
 const isRight=(it,v)=>isMain(it,v)||it.alt.some(a=>pattern(a).test(clean(v)));
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // 正確句子，把容易錯的字畫底線
-const keyed=it=>it.parts.map(p=>p.t!=null?esc(p.t):p.b==="x"?"":`<span class="key">${esc(p.b)}</span>`).join("").replace(/\s+/g," ");
+const keyed=(it,cls="key")=>it.parts.map(p=>p.t!=null?esc(p.t):p.b==="x"?"":`<span class="${cls}">${esc(p.b)}</span>`).join("").replace(/\s+/g," ");
 
 /* ============ 發音 ============ */
 const say=t=>t.replace(/someone else's/g,"other people's").replace(/someone's/g,"my manager's").replace(/\bsomeone\b/g,"my friend").replace(/\boneself\b/g,"yourself").replace(/one's/g,"my").replace(/\bA and B\b/,"work and life").replace(/something/g,"something");
@@ -580,7 +581,7 @@ function check(){
   document.getElementById("fb").innerHTML=`
     <div class="fb ${ok?"ok":"bad"}">
       <div class="head">${!ok?"❌ 正確說法":fill||isMain(it,inputs[0].value)?"✅ 記住了":"✅ 這樣說也對！這題要記住的說法是："}</div>
-      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl" title="播放">▶</button><div class="en">${keyed(S.ex||it)}</div></div>
+      <div style="display:flex;gap:10px;align-items:center"><button class="play" id="pl" title="播放">▶</button><div class="en">${S.ex?keyed(S.ex,"hl"):keyed(it)}</div></div>
       ${S.ex?`<div style="margin-top:6px;font-size:14px">說法：<b>${esc(it.en)}</b>　${esc(it.zh)}</div>`:""}
       ${it.orig?`<div style="margin-top:6px;color:var(--muted);font-size:13px">${origHTML(it)}</div>`:""}
       ${!fill&&!ok&&it.alt.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${it.alt.slice(0,3).map(a=>esc(a.replace(/one's/g,"my"))).join(" · ")}</div>`:""}
@@ -617,7 +618,7 @@ function list(autoplay){
   const row=it=>`<div class="it" id="r${ITEMS.indexOf(it)}"><button class="play" data-k="${ITEMS.indexOf(it)}">▶</button>
       <div style="flex:1"><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div>
       ${it.orig?`<div class="o">${origHTML(it)}</div>`:""}
-      ${it.ex.map(e=>`<div class="exs">${keyed(e)}<span>${esc(e.zh)}</span></div>`).join("")}</div>
+      ${it.ex.map(e=>`<div class="exs">${keyed(e,"hl")}<span class="ez">${esc(e.zh)}</span></div>`).join("")}</div>
       <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div></div>`;
   $app.innerHTML=`<header><div><h1>${esc(catName(CUR))}</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
     <div class="sticky"><button class="btn" id="playAll">▶ 一次念全部</button>
