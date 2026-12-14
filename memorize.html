@@ -93,6 +93,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script src="pin.js"></script>
 <script src="mem_ex.js?v=2"></script>
 <script>
 /* ============ 題庫：之後要加新的，照格式加一行就好 ============
@@ -248,6 +249,7 @@ RAW.trim().split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
   const m=l.match(/^#\s*(\d+)\s+([^|]+?)\s*(?:\|\s*(.+))?$/); if(m){SETNO=+m[1];CATS[SETNO]={zh:m[2],en:m[3]||""};} else LINES.push([SETNO,l]);
 });
 const SETS=Object.keys(CATS).map(Number);
+const PINS=98; PIN.init("mem_pin");
 const PRIO=99; // 優先複習：曾經用錯的搭配（有「不要說」或「注意」的）
 const isNote=it=>/[\u4e00-\u9fff]/.test(it.orig);
 const origHTML=it=>!it.orig?"":isNote(it)?`注意：${esc(it.orig)}`:`不要說：<s>${esc(it.orig)}</s>`;
@@ -399,9 +401,9 @@ const KEY="mem_v1";
 let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
-let CUR=+(localStorage.getItem("mem_cat")??1); if(CUR&&CUR!==PRIO&&!SETS.includes(CUR)) CUR=1; // 0 = 全部
-const POOL=()=>CUR===PRIO?ITEMS.filter(i=>i.orig):CUR?ITEMS.filter(i=>i.set===CUR):ITEMS;
-const catName=n=>n===PRIO?"優先複習":n?CATS[n].zh:"全部";
+let CUR=+(localStorage.getItem("mem_cat")??1); if(CUR&&CUR!==PRIO&&CUR!==PINS&&!SETS.includes(CUR)) CUR=1; // 0 = 全部
+const POOL=()=>CUR===PINS?PIN.only(ITEMS,i=>i.id):CUR===PRIO?ITEMS.filter(i=>i.orig):CUR?ITEMS.filter(i=>i.set===CUR):ITEMS;
+const catName=n=>n===PINS?"📌 釘選":n===PRIO?"優先複習":n?CATS[n].zh:"全部";
 const missed=()=>POOL().filter(i=>DB[i.id]&&DB[i.id].missed);
 function pick(pool,n){
   return pool.map(it=>{const d=DB[it.id];
@@ -470,7 +472,9 @@ function home(){
   <header><div><h1>給我記住 🔥</h1><div class="sub">常用但常搭錯的說法</div></div></header>
   <div class="seg">${SETS.map(n=>`<button data-s="${n}" class="${CUR===n?"on":""}">${n}. ${esc(CATS[n].zh)}<small>${esc(CATS[n].en)} · ${ITEMS.filter(i=>i.set===n).length} 句</small></button>`).join("")}
     <button data-s="${PRIO}" class="prio ${CUR===PRIO?"on":""}">⚠️ 優先複習<small>你曾經用錯的搭配 · ${ITEMS.filter(i=>i.orig).length} 句</small></button>
+    <button data-s="${PINS}" class="${CUR===PINS?"on":""}">📌 釘選<small>你釘起來的 · ${PIN.size} 句</small></button>
     <button data-s="0" class="${CUR===0?"on":""}">全部<small>${ITEMS.length} 句</small></button></div>
+  ${CUR===PINS&&!P.length?'<p class="tip">還沒有釘選：在清單或答題後按 📌 就會加進來</p>':""}
   <div class="stats">
     <div class="stat"><b>${seen}/${P.length}</b><span>做過</span></div>
     <div class="stat"><b>${mastered}</b><span>已熟練</span></div>
@@ -586,6 +590,7 @@ function check(){
       ${it.orig?`<div style="margin-top:6px;color:var(--muted);font-size:13px">${origHTML(it)}</div>`:""}
       ${!fill&&!ok&&it.alt.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${it.alt.slice(0,3).map(a=>esc(a.replace(/one's/g,"my"))).join(" · ")}</div>`:""}
       ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。${fill?"":` <button class="link" id="override" style="font-size:13px">其實我答對了</button>`}</div>`:""}
+      ${PIN.bar(it.id)}
     </div>`;
   const sayIt=S.ex?S.ex.en:it.en;
   document.getElementById("pl").onclick=()=>speak(sayIt);
@@ -619,7 +624,7 @@ function list(autoplay){
       <div style="flex:1"><div class="en">${keyed(it)}</div><div class="z">${esc(it.zh)}</div>
       ${it.orig?`<div class="o">${origHTML(it)}</div>`:""}
       ${it.ex.map(e=>`<div class="exs">${keyed(e,"hl")}<span class="ez">${esc(e.zh)}</span></div>`).join("")}</div>
-      <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div></div>`;
+      <div class="box">${DB[it.id]?"★".repeat(Math.min(DB[it.id].box,5))||"·":""}</div>${PIN.btn(it.id)}</div>`;
   $app.innerHTML=`<header><div><h1>${esc(catName(CUR))}</h1><div class="sub">底線 = 容易搭錯的地方</div></div><button class="link" id="back">← 回去</button></header>
     <div class="sticky"><button class="btn" id="playAll">▶ 一次念全部</button>
       <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button></div></div>

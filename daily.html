@@ -140,7 +140,9 @@ textarea.inp{resize:none;min-height:70px}
 </head>
 <body>
 <div class="app" id="app"></div>
+<script src="pin.js"></script>
 <script>
+PIN.init("daily_pin");
 // ============ 120 PHRASES DATA ============
 const DATA = [
   // 1.1 Routine (1-30)
@@ -323,6 +325,10 @@ function renderHome() {
       <h3>&#10060; 常錯題集</h3>
       <p>針對答錯的題目反覆練習<br><span id="mistakes-count">${getMistakes().length} 題待加強</span></p>
     </div>
+    <div class="home-card" onclick="S.pinOnly=!S.pinOnly;render()" style="${S.pinOnly?'border-color:var(--accent);background:var(--accent-soft,rgba(0,0,0,.03))':''}">
+      <h3>&#128204; 釘選集合 ${S.pinOnly?'（已開啟）':''}</h3>
+      <p>${PIN.size?`你釘了 ${PIN.size} 句 · 點一下${S.pinOnly?'關閉':'開啟'}：開啟後下面每種練習都只出釘選的句子`:'還沒有釘選：到「複習全部短句」按 &#128204; 就會加進來'}</p>
+    </div>
     <div class="home-card" onclick="start('morningEvening')">
       <h3>&#9728;&#65039; 早安法 / 晚安法（核心練習）</h3>
       <p>早安法：I'm going to + 短句<br>晚安法：I V-ed / I was going to + 短句<br>看中文 → 打出完整英文句子</p>
@@ -350,6 +356,11 @@ function start(mode) {
   S.answer = '';
   S.recognized = '';
   // Build queue: prioritize study-abroad phrases (70%)
+  if (S.pinOnly) {
+    const pp = PIN.only(DATA, p => p.id);
+    if (!pp.length) { S.mode = 'home'; alert('還沒有釘選的句子！先到「複習全部短句」按 📌。'); render(); return; }
+    S.queue = shuffle(pp).slice(0, 12); render(); return;
+  }
   let pool = [...DATA];
   if (S.cat) pool = pool.filter(p => p.cat === S.cat);
   const sa = pool.filter(p => p.sa);
@@ -365,7 +376,7 @@ function start(mode) {
 function renderReview() {
   const cat = S.reviewCat || 'routine';
   const search = (S.reviewSearch || '').toLowerCase();
-  let items = DATA.filter(p => p.cat === cat);
+  let items = cat === 'pin' ? PIN.only(DATA, p => p.id) : DATA.filter(p => p.cat === cat);
   if (search) {
     items = DATA.filter(p => p.zh.includes(search) || p.en.toLowerCase().includes(search) || p.past.toLowerCase().includes(search));
   }
@@ -381,6 +392,7 @@ function renderReview() {
       <button class="tab-btn ${cat==='home'&&!search?'on':''}" onclick="S.reviewCat='home';S.reviewSearch='';stopAutoPlay();render()">&#127968; 家務整理 (30)</button>
       <button class="tab-btn ${cat==='school'&&!search?'on':''}" onclick="S.reviewCat='school';S.reviewSearch='';stopAutoPlay();render()">&#128188; 工作學校 (30)</button>
       <button class="tab-btn ${cat==='social'&&!search?'on':''}" onclick="S.reviewCat='social';S.reviewSearch='';stopAutoPlay();render()">&#127881; 社交休閒 (30)</button>
+      <button class="tab-btn ${cat==='pin'&&!search?'on':''}" onclick="S.reviewCat='pin';S.reviewSearch='';stopAutoPlay();render()">&#128204; 釘選 (${PIN.size})</button>
     </div>
     ${isPlaying ? `
       <button class="btn btn-stop" onclick="stopAutoPlay()">&#10074;&#10074; 暫停播放</button>
@@ -400,11 +412,12 @@ function renderReview() {
             <div class="rv-zh">${p.zh}</div>
             <div class="rv-past">過去式：${p.past}</div>
           </div>
+          ${PIN.btn(p.id)}
           <button class="rv-play" onclick="event.stopPropagation();speakTouch('I\\'m going to ${esc(p.en)}.')" title="播放">&#9654;</button>
         </div>
       `).join('')}
     </div>
-    ${items.length===0?'<p style="text-align:center;color:var(--muted);padding:20px">沒有找到符合的短句</p>':''}
+    ${items.length===0?`<p style="text-align:center;color:var(--muted);padding:20px">${cat==='pin'&&!search?'還沒有釘選：在其他分類的句子旁按 &#128204; 就會加進來':'沒有找到符合的短句'}</p>`:''}
   `;
 }
 
@@ -802,7 +815,7 @@ function startAutoPlay(tense) {
   const search = (S.reviewSearch || '').toLowerCase();
   let items = search
     ? DATA.filter(p => p.zh.includes(search) || p.en.toLowerCase().includes(search) || p.past.toLowerCase().includes(search))
-    : DATA.filter(p => p.cat === cat);
+    : cat === 'pin' ? PIN.only(DATA, p => p.id) : DATA.filter(p => p.cat === cat);
   if (items.length === 0) return;
   const key = playKey(tense || 'future');
   S._autoPlaying = true;

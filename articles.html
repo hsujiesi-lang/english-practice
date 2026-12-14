@@ -97,6 +97,7 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 <body>
 <div class="wrap" id="app"></div>
 
+<script src="pin.js"></script>
 <script>
 /* ======================= 規則 ======================= */
 const RULES = {
@@ -310,7 +311,8 @@ const ITEMS = RAW.trim().split("\n").map(s=>s.trim()).filter(Boolean).map(line=>
 });
 
 /* ======================= 進度儲存 ======================= */
-const KEY="gg_articles_v1";
+const KEY="gg_articles_v1"; PIN.init("art_pin");
+const pinPool=()=>PIN.only(ITEMS,i=>i.id);
 let DB={};
 try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){DB={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
@@ -377,6 +379,9 @@ function home(){
       <button class="btn ghost" id="mix30">加量 30 題</button>
       <button class="btn ghost" id="miss" ${miss?"":"disabled"}>錯題複習 (${miss})</button>
     </div>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="pinned" ${pinPool().length?"":"disabled"}>📌 只練釘選的題目 (${pinPool().length})</button>
+    ${pinPool().length?"":'<p class="tip">還沒有釘選：答題後或錯題清單裡按 📌 就會加進來</p>'}
   </div>
   <div class="card">
     <h2>針對單一規則</h2>
@@ -393,6 +398,7 @@ function home(){
   document.getElementById("mix").onclick=()=>start(pick(ITEMS,15),"混合練習");
   document.getElementById("mix30").onclick=()=>start(pick(ITEMS,30),"混合練習");
   document.getElementById("miss").onclick=()=>start(pick(missedItems(),20),"錯題複習");
+  document.getElementById("pinned").onclick=()=>start(pick(pinPool(),99),"釘選");
   document.getElementById("toRules").onclick=rulesPage;
   document.getElementById("reset").onclick=()=>{if(confirm("確定要清除所有練習紀錄？")){DB={};save();home();}};
   $app.querySelectorAll(".rulebtn").forEach(b=>b.onclick=()=>{
@@ -487,6 +493,7 @@ function check(){
       ${shownRules.map(r=>`<div class="rule">${dot(r)}<div><b>${RULES[r].name}</b></div></div>`).join("")}
       ${it.note?`<div class="note">💡 ${esc(it.note)}</div>`:""}
       ${!allOk?`<div class="note" style="color:var(--muted);font-size:13px">這題等一下會再出現一次。</div>`:""}
+      ${PIN.bar(it.id)}
     </div>`;
   document.getElementById("go").textContent=S.queue.length?"下一題 →":"看結果";
   document.getElementById("go").focus();
@@ -504,7 +511,7 @@ function finish(){
   $app.innerHTML=`
   <div class="card result-big"><b>${pct}%</b><div class="sub" style="color:var(--muted)">${esc(S.label)} · 第一次就答對 ${firstTry-S.missed.length} / ${firstTry}</div></div>
   ${S.missed.length?`<div class="card"><h2>這回合錯的（已加入錯題本）</h2><ul class="missed">
-    ${S.missed.map(it=>`<li>${render(it)}<br><span style="font-size:12px;color:var(--muted)">${it.rules.map(r=>RULES[r].short).join(" · ")}</span></li>`).join("")}
+    ${S.missed.map(it=>`<li>${PIN.btn(it.id)}${render(it)}<br><span style="font-size:12px;color:var(--muted)">${it.rules.map(r=>RULES[r].short).join(" · ")}</span></li>`).join("")}
   </ul></div>`:""}
   <button class="btn" id="again">再來一回合</button>
   <div style="height:10px"></div>
@@ -512,6 +519,7 @@ function finish(){
   const label=S.label;
   document.getElementById("again").onclick=()=>{
     const r=Object.keys(RULES).find(k=>RULES[k].short===label);
+    if(label==="釘選") return pinPool().length?start(pick(pinPool(),99),label):home();
     if(label==="錯題複習") return missedItems().length?start(pick(missedItems(),20),label):home();
     start(pick(r?ITEMS.filter(i=>i.rules.includes(r)):ITEMS,15),label);
   };

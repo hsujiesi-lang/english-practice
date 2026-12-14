@@ -77,6 +77,7 @@ b.c-play{color:var(--play)}b.c-do{color:var(--do)}b.c-go{color:var(--go)}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script src="pin.js"></script>
 <script>
 /* g: play/do/go ; sp: 練習時顯示的「運動本身」 ; a: 正確搭配 ; alt: 也接受的說法 */
 const DATA=[
@@ -185,7 +186,8 @@ const DATA=[
 DATA.forEach((d,i)=>d.id="sp"+i);
 const G={play:"Play + 球類運動",do:"Do + 運動／訓練",go:"Go + -ing（或直接當動詞）"};
 
-const KEY="sport_v1";
+const KEY="sport_v1"; PIN.init("sport_pin");
+const poolOf=()=>FILTER==="pin"?PIN.only(DATA,d=>d.id):FILTER==="all"?DATA:DATA.filter(d=>d.g===FILTER);
 let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
@@ -239,7 +241,7 @@ let S=null, FILTER="all";
 
 function home(){
   S=null; stopAll(); window.scrollTo(0,0);
-  const pool=FILTER==="all"?DATA:DATA.filter(d=>d.g===FILTER);
+  const pool=poolOf();
   const seen=DATA.filter(d=>DB[d.id]).length, good=DATA.filter(d=>DB[d.id]&&DB[d.id].box>=2).length, m=DATA.filter(isMissed).length;
   // 一次念全部：搭配 + 兩個例句
   const list=[]; pool.forEach(d=>{list.push({en:d.a.replace("pilates","Pilates"),el:`h${d.id}`});d.s.forEach((s,j)=>list.push({en:s[0],el:`s${d.id}-${j}`}));});
@@ -249,7 +251,8 @@ function home(){
   <div class="stats"><div><b>${seen}/${DATA.length}</b><span>做過</span></div><div><b>${good}</b><span>熟練</span></div><div><b style="color:var(--bad)">${m}</b><span>錯題</span></div></div>
   <div class="card">
     <h2>練習：看運動 → 打搭配</h2>
-    <div class="chips">${["all","play","do","go"].map(k=>`<button data-f="${k}" class="${FILTER===k?"on":""}">${k==="all"?"全部":k}</button>`).join("")}</div>
+    <div class="chips">${["all","play","do","go","pin"].map(k=>`<button data-f="${k}" class="${FILTER===k?"on":""}">${k==="all"?"全部":k==="pin"?`📌 釘選 (${PIN.size})`:k}</button>`).join("")}</div>
+    ${FILTER==="pin"&&!pool.length?'<p class="tip">還沒有釘選：在下面清單或答題後按 📌 就會加進來</p>':""}
     <button class="btn" id="practice">開始（${Math.min(15,pool.length)} 題）<span style="display:block;font-size:12px;font-weight:500;opacity:.8">例：看到 yoga → 打 do yoga；running → go running</span></button>
     ${m?`<div style="height:8px"></div><button class="btn ghost sm" id="miss">錯題複習 (${m})</button>`:""}
   </div>
@@ -258,10 +261,10 @@ function home(){
     <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button>
     <button class="link" id="rate" style="font-size:13px;margin-left:12px">語速 ${RATE}x</button></div>
   </div>
-  ${["play","do","go"].filter(g=>FILTER==="all"||FILTER===g).map(g=>`
+  ${["play","do","go"].filter(g=>pool.some(d=>d.g===g)).map(g=>`
     <div class="grp"><span class="k ${g}">${g}</span>${G[g]}</div>
-    ${DATA.filter(d=>d.g===g).map(d=>`<div class="it">
-      <div class="ph" id="h${d.id}"><button class="pb" data-t="${esc(d.a)}">▶</button><b class="c-${g}">${esc(d.a.replace("pilates","Pilates"))}</b>${d.alt&&d.g==="go"?`<small>/ ${esc(d.alt[0])}</small>`:""}<small>${esc(d.zh)}</small></div>
+    ${pool.filter(d=>d.g===g).map(d=>`<div class="it">
+      <div class="ph" id="h${d.id}"><button class="pb" data-t="${esc(d.a)}">▶</button><b class="c-${g}">${esc(d.a.replace("pilates","Pilates"))}</b>${d.alt&&d.g==="go"?`<small>/ ${esc(d.alt[0])}</small>`:""}<small>${esc(d.zh)}</small><span style="flex:1"></span>${PIN.btn(d.id)}</div>
       ${d.s.map((s,j)=>`<div class="s" id="s${d.id}-${j}"><button class="pb" data-t="${esc(s[0])}">▶</button><div><div class="en">${hl(s[0],d)}</div><div class="zh">${esc(s[1])}</div></div></div>`).join("")}
     </div>`).join("")}`).join("")}`;
   $app.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;home();});
@@ -320,6 +323,7 @@ function doCheck(){
   document.getElementById("fb").innerHTML=`
     <div class="fb ${ok?"ok":"bad"}"><div class="head">${ok?"✅ ":"❌ 要說 "}<b class="c-${d.g}">${esc(A)}</b>${d.g==="go"?` <span style="font-weight:500;font-size:14px;color:var(--muted)">（或直接 ${esc(d.alt[0])}）</span>`:""}</div>
       ${d.s.map(s=>`<div class="s"><button class="pb" data-t="${esc(s[0])}">▶</button><div><div class="en">${hl(s[0],d)}</div><div class="zh">${esc(s[1])}</div></div></div>`).join("")}
+      ${PIN.bar(d.id)}
     </div>`;
   document.querySelectorAll("#fb .pb").forEach(b=>b.onclick=()=>speak(b.dataset.t));
   speak(A);
@@ -332,7 +336,7 @@ function finish(){
   ${S.missed.length?`<div class="card"><h2>這回合錯的</h2>${S.missed.map(d=>`<div style="padding:6px 0">${esc(d.sp)} → <b class="c-${d.g}">${esc(d.a.replace("pilates","Pilates"))}</b></div>`).join("")}</div>`:""}
   <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
   <button class="btn ghost" id="back">回列表</button>`;
-  on("again",()=>start(pick(FILTER==="all"?DATA:DATA.filter(d=>d.g===FILTER),15)));
+  on("again",()=>poolOf().length?start(pick(poolOf(),15)):home());
   on("back",home);
 }
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S&&S.checked&&e.target.id==="go"){e.preventDefault();next();} });

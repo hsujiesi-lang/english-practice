@@ -91,6 +91,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script src="pin.js"></script>
 <script>
 /* ============ 資料庫：可數 / 不可數 ============
    名詞 | 中文 | U(不可數) 或 C(可數) | 題目（中文數量） | 正確說法（多個用 / 分隔，第一個是標準答案） */
@@ -145,7 +146,8 @@ const why=it=>it.k==="U"
   :`<b>${it.noun}</b> 可數：一個要加 ${/^[aeiou]/.test(it.noun)?"an":"a"}，多個要加 s（${pl(it.noun)}）；「很多」用 many`;
 
 /* ============ 進度 ============ */
-const KEY="count_v1";
+const KEY="count_v1"; PIN.init("count_pin");
+const pinPool=()=>PIN.only(ITEMS,i=>i.noun);
 let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
@@ -185,6 +187,9 @@ function home(){
       <button class="btn ghost" id="all">全部 ${ITEMS.length} 題</button>
       <button class="btn ghost" id="miss" ${m?"":"disabled"}>錯題複習 (${m})</button>
     </div>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="pinned" ${pinPool().length?"":"disabled"}>📌 只練釘選的字 (${PIN.size} 個字 · ${pinPool().length} 題)</button>
+    ${PIN.size?"":'<p class="tip">還沒有釘選：在清單或答題後按 📌 就會加進來</p>'}
   </div>
   <div class="card"><h2>資料庫</h2>
     <button class="btn ghost" id="list">看可數 / 不可數對照表</button></div>
@@ -193,6 +198,7 @@ function home(){
   on("go15",()=>start(pick(ITEMS,15),"練習"));
   on("all",()=>start(pick(ITEMS,99),"全部"));
   on("miss",()=>start(pick(missed(),20),"錯題複習"));
+  on("pinned",()=>start(pick(pinPool(),99),"釘選"));
   on("list",list);
 }
 
@@ -243,6 +249,7 @@ function check(){
       ${other.length?`<div style="margin-top:6px;font-size:13px;color:var(--muted)">也可以說：${other.map(esc).join(" · ")}</div>`:""}
       <div style="margin-top:8px;font-size:14px">${why(it)}</div>
       ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。</div>`:""}
+      ${PIN.bar(it.noun)}
     </div>`;
   document.getElementById("pl").onclick=()=>speak(it.en); speak(it.en);
   const go=document.getElementById("go"); go.textContent=S.queue.length?"下一題 →":"看結果"; go.focus();
@@ -254,7 +261,7 @@ function finish(){
   ${S.missed.length?`<div class="card"><h2>這回合錯的</h2><div class="list">${S.missed.map(it=>`<div class="it"><div><div class="en">${esc(it.en)}</div><div class="z">${esc(it.q)}</div></div></div>`).join("")}</div></div>`:""}
   <button class="btn" id="again">再來一回合</button><div style="height:10px"></div>
   <button class="btn ghost" id="back">回首頁</button>`;
-  document.getElementById("again").onclick=()=>label==="錯題複習"?(missed().length?start(pick(missed(),20),label):home()):start(pick(ITEMS,label==="全部"?99:15),label);
+  document.getElementById("again").onclick=()=>label==="錯題複習"?(missed().length?start(pick(missed(),20),label):home()):(label==="釘選"?(pinPool().length?start(pick(pinPool(),99),label):home()):start(pick(ITEMS,label==="全部"?99:15),label));
   document.getElementById("back").onclick=home;
 }
 
@@ -264,7 +271,7 @@ function list(){
   const row=n=>{const its=ITEMS.filter(i=>i.noun===n.noun);
     return `<div class="it"><button class="play" data-t="${esc(its.map(i=>i.en).join(". "))}">▶</button>
       <div style="flex:1"><div class="en">${esc(n.noun)} <span class="z" style="display:inline">${esc(n.zh)}</span></div>
-      ${its.map(i=>`<div class="z">${esc(i.q)}：<b style="color:var(--ink)">${esc(i.en)}</b></div>`).join("")}</div></div>`;};
+      ${its.map(i=>`<div class="z">${esc(i.q)}：<b style="color:var(--ink)">${esc(i.en)}</b></div>`).join("")}</div>${PIN.btn(n.noun)}</div>`;};
   $app.innerHTML=`<header><div><h1>對照表</h1><div class="sub">意思相近的字，一個不可數、一個可數</div></div><button class="link" id="back">← 回去</button></header>
     <div class="card"><h2>不可數（不能加 a / s）</h2><div class="list">${NOUNS.filter(n=>n.k==="U").map(row).join("")}</div></div>
     <div class="card"><h2>可數（一個加 a，多個加 s）</h2><div class="list">${NOUNS.filter(n=>n.k==="C").map(row).join("")}</div></div>`;

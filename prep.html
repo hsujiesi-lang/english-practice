@@ -95,6 +95,7 @@ details.verb[open] summary .chev{transform:rotate(90deg)}
 <body>
 <div class="wrap" id="app"></div>
 <!-- 題庫：prep/p01.js（格式同 verbs）。新增介系詞搭配就加在 p01.js -->
+<script src="pin.js"></script>
 <script src="prep/p01.js"></script>
 <script>
 /* ============ 解析題庫 ============
@@ -128,7 +129,7 @@ const SENTS=VERBS.flatMap(v=>v.sents);
 const secTitle=s=>`介系詞搭配 ${s.idx+1}`;
 
 /* ============ 進度 ============ */
-const KEY="prep_v1";
+const KEY="prep_v1"; PIN.init("prep_pin");
 let DB={}; try{DB=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const rec=id=>DB[id]||(DB[id]={box:0,seen:0,right:0,last:0,missed:false});
@@ -208,7 +209,7 @@ const on=(id,f)=>{const el=document.getElementById(id);if(el)el.onclick=f;};
 function home(){
   S=null; stopAll(); window.scrollTo(0,0);
   const forget=VERBS.filter(v=>ALWAYS_FORGET.includes(v.name));
-  const allMiss=SENTS.filter(isMissed).length;
+  const allMiss=SENTS.filter(isMissed).length, pinned=PIN.only(VERBS,v=>v.name);
   const card=(id,title,verbs,cls)=>{const st=secStats(verbs);
     return `<button class="sec ${cls||""}" data-id="${id}"><div class="t">${title}</div>
       <div class="d">${verbs.slice(0,3).map(v=>esc(v.name.replace(/ \(.*\)| \+.*/,""))).join(" · ")}${verbs.length>3?" …":""}</div>
@@ -220,11 +221,13 @@ function home(){
   ${allMiss?`<div class="card"><button class="btn" id="allMiss">全部錯題複習 (${allMiss})</button></div>`:""}
   <div class="secgrid">
     ${forget.length?card("forget","⭐ 一直忘",forget,"star"):""}
+    ${pinned.length?card("pinned","📌 釘選",pinned,"star"):""}
     ${SECTIONS.map(s=>card(s.idx,secTitle(s),s.verbs)).join("")}
-  </div>`;
+  </div>
+  ${pinned.length?"":'<p class="tip">在每個搭配標題旁按 📌，就會出現「📌 釘選」集合</p>'}`;
   $app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;
-    section(id==="forget"?{title:"⭐ 一直忘",verbs:forget}:{title:secTitle(SECTIONS[+id]),verbs:SECTIONS[+id].verbs});
+    section(id==="pinned"?{title:"📌 釘選",verbs:pinned}:id==="forget"?{title:"⭐ 一直忘",verbs:forget}:{title:secTitle(SECTIONS[+id]),verbs:SECTIONS[+id].verbs});
   });
   on("allMiss",()=>start(pick(SENTS.filter(isMissed),20),"fill","全部錯題",null));
 }
@@ -250,7 +253,7 @@ function section(sec){
     <div style="text-align:center"><button class="link" id="restart" style="display:none;font-size:13px">↺ 從頭開始</button></div></div>
   <div class="card" id="vlist">
     ${sec.verbs.map((v,vi)=>`<details class="verb" id="v${vi}">
-      <summary><span class="chev">›</span><span class="n">${esc(v.name)}</span><span class="m">${esc(v.zh)}</span></summary>
+      <summary><span class="chev">›</span><span class="n">${esc(v.name)}</span><span class="m">${esc(v.zh)}</span>${PIN.btn(v.name)}</summary>
       ${v.note?`<div class="note">💡 ${esc(v.note)}</div>`:""}
       ${v.sents.map((s,k)=>`<div class="sent" id="s${vi}_${k}"><button class="play" data-v="${vi}" data-k="${k}">▶</button>
         <div><div class="e">${keyed(s)}</div><div class="z">${esc(s.zh)}</div></div></div>`).join("")}
@@ -360,6 +363,7 @@ function check(){
       ${!ok&&!fill?`<div style="margin-top:4px;font-size:14px">${keyed(s)}</div>`:""}
       ${s.verb.note?`<div class="note">💡 ${esc(s.verb.note)}</div>`:""}
       ${!ok?`<div style="margin-top:8px;font-size:13px;color:var(--muted)">這題等一下會再出現。${fill?"":` <button class="link" id="override" style="font-size:13px">其實我答對了</button>`}</div>`:""}
+      ${PIN.bar(s.verb.name)}
     </div>`;
   on("pl",()=>speak(s.en));
   on("override",e=>{
