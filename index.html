@@ -38,12 +38,30 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
 .meta .bad{color:var(--bad)}
 .arrow{color:var(--muted);font-size:20px}
 .soon{display:flex;align-items:center;gap:14px;border:1.5px dashed var(--line);border-radius:16px;padding:16px;color:var(--muted);font-size:14px}
+
+.plan{background:var(--card);border:1.5px solid var(--accent);border-radius:18px;padding:16px 16px 8px;margin-bottom:8px}
+.plan .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.plan .pt{font-weight:800;font-size:18px}
+.plan .pd{font-size:13px;color:var(--muted)}
+.plan .pbar{height:6px;border-radius:3px;background:var(--accent-soft);overflow:hidden;margin:8px 0 6px}
+.plan .pbar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.step{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:none;flex:none;cursor:pointer;color:#fff;font-size:14px;font-weight:800;padding:0}
+.step.done .ck{background:var(--ok);border-color:var(--ok)}
+.step.done .st{text-decoration:line-through;color:var(--muted)}
+.step a,.step .sb{flex:1;min-width:0;color:inherit;text-decoration:none}
+.step .st{font-weight:700;font-size:15px}
+.step .sd{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.step .min{font-size:12px;color:var(--muted);flex:none}
+.plan .fin{text-align:center;padding:10px 0 8px;font-weight:700;color:var(--ok)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>英文練習</h1>
-  <div class="sub">選一個今天要練的</div>
+  <div class="sub">照今日流程練，或直接選一個</div>
+  <div id="plan"></div>
 
   <h2>日常對話</h2>
   <a class="item" href="daily.html">
@@ -154,7 +172,53 @@ const cn=Object.values(get("count_v1",{}));
 document.getElementById("countMeta").innerHTML=cn.length
   ?`做過 <b>${cn.length}</b>/39 題`+(cn.some(v=>v.missed)?` · <span class="bad">錯題 ${cn.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 // 網路版沒有放小綠書內容：找不到 units.html 就把卡片藏起來
-if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";}).catch(()=>{});
+
+/* ============ 每日練習流程（從第一次打開這天開始算第 1 天） ============ */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const set=(k,v)=>{try{localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v))}catch(e){}};
+const CATN={1:"思考與決策",2:"個人成長",3:"職場與管理",4:"人際關係",5:"學術與研究",6:"消費與資源",7:"日常生活與休閒"};
+const WD=["日","一","二","三","四","五","六"];
+let HAS_UNITS=!location.protocol.startsWith("http");
+function plan(){
+  const now=new Date(), today=ymd(now);
+  let start=localStorage.getItem("plan_start"); if(!start){start=today;set("plan_start",today);}
+  const [y,m,dd]=start.split("-").map(Number);
+  const N=Math.max(1,Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(y,m-1,dd))/864e5)+1);
+  const wd=now.getDay(), cat=((wd+6)%7)+1, odd=N%2===1, sunday=wd===0;
+  const memPins=get("mem_pin",[]).length;
+  const steps=[
+    {t:"錯題 + 📌 釘選",min:5,href:"memorize.html",cat:memPins?98:99,
+     d:memPins?`先練給我記住裡釘選的 ${memPins} 句，再做各練習的「錯題複習」`:"給我記住「優先複習」，再做各練習的「錯題複習」"},
+    {t:`給我記住 · ${CATN[cat]}`,min:20,href:"memorize.html",cat,
+     d:"一次念全部 → 填空 15 題 → 中翻英 1 回合 → 優先複習 5 分鐘"},
+    sunday?{t:"運動搭配 + 介系詞",min:10,href:"sports.html",d:"運動搭配 15 題，再到 Prepositions 填空 15 題"}
+      :odd?{t:"冠詞 Articles",min:10,href:"articles.html",d:"混合練習 15 題（a / an / the / ∅）"}
+      :{t:"可數 / 不可數",min:10,href:"count.html",d:"開始 · 15 題，錯的看對照表"},
+    {t:`Phrasal Verbs · Section ${(N-1)%13+1}`,min:10,href:`verbs.html#sec=${(N-1)%13}`,d:"先一次念全部 → 填空 15 題"},
+    (odd||!HAS_UNITS)?{t:"開口說 · 日常短句",min:12,href:"daily.html",d:"早安法 / 晚安法：打字後大聲念出來"}
+      :{t:`開口說 · 情境對話 Unit ${(N/2-1)%16+1}`,min:12,href:`units.html#u=${(N/2-1)%16+1}`,d:"先背用詞表 → 再跟著對話念"},
+    {t:"收尾：釘起今天的難題",min:3,d:"今天一直錯的按 📌，明天第一步就會練到"}
+  ];
+  const all=get("plan_done",{}), done=all[today]||[];
+  // 連續完成天數
+  let streak=0; for(let i=done.length>=steps.length?0:1;i<400;i++){const k=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i));
+    if((all[k]||[]).length>=steps.length) streak++; else break;}
+  const el=document.getElementById("plan");
+  el.innerHTML=`<div class="plan">
+    <div class="ph"><div class="pt">📅 今日練習 · 第 ${N} 天</div><div class="pd">${now.getMonth()+1}/${now.getDate()} 週${WD[wd]} · 約 60 分</div></div>
+    <div class="pd">先修舊錯 → 再學新的 → 最後開口說${streak?` · 🔥 連續完成 ${streak} 天`:""}</div>
+    <div class="pbar"><i style="width:${done.length/steps.length*100}%"></i></div>
+    ${steps.map((s,i)=>{const inner=`<div class="st">${i+1}. ${s.t}</div><div class="sd">${s.d}</div>`;
+      return `<div class="step ${done.includes(i)?"done":""}"><button class="ck" data-i="${i}" aria-label="完成">${done.includes(i)?"✓":""}</button>
+      ${s.href?`<a href="${s.href}" data-i="${i}">${inner}</a>`:`<div class="sb">${inner}</div>`}<div class="min">${s.min} 分</div></div>`;}).join("")}
+    ${done.length>=steps.length?`<div class="fin">🎉 今天的流程完成了！</div>`:""}
+  </div>`;
+  el.querySelectorAll(".ck").forEach(b=>b.onclick=()=>{const i=+b.dataset.i, a=get("plan_done",{}), d=a[today]||[];
+    a[today]=d.includes(i)?d.filter(x=>x!==i):[...d,i]; set("plan_done",a); plan();});
+  el.querySelectorAll("a[data-i]").forEach(a=>a.onclick=()=>{const s=steps[+a.dataset.i]; if(s.cat) set("mem_cat",String(s.cat));});
+}
+plan();
+if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";else{HAS_UNITS=true;plan();}}).catch(()=>{});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
 </body>

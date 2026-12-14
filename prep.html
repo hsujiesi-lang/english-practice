@@ -392,7 +392,8 @@ function finish(){
 
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S&&S.checked&&e.target.id==="go"){e.preventDefault();next();} });
 speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
-home();
+const _m=location.hash.match(/sec=(\d+)/);
+if(_m&&SECTIONS.length){const s=SECTIONS[+_m[1]%SECTIONS.length]; history.replaceState(null,"",location.pathname); section({title:secTitle(s),verbs:s.verbs});} else home();
 </script>
 </body>
 </html>
