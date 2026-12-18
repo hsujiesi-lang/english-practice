@@ -55,12 +55,25 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
 .step .sd{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 .step .min{font-size:12px;color:var(--muted);flex:none}
 .plan .fin{text-align:center;padding:10px 0 8px;font-weight:700;color:var(--ok)}
+.sync{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:24px}
+.sync .t{display:flex;align-items:center;gap:8px}
+.sync ol{margin:8px 0 10px;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.6}
+.sync a{color:var(--accent)}
+.sync input{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,monospace}
+.sync .row{display:flex;gap:8px;margin-top:10px}
+.sync button{flex:1;border:0;border-radius:10px;padding:10px;font-size:15px;font-weight:600;background:var(--accent);color:#fff;cursor:pointer}
+.sync button.ghost{background:var(--accent-soft);color:var(--accent)}
+.sync .msg{font-size:13px;margin-top:8px;color:var(--muted)}
+.sync .msg.bad{color:var(--bad)}
+.syncdot{font-size:12px;color:var(--muted);margin:-18px 0 18px}
 </style>
+<script src="sync.js"></script>
 </head>
 <body>
 <div class="wrap">
   <h1>英文練習</h1>
   <div class="sub">照今日流程練，或直接選一個</div>
+  <div class="syncdot" id="syncDot"></div>
   <div id="plan"></div>
 
   <h2>日常對話</h2>
@@ -143,6 +156,7 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
     <div class="arrow">›</div>
   </a>
   <div class="soon"><div class="ic" style="background:none">＋</div>更多文法練習之後加入</div>
+  <div class="sync" id="sync"></div>
 </div>
 <script>
 function get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
@@ -219,6 +233,37 @@ function plan(){
 }
 plan();
 if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";else{HAS_UNITS=true;plan();}}).catch(()=>{});
+
+/* ============ 電腦 / 手機同步設定 ============ */
+const TOKEN_URL="https://github.com/settings/tokens/new?scopes=gist&description="+encodeURIComponent("英文練習同步");
+const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
+function syncUI(msg,bad){
+  const el=document.getElementById("sync"), dot=document.getElementById("syncDot");
+  if(!window.SYNC){el.style.display="none";return;}
+  dot.innerHTML=SYNC.on?(SYNC.err?`<span style="color:var(--bad)">☁️ 同步失敗：${SYNC.err}</span>`:`☁️ 已和其他裝置同步${SYNC.last?` · ${hm(SYNC.last)}`:""}`):"";
+  el.innerHTML=SYNC.on?`
+    <div class="t">☁️ 電腦 / 手機同步 · 已連結</div>
+    <div class="msg ${SYNC.err||bad?"bad":""}" id="syncState">${msg||(SYNC.err?"同步失敗："+SYNC.err:SYNC.last?"上次同步："+hm(SYNC.last):"")}</div>
+    <div class="row"><button id="syncNow">立即同步</button><button class="ghost" id="syncOff">中斷連結</button></div>`
+  :`
+    <div class="t">☁️ 電腦 / 手機同步</div>
+    <ol>
+      <li><a href="${TOKEN_URL}" target="_blank" rel="noopener">點這裡到 GitHub 建立 token</a>（已勾好 gist 權限，只能讀寫你的 gist）</li>
+      <li>Expiration 選 <b>No expiration</b>（或一年），按最下面的 <b>Generate token</b>，複製 ghp_ 開頭那串</li>
+      <li>貼在下面按「連結」。另一台裝置也貼同一串 token 連結一次就好</li>
+    </ol>
+    <input id="syncTok" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="row"><button id="syncGo">連結</button></div>
+    <div class="msg ${bad?"bad":""}" id="syncState">${msg||"連結後，打開 app 和練習完都會自動同步"}</div>`;
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f;};
+  on("syncGo",async()=>{const b=document.getElementById("syncGo"); b.disabled=true; b.textContent="連結中…";
+    try{const changed=await SYNC.connect(document.getElementById("syncTok").value); if(changed) return location.reload(); syncUI(SYNC.err?"":"✅ 連結好了！另一台裝置也連結後就會同步",!!SYNC.err);}
+    catch(e){syncUI("連結失敗："+e.message,true);}});
+  on("syncNow",async()=>{document.getElementById("syncState").textContent="同步中…"; const changed=await SYNC.sync(); if(changed) return location.reload(); syncUI();});
+  on("syncOff",()=>{if(confirm("中斷後這台裝置不再同步（紀錄會留在這台裝置上）。確定？")){SYNC.disconnect();syncUI();}});
+}
+syncUI();
+document.addEventListener("synced",()=>syncUI());
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
 </body>
