@@ -3,6 +3,7 @@
 const PIN=(()=>{
   let K="", S=new Set();
   const save=()=>{try{localStorage.setItem(K,JSON.stringify([...S]))}catch(e){}};
+  const load=()=>{try{S=new Set((JSON.parse(localStorage.getItem(K))||[]).map(String))}catch(e){S=new Set()}};
   const st=document.createElement("style");
   st.textContent=`.pin{border:0;background:none;padding:4px 6px;font-size:16px;line-height:1;cursor:pointer;flex:none;filter:grayscale(1);opacity:.28;transition:opacity .15s,transform .15s}
 .pin:hover{opacity:.6}.pin.on{filter:none;opacity:1;transform:rotate(-20deg)}
@@ -12,14 +13,14 @@ const PIN=(()=>{
   document.addEventListener("click",e=>{
     const b=e.target.closest&&e.target.closest(".pin"); if(!b) return;
     e.preventDefault(); e.stopPropagation();
-    const id=b.dataset.pin; S.has(id)?S.delete(id):S.add(id); save();
+    const id=b.dataset.pin; load(); /* 先讀最新的，別蓋掉剛同步進來的釘選 */ S.has(id)?S.delete(id):S.add(id); save();
     document.querySelectorAll(".pin").forEach(x=>{ if(x.dataset.pin===id) x.classList.toggle("on",S.has(id)); });
     document.querySelectorAll("[data-pincount]").forEach(x=>x.textContent=S.size);
     if(PIN.onchange) PIN.onchange(id,S.has(id));
   },true);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   return {
-    init(k){K=k;try{S=new Set((JSON.parse(localStorage.getItem(k))||[]).map(String))}catch(e){S=new Set()}},
+    init(k){K=k;load();},
     has:id=>S.has(String(id)),
     btn:id=>`<button class="pin${S.has(String(id))?" on":""}" data-pin="${esc(id)}" title="釘選 / 取消釘選" aria-label="釘選">📌</button>`,
     bar:id=>`<div class="pinbar">${PIN.btn(id)}<span>釘選這題（之後可以在「📌 釘選」裡專門練）</span></div>`,

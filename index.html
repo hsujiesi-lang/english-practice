@@ -235,35 +235,50 @@ plan();
 if(location.protocol.startsWith("http")) fetch("units.html",{method:"HEAD",cache:"no-store"}).then(r=>{if(!r.ok)document.getElementById("convCard").style.display="none";else{HAS_UNITS=true;plan();}}).catch(()=>{});
 
 /* ============ 電腦 / 手機同步設定 ============ */
-const TOKEN_URL="https://github.com/settings/tokens/new?scopes=gist&description="+encodeURIComponent("英文練習同步");
 const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
 function syncUI(msg,bad){
   const el=document.getElementById("sync"), dot=document.getElementById("syncDot");
   if(!window.SYNC){el.style.display="none";return;}
   dot.innerHTML=SYNC.on?(SYNC.err?`<span style="color:var(--bad)">☁️ 同步失敗：${SYNC.err}</span>`:`☁️ 已和其他裝置同步${SYNC.last?` · ${hm(SYNC.last)}`:""}`):"";
   el.innerHTML=SYNC.on?`
-    <div class="t">☁️ 電腦 / 手機同步 · 已連結</div>
+    <div class="t">☁️ 電腦 / 手機同步 · 已開啟</div>
     <div class="msg ${SYNC.err||bad?"bad":""}" id="syncState">${msg||(SYNC.err?"同步失敗："+SYNC.err:SYNC.last?"上次同步："+hm(SYNC.last):"")}</div>
-    <div class="row"><button id="syncNow">立即同步</button><button class="ghost" id="syncOff">中斷連結</button></div>`
+    <ol>
+      <li>按「複製連結」，傳到另一台裝置</li>
+      <li>在另一台打開這個 app，捲到最下面，貼上連結按「加入」</li>
+    </ol>
+    <div class="row"><button id="syncCopy">複製連結</button><button class="ghost" id="syncNow">立即同步</button></div>
+    <div class="msg">拿到連結的人都能看到和修改你的紀錄，別傳給別人。<a href="#" id="syncOff">中斷同步</a></div>`
   :`
     <div class="t">☁️ 電腦 / 手機同步</div>
-    <ol>
-      <li><a href="${TOKEN_URL}" target="_blank" rel="noopener">點這裡到 GitHub 建立 token</a>（已勾好 gist 權限，只能讀寫你的 gist）</li>
-      <li>Expiration 選 <b>No expiration</b>（或一年），按最下面的 <b>Generate token</b>，複製 ghp_ 開頭那串</li>
-      <li>貼在下面按「連結」。另一台裝置也貼同一串 token 連結一次就好</li>
-    </ol>
-    <input id="syncTok" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <div class="row"><button id="syncGo">連結</button></div>
-    <div class="msg ${bad?"bad":""}" id="syncState">${msg||"連結後，打開 app 和練習完都會自動同步"}</div>`;
+    <div class="msg">第一台裝置：</div>
+    <div class="row"><button id="syncStart">開始同步</button></div>
+    <div class="msg" style="margin-top:16px">第二台裝置，貼上第一台的連結：</div>
+    <input id="syncLink" style="margin-top:8px" placeholder="貼上同步連結" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="row"><button class="ghost" id="syncJoin">加入</button></div>
+    <div class="msg ${bad?"bad":""}" id="syncState">${msg||""}</div>`;
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f;};
-  on("syncGo",async()=>{const b=document.getElementById("syncGo"); b.disabled=true; b.textContent="連結中…";
-    try{const changed=await SYNC.connect(document.getElementById("syncTok").value); if(changed) return location.reload(); syncUI(SYNC.err?"":"✅ 連結好了！另一台裝置也連結後就會同步",!!SYNC.err);}
-    catch(e){syncUI("連結失敗："+e.message,true);}});
-  on("syncNow",async()=>{document.getElementById("syncState").textContent="同步中…"; const changed=await SYNC.sync(); if(changed) return location.reload(); syncUI();});
-  on("syncOff",()=>{if(confirm("中斷後這台裝置不再同步（紀錄會留在這台裝置上）。確定？")){SYNC.disconnect();syncUI();}});
+  on("syncStart",e=>syncConnect(e.target));
+  on("syncJoin",e=>syncConnect(e.target,document.getElementById("syncLink").value));
+  on("syncCopy",async()=>{try{await navigator.clipboard.writeText(SYNC.link); syncUI("✅ 已複製，傳到另一台裝置貼上");}catch(e){prompt("複製這條連結：",SYNC.link);}});
+  on("syncNow",async()=>{document.getElementById("syncState").textContent="同步中…"; if(await SYNC.sync()) return location.reload(); syncUI();});
+  on("syncOff",e=>{e.preventDefault(); if(confirm("中斷後這台裝置不再同步（紀錄會留在這台裝置上）。確定？")){SYNC.disconnect();syncUI();}});
+}
+async function syncConnect(btn,link){
+  if(btn){btn.disabled=true; btn.textContent="連結中…";}
+  try{ if(await SYNC.connect(link)) return location.reload(); syncUI(SYNC.err?"":link===undefined?"✅ 開始同步了，接著把連結傳到另一台":"✅ 連結好了！"); }
+  catch(e){syncUI(e.message,true);}
 }
 syncUI();
 document.addEventListener("synced",()=>syncUI());
+// 直接點開同步連結
+function syncFromHash(){
+  if(!location.hash.startsWith("#sync=")||!window.SYNC) return;
+  const link=location.hash, id=SYNC.idOf(link); history.replaceState(null,"",location.pathname);
+  if(id&&id===SYNC.id) return;
+  if(confirm(SYNC.on?"這台已經在同步另一份紀錄。要改成同步這條連結的紀錄嗎？兩邊的紀錄會合併。":"要把這台裝置的練習紀錄和另一台同步嗎？兩邊的紀錄會合併。")) syncConnect(null,link);
+}
+syncFromHash(); window.addEventListener("hashchange",syncFromHash);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
 </body>
