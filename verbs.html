@@ -45,6 +45,7 @@ button{font:inherit;cursor:pointer}
 .sec .d{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;min-height:2.8em}
 .sec .bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
 .sec .bar i{display:block;height:100%;background:var(--ok)}
+.grouph{font-weight:800;font-size:17px;margin:26px 0 10px}.grouph span{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
 .sec.star{border-color:var(--warn);background:var(--warn-soft)}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
@@ -110,19 +111,23 @@ details.verb[open] summary .chev{transform:rotate(90deg)}
 <script src="verbs/s11.js"></script>
 <script src="verbs/s12.js"></script>
 <script src="verbs/s13.js"></script>
+<!-- 不及物動詞：每個檔案一個 section（10 個動詞，每個 10 句） -->
+<script src="verbs/i01.js"></script>
+<script src="verbs/i02.js"></script>
+<script src="verbs/i03.js"></script>
+<script src="verbs/i04.js"></script>
 <script>
 /* ============ 解析題庫 ============
    @ 動詞 | 中文 | 小提醒
    英文句子（[要填的字]，[x]=不加介系詞，[答案|提示]，[a/b]=都對） | 中文 */
 const ALWAYS_FORGET=["catch up with","keep up with","miss out on","follow up on","check in with","step in (to)"];
 const VERBS=[], SECTIONS=[];
-(window.VSEC||[]).forEach((txt,si)=>{
-  const sec={idx:si,verbs:[]};
+function parseSec(txt,sec){
   let cur=null;
   txt.trim().split("\n").map(l=>l.trim()).filter(Boolean).forEach(line=>{
     if(line.startsWith("@")){
       const [name,zh,note]=line.slice(1).split("|").map(s=>s&&s.trim());
-      cur={name,zh,note:note||"",sec:si,sents:[]}; VERBS.push(cur); sec.verbs.push(cur); return;
+      cur={name,zh,note:note||"",sec:sec.idx,kind:sec.kind||"",sents:[]}; VERBS.push(cur); sec.verbs.push(cur); return;
     }
     const [raw,zh]=line.split(" | ").map(s=>s.trim());
     const parts=[]; let last=0;
@@ -136,8 +141,12 @@ const VERBS=[], SECTIONS=[];
     const en=parts.map(p=>p.t!=null?p.t:(p.answers[0]==="x"?"":p.answers[0])).join("").replace(/\s+/g," ").replace(/ ([,.?!;])/g,"$1").trim();
     cur.sents.push({id:en,en,zh,parts,verb:cur});
   });
-  SECTIONS.push(sec);
-});
+  return sec;
+}
+(window.VSEC||[]).forEach((txt,si)=>SECTIONS.push(parseSec(txt,{idx:si,verbs:[]})));
+// 不及物動詞集合：kind "vi" = 填動詞正確形式；"prep" = 填後面的介系詞
+const FILL={vi:["填空 · 動詞的正確形式","看括號裡的原形填出正確形式；不及物動詞不能用被動"],prep:["填空 · 後面接哪個介系詞","只填介系詞"]};
+const ISECTIONS=(window.ISEC||[]).map((x,i)=>parseSec(x.txt,{idx:"i"+i,title:x.title,kind:x.kind,verbs:[]}));
 const SENTS=VERBS.flatMap(v=>v.sents);
 const secTitle=s=>s.idx===12?"Section 13 · 新增":`Section ${s.idx+1}`;
 
@@ -237,10 +246,13 @@ function home(){
     ${pinned.length?card("pinned","📌 釘選",pinned,"star"):""}
     ${SECTIONS.map(s=>card(s.idx,secTitle(s),s.verbs)).join("")}
   </div>
+  ${ISECTIONS.length?`<div class="grouph">不及物動詞 <span>後面不直接接受詞</span></div>
+  <div class="secgrid">${ISECTIONS.map(s=>card(s.idx,s.title,s.verbs)).join("")}</div>`:""}
   ${pinned.length?"":'<p class="tip">在每個動詞標題旁按 📌，就會出現「📌 釘選」集合</p>'}`;
   $app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;
-    section(id==="pinned"?{title:"📌 釘選",verbs:pinned}:id==="forget"?{title:"⭐ 一直忘",verbs:forget}:{title:secTitle(SECTIONS[+id]),verbs:SECTIONS[+id].verbs});
+    const is=id.startsWith("i")?ISECTIONS[+id.slice(1)]:null;
+    section(is?{title:is.title,verbs:is.verbs,kind:is.kind}:id==="pinned"?{title:"📌 釘選",verbs:pinned}:id==="forget"?{title:"⭐ 一直忘",verbs:forget}:{title:secTitle(SECTIONS[+id]),verbs:SECTIONS[+id].verbs});
   });
   on("allMiss",()=>start(pick(SENTS.filter(isMissed),20),"fill","全部錯題",null));
 }
@@ -255,7 +267,7 @@ function section(sec){
   <header><div><h1>${esc(sec.title)}</h1><div class="sub">${sec.verbs.length} 個動詞 · ${sents.length} 句 · 熟練 ${st.good}</div></div></header>
   <div class="card">
     <h2>練習</h2>
-    <button class="btn" id="fill">填空 · 動詞後面接什麼<span class="s">介系詞 / to / V-ing；不加介系詞填 x</span></button>
+    <button class="btn" id="fill">${FILL[sec.kind]?FILL[sec.kind][0]:"填空 · 動詞後面接什麼"}<span class="s">${FILL[sec.kind]?FILL[sec.kind][1]:"介系詞 / to / V-ing；不加介系詞填 x"}</span></button>
     <div style="height:10px"></div>
     <div class="row">
       <button class="btn ghost" id="full">中翻英 · 打整句</button>
@@ -314,7 +326,7 @@ function next(){
       <div style="margin-top:8px"><button class="link" id="showHint" style="font-size:13px">💡 看提示動詞</button></div>`}
   </div>
   ${fill?"":`<textarea class="inp" id="inp" rows="2" placeholder="打出英文句子…" ${ia}></textarea>`}
-  <p class="tip" id="tip">${fill?"不加介系詞填 x · ":""}按兩下 Enter 檢查</p>
+  <p class="tip" id="tip">${fill?(s.verb.kind==="vi"?"填括號裡動詞的正確形式 · ":"不加介系詞填 x · "):""}按兩下 Enter 檢查</p>
   <div id="fb"></div>
   <button class="btn" id="go">檢查</button>`;
   on("showHint",e=>{e.target.outerHTML=`<span class="hint">提示：${esc(s.verb.name)}</span>`;});
