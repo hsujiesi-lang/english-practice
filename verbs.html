@@ -116,6 +116,11 @@ details.verb[open] summary .chev{transform:rotate(90deg)}
 <script src="verbs/i02.js"></script>
 <script src="verbs/i03.js"></script>
 <script src="verbs/i04.js"></script>
+<!-- Linking verbs：四大類，每類兩組，每組 5 個搭配 -->
+<script src="verbs/l01.js"></script>
+<script src="verbs/l02.js"></script>
+<script src="verbs/l03.js"></script>
+<script src="verbs/l04.js"></script>
 <script>
 /* ============ 解析題庫 ============
    @ 動詞 | 中文 | 小提醒
@@ -145,8 +150,9 @@ function parseSec(txt,sec){
 }
 (window.VSEC||[]).forEach((txt,si)=>SECTIONS.push(parseSec(txt,{idx:si,verbs:[]})));
 // 不及物動詞集合：kind "vi" = 填動詞正確形式；"prep" = 填後面的介系詞
-const FILL={vi:["填空 · 動詞的正確形式","看括號裡的原形填出正確形式；不及物動詞不能用被動"],prep:["填空 · 後面接哪個介系詞","只填介系詞"]};
-const ISECTIONS=(window.ISEC||[]).map((x,i)=>parseSec(x.txt,{idx:"i"+i,title:x.title,kind:x.kind,verbs:[]}));
+const FILL={vi:["填空 · 動詞的正確形式","看括號裡的原形填出正確形式；不及物動詞不能用被動"],prep:["填空 · 後面接哪個介系詞","只填介系詞"],link:["填空 · 後面接的形容詞（＋介系詞）","看中文填出形容詞；有介系詞就一起填，例：aware of"]};
+const GROUPS={vi:["不及物動詞","後面不直接接受詞"],link:["Linking verbs 連綴動詞","後面接形容詞（不是副詞），常帶介系詞"]};
+const ISECTIONS=(window.ISEC||[]).map((x,i)=>parseSec(x.txt,{idx:"i"+i,title:x.title,kind:x.kind,group:x.group||"vi",verbs:[]}));
 const SENTS=VERBS.flatMap(v=>v.sents);
 const secTitle=s=>s.idx===12?"Section 13 · 新增":`Section ${s.idx+1}`;
 
@@ -246,8 +252,8 @@ function home(){
     ${pinned.length?card("pinned","📌 釘選",pinned,"star"):""}
     ${SECTIONS.map(s=>card(s.idx,secTitle(s),s.verbs)).join("")}
   </div>
-  ${ISECTIONS.length?`<div class="grouph">不及物動詞 <span>後面不直接接受詞</span></div>
-  <div class="secgrid">${ISECTIONS.map(s=>card(s.idx,s.title,s.verbs)).join("")}</div>`:""}
+  ${Object.keys(GROUPS).map(g=>{const ss=ISECTIONS.filter(s=>s.group===g); return ss.length?`<div class="grouph">${GROUPS[g][0]} <span>${GROUPS[g][1]}</span></div>
+  <div class="secgrid">${ss.map(s=>card(s.idx,s.title,s.verbs)).join("")}</div>`:"";}).join("")}
   ${pinned.length?"":'<p class="tip">在每個動詞標題旁按 📌，就會出現「📌 釘選」集合</p>'}`;
   $app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{
     const id=b.dataset.id;
@@ -326,7 +332,7 @@ function next(){
       <div style="margin-top:8px"><button class="link" id="showHint" style="font-size:13px">💡 看提示動詞</button></div>`}
   </div>
   ${fill?"":`<textarea class="inp" id="inp" rows="2" placeholder="打出英文句子…" ${ia}></textarea>`}
-  <p class="tip" id="tip">${fill?(s.verb.kind==="vi"?"填括號裡動詞的正確形式 · ":"不加介系詞填 x · "):""}按兩下 Enter 檢查</p>
+  <p class="tip" id="tip">${fill?(s.verb.kind==="vi"?"填括號裡動詞的正確形式 · ":s.verb.kind==="link"?"填形容詞，有介系詞就一起填 · ":"不加介系詞填 x · "):""}按兩下 Enter 檢查</p>
   <div id="fb"></div>
   <button class="btn" id="go">檢查</button>`;
   on("showHint",e=>{e.target.outerHTML=`<span class="hint">提示：${esc(s.verb.name)}</span>`;});

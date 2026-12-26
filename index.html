@@ -111,7 +111,7 @@ a.item:hover{border-color:var(--accent);transform:translateY(-1px)}
     <div class="ic">🔗</div>
     <div class="body">
       <div class="t">Phrasal Verbs</div>
-      <div class="d">122 個動詞 + 不及物動詞 40 個 · 每個 10 句 · 一次念全部 / 填空 / 中翻英</div>
+      <div class="d">122 個動詞 + 不及物動詞 40 個 + Linking verbs 40 個 · 每個 10 句 · 一次念全部 / 填空 / 中翻英</div>
       <div class="meta" id="verbMeta"></div>
     </div>
     <div class="arrow">›</div>
@@ -172,7 +172,7 @@ document.getElementById("memMeta").innerHTML=mem.length
   ?`做過 <b>${mem.length}</b>/128 · 熟練 <b>${mem.filter(v=>v.box>=3).length}</b>`+(mem.some(v=>v.missed)?` · <span class="bad">錯題 ${mem.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 const vb=Object.values(get("verb_v1",{}));
 document.getElementById("verbMeta").innerHTML=vb.length
-  ?`做過 <b>${vb.length}</b>/1621 句`+(vb.some(v=>v.missed)?` · <span class="bad">錯題 ${vb.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
+  ?`做過 <b>${vb.length}</b>/2021 句`+(vb.some(v=>v.missed)?` · <span class="bad">錯題 ${vb.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
 const cv=Object.values(get("conv_v1",{}));
 document.getElementById("convMeta").innerHTML=cv.length
   ?`做過 <b>${cv.length}</b>/472 句用詞`+(cv.some(v=>v.missed)?` · <span class="bad">錯題 ${cv.filter(v=>v.missed).length}</span>`:""):"還沒開始練";
